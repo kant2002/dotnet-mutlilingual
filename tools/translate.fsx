@@ -145,13 +145,15 @@ let generate (glossary: Glossary) (asmName: string) (typeName: string) =
 
     // Folder and namespace follow the .NET project convention: the first segment of the
     // assembly name is the root namespace, further namespace segments become folders.
-    let rootNs = asmName.Split('.').[0]
+    // netstandard is only a facade, so output is named after the assembly that declares the types.
+    let outAsm = if asmName = "netstandard" then "System.Runtime" else asmName
+    let rootNs = outAsm.Split('.').[0]
     let nsParts = (if isNull t.Namespace then "" else t.Namespace).Split('.', StringSplitOptions.RemoveEmptyEntries)
     let nested = if nsParts.Length > 0 && nsParts.[0] = rootNs then nsParts.[1..] else nsParts
     let translatedNested = nested |> Array.map translate
     let ns = String.Join(".", Array.append [| translate rootNs |] translatedNested)
     let repoRoot = Path.GetFullPath(Path.Combine(__SOURCE_DIRECTORY__, ".."))
-    let folder = Path.Combine(Array.append [| repoRoot; glossary.Folder; translateAssembly entries asmName |] translatedNested)
+    let folder = Path.Combine(Array.append [| repoRoot; glossary.Folder; translateAssembly entries outAsm |] translatedNested)
     let className = translate t.Name
 
     let usingBlock = usings |> Seq.sort |> Seq.map (sprintf "using %s;") |> String.concat "\n"

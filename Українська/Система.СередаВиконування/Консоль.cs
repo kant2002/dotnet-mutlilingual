@@ -5,7 +5,7 @@ using static System.Console;
 
 namespace Система;
 
-public class Консоль
+public static class Консоль
 {
     public static bool ВхідПеренаправлен => IsInputRedirected;
     public static int ВисотаБуфера { get => BufferHeight; set => BufferHeight = value; }

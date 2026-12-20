@@ -34,7 +34,7 @@
     <entry src="in" translation="Вхід" />
     <entry src="input" translation="Вхід" />
     <entry src="input encoding" translation="КодировкаВходу" />
-    <entry src="new in" translation="newIn" />
+    <entry src="new in" translation="новийВхід" />
     <entry src="out" translation="Вивід" />
     <entry src="output" translation="Вихід" />
     <entry src="output encoding" translation="КодировкаВиводу" />
@@ -48,8 +48,6 @@
     <entry src="redirected" translation="Перенаправлен" />
     <entry src="title" translation="Заголовок" />
     <entry src="treat" translation="Обробляти" />
-    <entry src="control" translation="Control" />
-    <entry src="c" translation="C" />
     <entry src="as" translation="Як" />
     <entry src="available" translation="Доступна" />
     <entry src="key" translation="Кнопка" />
@@ -75,7 +73,9 @@
     <entry src="source width" translation="ДжерелоШиріна" />
     <entry src="source fore color" translation="ДжерелоПередКолір" />
     <entry src="source back color" translation="ДжерелоФонКолір" />
-    <entry src="target" translation="Одержувач" />
+    <entry src="target" translation="ціль" />
+    <entry src="target left" translation="ОдержувачЛіво" />
+    <entry src="target top" translation="ОдержувачВерх" />
     <entry src="char" translation="Символ" />
     <entry src="set buffer size" translation="ВстановитиРозмірБуфера" />
     <entry src="set cursor position" translation="ВстановитиПозиціюКурсора" />
@@ -91,13 +91,95 @@
     <entry src="value" translation="Значення" />
     <entry src="format" translation="Формат" />
     <entry src="arg" translation="Арг" />
-    <entry src="arg0" translation="Арг0" />
-    <entry src="arg1" translation="Арг1" />
-    <entry src="arg2" translation="Арг2" />
     <entry src="index" translation="Індекс" />
     <entry src="count" translation="Кількість" />
     <entry src="new" translation="Новий" />
     <entry src="frequency" translation="Частота" />
     <entry src="duration" translation="Тривалість" />
     <entry src="intercept" translation="Перехопити" />
+    <entry src="environment" translation="Оточення" />
+    <entry src="environment variable" translation="ЗміннуОточення" />
+    <entry src="environment variables" translation="ЗмінниОточення" />
+    <entry src="expand" translation="Розкрити" />
+    <entry src="variable" translation="змінна" />
+    <entry src="exit" translation="Вихід" />
+    <entry src="exit code" translation="КодВиходу" />
+    <entry src="current directory" translation="ПоточнаДіректорія" />
+    <entry src="current managed thread id" translation="ПоточнийИдКерованогоПотока" />
+    <entry src="command line" translation="КоманднийРядок" />
+    <entry src="command line args" translation="АргументиКомандногоРядка" />
+    <entry src="machine name" translation="ІмяМашини" />
+    <entry src="name" translation="Імя" />
+    <entry src="message" translation="Повідомлення" />
+    <entry src="os version" translation="ВерсіяОС" />
+    <entry src="version" translation="Версія" />
+    <entry src="processor count" translation="КількістьПроцесорів" />
+    <entry src="stack trace" translation="ТрасіровкаСтека" />
+    <entry src="system directory" translation="СистемнаДіректорія" />
+    <entry src="system page size" translation="РозмірСистемноїСторінки" />
+    <entry src="tick count" translation="КількістьТіків" />
+    <entry src="user domain name" translation="ІмяКористувачаДомену" />
+    <entry src="user interactive" translation="КористувачІнтерактивний" />
+    <entry src="user name" translation="ІмяКористувача" />
+    <entry src="working set" translation="РобочийНабір" />
+    <entry src="has shutdown started" translation="ВиключенняПочалося" />
+    <entry src="is 64 bit process" translation="Є64БітнимПроцесом" />
+    <entry src="is 64 bit operating system" translation="Є64БітноїОпераційноюСистемою" />
+    <entry src="folder" translation="папка" />
+    <entry src="folder path" translation="ШляхПапки" />
+    <entry src="logical drives" translation="ЛогічніДиски" />
+    <entry src="fail fast" translation="АварійнаЗупинка" />
+    <entry src="exception" translation="виключення" />
+    <entry src="option" translation="параметр" />
+    <entry src="special folder" translation="СпеціальнаПапка" />
+    <entry src="special folder option" translation="ПараметриСпеціальноїПапки" />
+    <entry src="desktop" translation="РобочийСтіл" />
+    <entry src="desktop directory" translation="ПапкаРобочогоСтола" />
+    <entry src="common desktop directory" translation="ПапкаСпільногоРобочогоСтола" />
+    <entry src="programs" translation="Програми" />
+    <entry src="common programs" translation="СпільніПрограми" />
+    <entry src="common start menu" translation="СпільнеСтартовеМеню" />
+    <entry src="application data" translation="ДаніАплікацій" />
+    <entry src="common application data" translation="СпільніДаніАплікацій" />
+    <entry src="local application data" translation="ЛокальніДаніАплікацій" />
+    <entry src="common admin tools" translation="СпільніАдміністративніІнструменти" />
+    <entry src="admin tools" translation="АдміністративніІнструменти" />
+    <entry src="my documents" translation="МоїДокументи" />
+    <entry src="common documents" translation="СпільніДокументи" />
+    <entry src="user profile" translation="ПрофільКористувача" />
+    <entry src="system x 86" translation="СистемаX86" />
+    <entry src="personal" translation="Персональне" />
+    <entry src="favorites" translation="Улюблені" />
+    <entry src="recent" translation="Останні" />
+    <entry src="send" translation="Відправити" />
+    <entry src="to" translation="До" />
+    <entry src="start menu" translation="СтартовеМеню" />
+    <entry src="my music" translation="МояМузика" />
+    <entry src="common music" translation="СпільнаМузика" />
+    <entry src="my videos" translation="МоєВідео" />
+    <entry src="common videos" translation="СпільнєВідео" />
+    <entry src="my pictures" translation="МоїМалюнки" />
+    <entry src="common pictures" translation="СпільніМалюнки" />
+    <entry src="program files" translation="ПрограмніФайли" />
+    <entry src="program files x 86" translation="ПрограмніФайлиX86" />
+    <entry src="common program files" translation="СпільніПрограмніФайли" />
+    <entry src="common program files x 86" translation="СпільніПрограмніФайлиX86" />
+    <entry src="my computer" translation="МійКомпьютер" />
+    <entry src="network shortcuts" translation="МережевіЯрлики" />
+    <entry src="printer shortcuts" translation="ЯрликиПрінтерів" />
+    <entry src="fonts" translation="Шрифти" />
+    <entry src="templates" translation="Шаблони" />
+    <entry src="common templates" translation="СпільніШаблони" />
+    <entry src="create" translation="Створити" />
+    <entry src="none" translation="Ніяких" />
+    <entry src="do not verify" translation="НеПеревіряти" />
+    <entry src="internet cache" translation="КешІнтернету" />
+    <entry src="cd burning" translation="ЗаписCD" />
+    <entry src="common oem links" translation="СпільніПосиланняOem" />
+    <entry src="resources" translation="Ресурси" />
+    <entry src="localized resources" translation="ЛокалізованіРесурси" />
+    <entry src="cookies" translation="Кукі" />
+    <entry src="history" translation="Історія" />
+    <entry src="startup" translation="Автозапуск" />
+    <entry src="common startup" translation="СпільнийАвтозапуск" />
 </glossary>

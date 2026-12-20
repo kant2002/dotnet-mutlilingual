@@ -1,13 +1,16 @@
-// Generates a translated wrapper for a public static .NET class.
+// Generates a translated wrapper for a public static .NET class, or a translated public enum.
 // Usage: dotnet fsi tools/translate.fsx <assemblyName> <fullTypeName> <language>
 // Example: dotnet fsi tools/translate.fsx System.Console System.Console uk
 // The glossary is read from tools/glossary/<language>.xml. Its `folder` attribute names
 // the output folder under the repository root.
+// A top-level enum is written to its own file. Public enums nested in a static class are written
+// inside its wrapper, and a request for a nested enum generates its declaring class.
 
 #r "nuget: System.Reflection.MetadataLoadContext, 10.0.8"
 
 open System
 open System.Collections.Generic
+open System.Globalization
 open System.IO
 open System.Reflection
 open System.Text
@@ -51,9 +54,16 @@ let primitives =
 
 // "OpenStandardError" -> [ "Open"; "Standard"; "Error" ]
 // Handles acronyms too: "TreatControlCAsInput" -> [ "Treat"; "Control"; "C"; "As"; "Input" ]
+// Digit runs are separate words: "Arg0" -> [ "Arg"; "0" ], "Is64BitProcess" -> [ "Is"; "64"; "Bit"; "Process" ].
 let splitWords (name: string) =
-    [| for m in Regex.Matches(name, @"[A-Z]+(?![a-z])|[A-Z]?[a-z0-9]+") -> m.Value |]
+    [| for m in Regex.Matches(name, @"[A-Z]+(?![a-z])|[A-Z]?[a-z]+|[0-9]+") -> m.Value |]
 
+let isNumber (word: string) = Regex.IsMatch(word, "^[0-9]+$")
+
+// Words kept in their source form on purpose. They are copied without a glossary entry and without a warning.
+let untranslatedWords = set [ "windows" ]
+
+// Numbers are never translated: a number is copied as-is, but may be part of a multi-word glossary key.
 let translateWords (glossary: Map<string, string>) (name: string) =
     let words = splitWords name
     let rec go i acc =
@@ -64,8 +74,9 @@ let translateWords (glossary: Map<string, string>) (name: string) =
                 [ words.Length - i .. -1 .. 1 ]
                 |> List.tryPick (fun n -> Map.tryFind (phrase n) glossary |> Option.map (fun t -> n, t))
             match found with
-            | Some (n, t) -> go (i + n) (t :: acc)
-            | None ->
+            | Some (n, t) when n > 1 || not (isNumber words.[i]) -> go (i + n) (t :: acc)
+            | _ when isNumber words.[i] || untranslatedWords.Contains(words.[i].ToLowerInvariant()) -> go (i + 1) (words.[i] :: acc)
+            | _ ->
                 eprintfn "warning: no glossary entry for '%s' (in '%s')" words.[i] name
                 go (i + 1) (words.[i] :: acc)
     go 0 [] |> String.concat ""
@@ -81,19 +92,39 @@ let usings = HashSet<string>()
 let addUsing (t: Type) =
     if not (isNull t.Namespace) then usings.Add t.Namespace |> ignore
 
-let rec csType (t: Type) : string =
-    if t.IsByRef then csType (t.GetElementType())
-    elif t.IsArray then csType (t.GetElementType()) + "[]"
+// Public enums nested in the wrapped class, keyed by BCL full name, with their translated names.
+let translatedEnums = Dictionary<string, string>()
+
+// Translated enum names are used only in by-value positions. Arrays, generics and ref
+// parameters keep BCL types because no conversion is generated for them.
+let rec csTypeAs (wrapper: bool) (t: Type) : string =
+    if wrapper && translatedEnums.ContainsKey t.FullName then translatedEnums.[t.FullName]
+    elif t.IsByRef then csTypeAs false (t.GetElementType())
+    elif t.IsArray then csTypeAs false (t.GetElementType()) + "[]"
     elif primitives.ContainsKey t.FullName then primitives.[t.FullName]
-    elif t.IsNested then csType t.DeclaringType + "." + t.Name
+    elif t.IsNested then csTypeAs false t.DeclaringType + "." + t.Name
     elif t.IsGenericType then
         addUsing t
         let baseName = t.Name.Substring(0, t.Name.IndexOf('`'))
-        let args = t.GetGenericArguments() |> Array.map csType |> String.concat ", "
+        let args = t.GetGenericArguments() |> Array.map (csTypeAs false) |> String.concat ", "
         sprintf "%s<%s>" baseName args
     else
         addUsing t
         t.Name
+
+let csType = csTypeAs true
+let bclType = csTypeAs false
+
+// Converts between a BCL enum value and its translated enum through the underlying integer type.
+let toWrapper (t: Type) (expr: string) =
+    if translatedEnums.ContainsKey t.FullName then
+        sprintf "(%s)(%s)(%s)" translatedEnums.[t.FullName] (bclType (t.GetEnumUnderlyingType())) expr
+    else expr
+
+let toBcl (t: Type) (expr: string) =
+    if translatedEnums.ContainsKey t.FullName then
+        sprintf "(%s)(%s)(%s)" (bclType t) (bclType (t.GetEnumUnderlyingType())) expr
+    else expr
 
 let modifier (p: ParameterInfo) =
     if p.ParameterType.IsByRef then (if p.IsOut then "out " else "ref ") else ""
@@ -104,11 +135,23 @@ let paramDecl (glossary: Map<string, string>) (p: ParameterInfo) =
     sprintf "%s%s%s %s" pars (modifier p) (csType p.ParameterType) (decapitalize (translateWords glossary p.Name))
 
 let paramCall (glossary: Map<string, string>) (p: ParameterInfo) =
-    sprintf "%s%s" (modifier p) (decapitalize (translateWords glossary p.Name))
+    sprintf "%s%s" (modifier p) (toBcl p.ParameterType (decapitalize (translateWords glossary p.Name)))
 
 let indent (text: string) =
     text.Split('\n') |> Array.map (fun l -> if l = "" then l else "    " + l) |> String.concat "\n"
 
+let enumDecl (glossary: Map<string, string>) (e: Type) =
+    let underlying = e.GetEnumUnderlyingType()
+    let baseClause = if underlying.FullName = "System.Int32" then "" else sprintf " : %s" (bclType underlying)
+    let values =
+        e.GetFields(BindingFlags.Public ||| BindingFlags.Static)
+        |> Array.filter (fun f -> f.IsLiteral)
+        |> Seq.map (fun f -> f.Name, f.GetRawConstantValue())
+        |> Seq.sortBy (fun (_, value) -> Convert.ToDecimal(value, CultureInfo.InvariantCulture))
+        |> Seq.map (fun (name, value) ->
+            sprintf "%s = %s" (translateName glossary name) (Convert.ToString(value, CultureInfo.InvariantCulture)))
+        |> Seq.toArray
+    sprintf "public enum %s%s\n{\n%s\n}" (translateName glossary e.Name) baseClause (indent (String.concat ",\n" values))
 
 // netstandard2.0 reference assemblies from the NETStandard.Library package. Types are read
 // from these instead of the running runtime, so only APIs that exist on netstandard2.0 are emitted.
@@ -127,22 +170,32 @@ let generate (glossary: Glossary) (asmName: string) (typeName: string) =
     let translate = translateName entries
     let resolver = PathAssemblyResolver(Directory.GetFiles(referenceFolder (), "*.dll"))
     use ctx = new MetadataLoadContext(resolver, "netstandard")
-    let t = ctx.LoadFromAssemblyName(AssemblyName(asmName)).GetType(typeName, true)
-    if not (t.IsPublic && t.IsAbstract && t.IsSealed) then
+    let requested = ctx.LoadFromAssemblyName(AssemblyName(asmName)).GetType(typeName, true)
+    let t =
+        if requested.IsEnum && requested.IsNested then
+            eprintfn "note: nested enum '%s' is generated inside its declaring class" typeName
+            requested.DeclaringType
+        else requested
+    if t.IsEnum && not t.IsPublic then failwithf "'%s' is not a public enum" typeName
+    if not t.IsEnum && not (t.IsPublic && t.IsAbstract && t.IsSealed) then
         failwithf "'%s' is not a public static class" typeName
 
     let flags = BindingFlags.Public ||| BindingFlags.Static ||| BindingFlags.DeclaredOnly
     let src = t.FullName.Replace('+', '.')
     let members = ResizeArray<string>()
+    let nestedEnums = t.GetNestedTypes(BindingFlags.Public) |> Array.filter (fun n -> n.IsEnum)
+    for e in nestedEnums do translatedEnums.[e.FullName] <- translate e.Name
 
     for p in t.GetProperties(flags) do
         let decl = sprintf "public static %s %s" (csType p.PropertyType) (translate p.Name)
         let target = sprintf "%s.%s" src p.Name
         let hasGet = not (isNull p.GetMethod)
         let hasSet = not (isNull p.SetMethod)
-        if hasGet && hasSet then members.Add(sprintf "%s { get => %s; set => %s = value; }" decl target target)
-        elif hasGet then members.Add(sprintf "%s => %s;" decl target)
-        elif hasSet then members.Add(sprintf "%s { set => %s = value; }" decl target)
+        let getter = toWrapper p.PropertyType target
+        let setter = sprintf "%s = %s;" target (toBcl p.PropertyType "value")
+        if hasGet && hasSet then members.Add(sprintf "%s { get => %s; set => %s }" decl getter setter)
+        elif hasGet then members.Add(sprintf "%s => %s;" decl getter)
+        elif hasSet then members.Add(sprintf "%s { set => %s }" decl setter)
 
     for e in t.GetEvents(flags) do
         members.Add(
@@ -158,7 +211,10 @@ let generate (glossary: Glossary) (asmName: string) (typeName: string) =
                 let decl = ps |> Array.map (paramDecl entries) |> String.concat ", "
                 let call = ps |> Array.map (paramCall entries) |> String.concat ", "
                 let ret = csType m.ReturnType
-                members.Add(sprintf "public static %s %s(%s) => %s.%s(%s);" ret (translate m.Name) decl src m.Name call)
+                let invoke = sprintf "%s.%s(%s)" src m.Name call
+                members.Add(sprintf "public static %s %s(%s) => %s;" ret (translate m.Name) decl (toWrapper m.ReturnType invoke))
+
+    for e in nestedEnums do members.Add(enumDecl entries e)
 
     // Folder and namespace follow the .NET project convention: the first segment of the
     // assembly name is the root namespace, further namespace segments become folders.
@@ -174,8 +230,13 @@ let generate (glossary: Glossary) (asmName: string) (typeName: string) =
     let className = translate t.Name
 
     let usingBlock = usings |> Seq.sort |> Seq.map (sprintf "using %s;") |> String.concat "\n"
-    let body = members |> Seq.map indent |> String.concat "\n"
-    let text = sprintf "%s\n\nnamespace %s;\n\npublic static class %s\n{\n%s\n}\n" usingBlock ns className body
+    let text =
+        if t.IsEnum then
+            let header = if usingBlock = "" then "" else usingBlock + "\n\n"
+            sprintf "%snamespace %s;\n\n%s\n" header ns (enumDecl entries t)
+        else
+            let body = members |> Seq.map indent |> String.concat "\n"
+            sprintf "%s\n\nnamespace %s;\n\npublic static class %s\n{\n%s\n}\n" usingBlock ns className body
 
     Directory.CreateDirectory folder |> ignore
     let path = Path.Combine(folder, className + ".cs")

@@ -69,11 +69,11 @@ static Система.Консоль.ВисотаБуфера.get -> int
 static Система.Консоль.ВисотаБуфера.set -> void
 static Система.Консоль.ВисотаВікна.get -> int
 static Система.Консоль.ВисотаВікна.set -> void
-static Система.Консоль.ВстановитиВихід(System.IO.TextWriter newOut) -> void
+static Система.Консоль.ВстановитиВивід(System.IO.TextWriter новийВивід) -> void
 static Система.Консоль.ВстановитиВхід(System.IO.TextReader newIn) -> void
 static Система.Консоль.ВстановитиПозиціюВікна(int ліво, int верх) -> void
 static Система.Консоль.ВстановитиПозиціюКурсора(int ліво, int верх) -> void
-static Система.Консоль.ВстановитиПомилку(System.IO.TextWriter newError) -> void
+static Система.Консоль.ВстановитиПомилку(System.IO.TextWriter новаПомилка) -> void
 static Система.Консоль.ВстановитиРазмірВікна(int ширина, int висота) -> void
 static Система.Консоль.ВстановитиРозмірБуфера(int ширина, int висота) -> void
 static Система.Консоль.Вхід.get -> System.IO.TextReader
@@ -94,8 +94,8 @@ static Система.Консоль.КодировкаВиводу.get -> Syste
 static Система.Консоль.КодировкаВиводу.set -> void
 static Система.Консоль.КодировкаВходу.get -> System.Text.Encoding
 static Система.Консоль.КодировкаВходу.set -> void
-static Система.Консоль.КолірПередньгоФону.get -> System.ConsoleColor
-static Система.Консоль.КолірПередньгоФону.set -> void
+static Система.Консоль.КолірПередньогоФону.get -> System.ConsoleColor
+static Система.Консоль.КолірПередньогоФону.set -> void
 static Система.Консоль.КурсорВидим.get -> bool
 static Система.Консоль.КурсорВидим.set -> void
 static Система.Консоль.ЛівоВікна.get -> int
@@ -107,7 +107,7 @@ static Система.Консоль.НайбільшаШиринаВікна.ge
 static Система.Консоль.Написати(bool значення) -> void
 static Система.Консоль.Написати(char значення) -> void
 static Система.Консоль.Написати(char[] буфер) -> void
-static Система.Консоль.Написати(char[] буфер, int індекс, int количество) -> void
+static Система.Консоль.Написати(char[] буфер, int індекс, int кількість) -> void
 static Система.Консоль.Написати(decimal значення) -> void
 static Система.Консоль.Написати(double значення) -> void
 static Система.Консоль.Написати(float значення) -> void
@@ -124,7 +124,7 @@ static Система.Консоль.Написати(ulong значення) ->
 static Система.Консоль.НаписатиРядок() -> void
 static Система.Консоль.НаписатиРядок(bool значення) -> void
 static Система.Консоль.НаписатиРядок(char[] буфер) -> void
-static Система.Консоль.НаписатиРядок(char[] буфер, int индекс, int количество) -> void
+static Система.Консоль.НаписатиРядок(char[] буфер, int індекс, int кількість) -> void
 static Система.Консоль.НаписатиРядок(decimal значення) -> void
 static Система.Консоль.НаписатиРядок(double значення) -> void
 static Система.Консоль.НаписатиРядок(int значення) -> void
@@ -141,7 +141,7 @@ static Система.Консоль.Помилка.get -> System.IO.TextWriter
 static Система.Консоль.ПомилкаПеренаправлена.get -> bool
 static Система.Консоль.Прочитати() -> int
 static Система.Консоль.ПрочитатиКнопку() -> System.ConsoleKeyInfo
-static Система.Консоль.ПрочитатиКнопку(bool перехватить) -> System.ConsoleKeyInfo
+static Система.Консоль.ПрочитатиКнопку(bool перехопити) -> System.ConsoleKeyInfo
 static Система.Консоль.ПрочитатиРядок() -> string
 static Система.Консоль.РозмірКурсора.get -> int
 static Система.Консоль.РозмірКурсора.set -> void

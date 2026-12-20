@@ -4,6 +4,8 @@
 // The glossary is read from tools/glossary/<language>.xml. Its `folder` attribute names
 // the output folder under the repository root.
 
+#r "nuget: System.Reflection.MetadataLoadContext, 10.0.8"
+
 open System
 open System.Collections.Generic
 open System.IO
@@ -97,7 +99,8 @@ let modifier (p: ParameterInfo) =
     if p.ParameterType.IsByRef then (if p.IsOut then "out " else "ref ") else ""
 
 let paramDecl (glossary: Map<string, string>) (p: ParameterInfo) =
-    let pars = if p.IsDefined(typeof<ParamArrayAttribute>, false) then "params " else ""
+    let isParams = p.GetCustomAttributesData() |> Seq.exists (fun a -> a.AttributeType.FullName = "System.ParamArrayAttribute")
+    let pars = if isParams then "params " else ""
     sprintf "%s%s%s %s" pars (modifier p) (csType p.ParameterType) (decapitalize (translateWords glossary p.Name))
 
 let paramCall (glossary: Map<string, string>) (p: ParameterInfo) =
@@ -107,10 +110,24 @@ let indent (text: string) =
     text.Split('\n') |> Array.map (fun l -> if l = "" then l else "    " + l) |> String.concat "\n"
 
 
+// netstandard2.0 reference assemblies from the NETStandard.Library package. Types are read
+// from these instead of the running runtime, so only APIs that exist on netstandard2.0 are emitted.
+let referenceFolder () =
+    let packages =
+        match Environment.GetEnvironmentVariable "NUGET_PACKAGES" with
+        | null | "" -> Path.Combine(Environment.GetFolderPath Environment.SpecialFolder.UserProfile, ".nuget", "packages")
+        | p -> p
+    let dir = Path.Combine(packages, "netstandard.library", "2.0.3", "build", "netstandard2.0", "ref")
+    if not (Directory.Exists dir) then
+        failwithf "netstandard2.0 reference assemblies not found at '%s'. Run 'dotnet restore' on the netstandard2.0 project first." dir
+    dir
+
 let generate (glossary: Glossary) (asmName: string) (typeName: string) =
     let entries = glossary.Entries
     let translate = translateName entries
-    let t = (Assembly.Load asmName).GetType(typeName, true)
+    let resolver = PathAssemblyResolver(Directory.GetFiles(referenceFolder (), "*.dll"))
+    use ctx = new MetadataLoadContext(resolver, "netstandard")
+    let t = ctx.LoadFromAssemblyName(AssemblyName(asmName)).GetType(typeName, true)
     if not (t.IsPublic && t.IsAbstract && t.IsSealed) then
         failwithf "'%s' is not a public static class" typeName
 

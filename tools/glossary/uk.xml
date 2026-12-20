@@ -1,0 +1,76 @@
+<glossary folder="Українська">
+    <entry src="system" translation="Система" />
+    <entry src="runtime" translation="СередаВиконування" />
+    <entry src="console" translation="Консоль" />
+    <entry src="background" translation="Фоновий" />
+    <entry src="back" translation="Фоновий" />
+    <entry src="foreground" translation="Передній" />
+    <entry src="fore" translation="Передній" />
+    <entry src="foreground color" translation="КолірПередньогоФону" />
+    <entry src="color" translation="Колір" />
+    <entry src="buffer" translation="Буфер" />
+    <entry src="height" translation="Висота" />
+    <entry src="width" translation="Ширина" />
+    <entry src="caps lock" translation="БлокЗагол" />
+    <entry src="number lock" translation="БлокЦифр" />
+    <entry src="cursor" translation="Курсор" />
+    <entry src="left" translation="Ліво" />
+    <entry src="top" translation="Верх" />
+    <entry src="size" translation="Розмір" />
+    <entry src="visible" translation="Видимий" />
+    <entry src="error" translation="Помилка" />
+    <entry src="standard error" translation="СтандартнуПомилку" />
+    <entry src="new error" translation="НовуПомилку" />
+    <entry src="set error" translation="ВстановитиПомилку" />
+    <entry src="in" translation="Вхід" />
+    <entry src="input" translation="Вхід" />
+    <entry src="out" translation="Вихід" />
+    <entry src="output" translation="Вихід" />
+    <entry src="standard" translation="Стандартний" />
+    <entry src="open" translation="Відкрити" />
+    <entry src="encoding" translation="Кодування" />
+    <entry src="is" translation="" />
+    <entry src="redirected" translation="Перенаправлен" />
+    <entry src="title" translation="Заголовок" />
+    <entry src="treat" translation="Обробляти" />
+    <entry src="control" translation="Control" />
+    <entry src="c" translation="C" />
+    <entry src="as" translation="Як" />
+    <entry src="available" translation="Доступна" />
+    <entry src="key" translation="Кнопка" />
+    <entry src="read key" translation="ПрочитатиКнопку" />
+    <entry src="cancel key press" translation="КнопкаВідміниНатиснена" />
+    <entry src="cancel" translation="Відміни" />
+    <entry src="press" translation="Натиснена" />
+    <entry src="largest" translation="Найбільша" />
+    <entry src="window" translation="Вікно" />
+    <entry src="beep" translation="Гудок" />
+    <entry src="clear" translation="Очистити" />
+    <entry src="move" translation="Перемістити" />
+    <entry src="area" translation="Область" />
+    <entry src="source" translation="Джерело" />
+    <entry src="target" translation="Одержувач" />
+    <entry src="char" translation="Символ" />
+    <entry src="set buffer size" translation="ВстановитиРозмірБуфера" />
+    <entry src="set cursor position" translation="ВстановитиПозиціюКурсора" />
+    <entry src="set" translation="Встановити" />
+    <entry src="get" translation="Отримати" />
+    <entry src="handle" translation="Дескриптор" />
+    <entry src="reset" translation="Скинути" />
+    <entry src="position" translation="Позиція" />
+    <entry src="read" translation="Прочитати" />
+    <entry src="line" translation="Рядок" />
+    <entry src="write" translation="Написати" />
+    <entry src="value" translation="Значення" />
+    <entry src="format" translation="Формат" />
+    <entry src="arg" translation="Арг" />
+    <entry src="arg0" translation="Арг0" />
+    <entry src="arg1" translation="Арг1" />
+    <entry src="arg2" translation="Арг2" />
+    <entry src="index" translation="Індекс" />
+    <entry src="count" translation="Кількість" />
+    <entry src="new" translation="Новий" />
+    <entry src="frequency" translation="Частота" />
+    <entry src="duration" translation="Тривалість" />
+    <entry src="intercept" translation="Перехопити" />
+</glossary>

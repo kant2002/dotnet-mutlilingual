@@ -1,6 +1,8 @@
 // Generates a translated wrapper for a public static .NET class.
-// Usage: dotnet fsi tools/translate.fsx <assemblyName> <fullTypeName> <outputRoot>
-// Example: dotnet fsi tools/translate.fsx System.Console System.Console Українська
+// Usage: dotnet fsi tools/translate.fsx <assemblyName> <fullTypeName> <language>
+// Example: dotnet fsi tools/translate.fsx System.Console System.Console uk
+// The glossary is read from tools/glossary/<language>.xml. Its `folder` attribute names
+// the output folder under the repository root.
 
 open System
 open System.Collections.Generic
@@ -8,86 +10,21 @@ open System.IO
 open System.Reflection
 open System.Text
 open System.Text.RegularExpressions
+open System.Xml.Linq
 
-// Ukrainian glossary. Keys are lowercase words or space-separated phrases (longest match wins).
-// An empty value drops the word (like "Is" in IsInputRedirected).
-let glossary =
-    Map.ofList [
-        "system", "Система"
-        "runtime", "СередаВиконування"
-        "console", "Консоль"
-        "background", "Фоновий"
-        "back", "Фоновий"
-        "foreground", "Передній"
-        "fore", "Передній"
-        "foreground color", "КолірПередньогоФону"
-        "color", "Колір"
-        "buffer", "Буфер"
-        "height", "Висота"
-        "width", "Ширина"
-        "caps lock", "БлокЗагол"
-        "number lock", "БлокЦифр"
-        "cursor", "Курсор"
-        "left", "Ліво"
-        "top", "Верх"
-        "size", "Розмір"
-        "visible", "Видимий"
-        "error", "Помилка"
-        "standard error", "СтандартнуПомилку"
-        "new error", "НовуПомилку"
-        "set error", "ВстановитиПомилку"
-        "in", "Вхід"
-        "input", "Вхід"
-        "out", "Вихід"
-        "output", "Вихід"
-        "standard", "Стандартний"
-        "open", "Відкрити"
-        "encoding", "Кодування"
-        "is", ""
-        "redirected", "Перенаправлен"
-        "title", "Заголовок"
-        "treat", "Обробляти"
-        "control", "Control"
-        "c", "C"
-        "as", "Як"
-        "available", "Доступна"
-        "key", "Кнопка"
-        "read key", "ПрочитатиКнопку"
-        "cancel key press", "КнопкаВідміниНатиснена"
-        "cancel", "Відміни"
-        "press", "Натиснена"
-        "largest", "Найбільша"
-        "window", "Вікно"
-        "beep", "Гудок"
-        "clear", "Очистити"
-        "move", "Перемістити"
-        "area", "Область"
-        "source", "Джерело"
-        "target", "Одержувач"
-        "char", "Символ"
-        "set buffer size", "ВстановитиРозмірБуфера"
-        "set cursor position", "ВстановитиПозиціюКурсора"
-        "set", "Встановити"
-        "get", "Отримати"
-        "handle", "Дескриптор"
-        "reset", "Скинути"
-        "position", "Позиція"
-        "read", "Прочитати"
-        "line", "Рядок"
-        "write", "Написати"
-        "value", "Значення"
-        "format", "Формат"
-        "arg", "Арг"
-        "arg0", "Арг0"
-        "arg1", "Арг1"
-        "arg2", "Арг2"
-        "index", "Індекс"
-        "count", "Кількість"
-        "new", "Новий"
-        "frequency", "Частота"
-        "duration", "Тривалість"
-        "intercept", "Перехопити"
-    ]
+type Glossary = { Folder: string; Entries: Map<string, string> }
+
+// Keys are lowercase words or space-separated phrases (longest match wins).
+// An empty translation drops the word (like "is" in IsInputRedirected).
+let loadGlossary (language: string) : Glossary =
+    let path = Path.Combine(__SOURCE_DIRECTORY__, "glossary", language + ".xml")
+    if not (File.Exists path) then failwithf "Language %s is not supported for translation" language
+    let root = XDocument.Load(path).Root
+    { Folder = root.Attribute("folder").Value
+      Entries =
+        root.Elements("entry")
+        |> Seq.map (fun e -> e.Attribute("src").Value.ToLowerInvariant(), e.Attribute("translation").Value)
+        |> Map.ofSeq }
 
 // C# keyword names for the primitive types the generator may meet in signatures.
 let primitives =
@@ -115,7 +52,7 @@ let primitives =
 let splitWords (name: string) =
     [| for m in Regex.Matches(name, @"[A-Z]+(?![a-z])|[A-Z]?[a-z0-9]+") -> m.Value |]
 
-let translateWords (name: string) =
+let translateWords (glossary: Map<string, string>) (name: string) =
     let words = splitWords name
     let rec go i acc =
         if i >= words.Length then List.rev acc
@@ -133,8 +70,9 @@ let translateWords (name: string) =
 
 let capitalize (s: string) = if s = "" then s else string (Char.ToUpperInvariant s.[0]) + s.Substring 1
 let decapitalize (s: string) = if s = "" then s else string (Char.ToLowerInvariant s.[0]) + s.Substring 1
-let translateName (name: string) = capitalize (translateWords name)
-let translateAssembly (name: string) = name.Split('.') |> Array.map translateName |> String.concat "."
+let translateName (glossary: Map<string, string>) (name: string) = capitalize (translateWords glossary name)
+let translateAssembly (glossary: Map<string, string>) (name: string) =
+    name.Split('.') |> Array.map (translateName glossary) |> String.concat "."
 
 let usings = HashSet<string>()
 
@@ -158,18 +96,20 @@ let rec csType (t: Type) : string =
 let modifier (p: ParameterInfo) =
     if p.ParameterType.IsByRef then (if p.IsOut then "out " else "ref ") else ""
 
-let paramDecl (p: ParameterInfo) =
+let paramDecl (glossary: Map<string, string>) (p: ParameterInfo) =
     let pars = if p.IsDefined(typeof<ParamArrayAttribute>, false) then "params " else ""
-    sprintf "%s%s%s %s" pars (modifier p) (csType p.ParameterType) (decapitalize (translateWords p.Name))
+    sprintf "%s%s%s %s" pars (modifier p) (csType p.ParameterType) (decapitalize (translateWords glossary p.Name))
 
-let paramCall (p: ParameterInfo) =
-    sprintf "%s%s" (modifier p) (decapitalize (translateWords p.Name))
+let paramCall (glossary: Map<string, string>) (p: ParameterInfo) =
+    sprintf "%s%s" (modifier p) (decapitalize (translateWords glossary p.Name))
 
 let indent (text: string) =
     text.Split('\n') |> Array.map (fun l -> if l = "" then l else "    " + l) |> String.concat "\n"
 
 
-let generate (asmName: string) (typeName: string) (outRoot: string) =
+let generate (glossary: Glossary) (asmName: string) (typeName: string) =
+    let entries = glossary.Entries
+    let translate = translateName entries
     let t = (Assembly.Load asmName).GetType(typeName, true)
     if not (t.IsPublic && t.IsAbstract && t.IsSealed) then
         failwithf "'%s' is not a public static class" typeName
@@ -179,7 +119,7 @@ let generate (asmName: string) (typeName: string) (outRoot: string) =
     let members = ResizeArray<string>()
 
     for p in t.GetProperties(flags) do
-        let decl = sprintf "public static %s %s" (csType p.PropertyType) (translateName p.Name)
+        let decl = sprintf "public static %s %s" (csType p.PropertyType) (translate p.Name)
         let target = sprintf "%s.%s" src p.Name
         let hasGet = not (isNull p.GetMethod)
         let hasSet = not (isNull p.SetMethod)
@@ -190,7 +130,7 @@ let generate (asmName: string) (typeName: string) (outRoot: string) =
     for e in t.GetEvents(flags) do
         members.Add(
             sprintf "public static event %s %s\n{\n    add { %s.%s += value; }\n    remove { %s.%s -= value; }\n}"
-                (csType e.EventHandlerType) (translateName e.Name) src e.Name src e.Name)
+                (csType e.EventHandlerType) (translate e.Name) src e.Name src e.Name)
 
     for m in t.GetMethods(flags) do
         if not m.IsSpecialName then
@@ -198,20 +138,21 @@ let generate (asmName: string) (typeName: string) (outRoot: string) =
                 eprintfn "warning: skipped generic method '%s'" m.Name
             else
                 let ps = m.GetParameters()
-                let decl = ps |> Array.map paramDecl |> String.concat ", "
-                let call = ps |> Array.map paramCall |> String.concat ", "
+                let decl = ps |> Array.map (paramDecl entries) |> String.concat ", "
+                let call = ps |> Array.map (paramCall entries) |> String.concat ", "
                 let ret = csType m.ReturnType
-                members.Add(sprintf "public static %s %s(%s) => %s.%s(%s);" ret (translateName m.Name) decl src m.Name call)
+                members.Add(sprintf "public static %s %s(%s) => %s.%s(%s);" ret (translate m.Name) decl src m.Name call)
 
     // Folder and namespace follow the .NET project convention: the first segment of the
     // assembly name is the root namespace, further namespace segments become folders.
     let rootNs = asmName.Split('.').[0]
     let nsParts = (if isNull t.Namespace then "" else t.Namespace).Split('.', StringSplitOptions.RemoveEmptyEntries)
     let nested = if nsParts.Length > 0 && nsParts.[0] = rootNs then nsParts.[1..] else nsParts
-    let translatedNested = nested |> Array.map translateName
-    let ns = String.Join(".", Array.append [| translateName rootNs |] translatedNested)
-    let folder = Path.Combine(Array.append [| outRoot; translateAssembly asmName |] translatedNested)
-    let className = translateName t.Name
+    let translatedNested = nested |> Array.map translate
+    let ns = String.Join(".", Array.append [| translate rootNs |] translatedNested)
+    let repoRoot = Path.GetFullPath(Path.Combine(__SOURCE_DIRECTORY__, ".."))
+    let folder = Path.Combine(Array.append [| repoRoot; glossary.Folder; translateAssembly entries asmName |] translatedNested)
+    let className = translate t.Name
 
     let usingBlock = usings |> Seq.sort |> Seq.map (sprintf "using %s;") |> String.concat "\n"
     let body = members |> Seq.map indent |> String.concat "\n"
@@ -223,5 +164,5 @@ let generate (asmName: string) (typeName: string) (outRoot: string) =
     printfn "Generated %s" path
 
 match fsi.CommandLineArgs |> Array.skip 1 with
-| [| asmName; typeName; outRoot |] -> generate asmName typeName outRoot
-| _ -> eprintfn "Usage: dotnet fsi translate.fsx <assemblyName> <fullTypeName> <outputRoot>"
+| [| asmName; typeName; language |] -> generate (loadGlossary language) asmName typeName
+| _ -> eprintfn "Usage: dotnet fsi translate.fsx <assemblyName> <fullTypeName> <language>"

@@ -8,7 +8,6 @@
     <LangVersion>10</LangVersion>
     <PackageReadmeFile>README.md</PackageReadmeFile>
     <PackageLicenseExpression>MIT</PackageLicenseExpression>
-        <PerformApiCheck>true</PerformApiCheck>
     <PackageId>Ukrainian.Microsoft.AspNetCore.HttpLogging</PackageId>
     <Description>Переклад `Microsoft.AspNetCore.HttpLogging` на українську.</Description>
   </PropertyGroup>

@@ -16,3 +16,6 @@ dotnet build .\Українська\Система.СередаВиконува�
 ```
 dotnet fsi tools/validate-glossary.fsx
 ```
+
+## Public API surface check
+

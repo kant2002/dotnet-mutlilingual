@@ -1,0 +1,18 @@
+<Project>
+	<PropertyGroup>
+		<PerformApiCheck Condition="$(PerformApiCheck) == ''">false</PerformApiCheck>
+	</PropertyGroup>
+
+	<ItemGroup Condition="$(PerformApiCheck) == True">
+	  <AdditionalFiles Include="PublicApi\$(TargetFramework)\PublicAPI.Shipped.txt" />
+	  <AdditionalFiles Include="PublicApi\$(TargetFramework)\PublicAPI.Unshipped.txt" />
+	  <None Include="PublicApi\*\PublicAPI.Shipped.txt" />
+	  <None Include="PublicApi\*\PublicAPI.Unshipped.txt" />
+	</ItemGroup>
+
+	<ItemGroup Condition="$(PerformApiCheck) == True">
+	  <PackageReference Include="Microsoft.CodeAnalysis.PublicApiAnalyzers" Version="5.6.0" Condition=" $(OS) == 'Windows_NT'">
+	    <PrivateAssets>All</PrivateAssets>
+	  </PackageReference>
+	</ItemGroup>
+</Project>

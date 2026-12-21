@@ -1,5 +1,7 @@
 using System;
+using System.Collections;
 using System.ComponentModel.DataAnnotations;
+using System.Reflection;
 
 namespace Система.КомпонентнаМодель.АннотаціїДаних;
 
@@ -13,4 +15,16 @@ public class ВиключенняВалідації : ValidationException
     public ValidationAttribute АтрибутВалідації => base.ValidationAttribute;
     public ValidationResult РезультатВалідації => base.ValidationResult;
     public object Значення => base.Value;
+    public IDictionary Дані => base.Data;
+    public string ПосиланняНаДовідку { get => base.HelpLink; set => base.HelpLink = value; }
+    public Exception ВнутрішнєВиключення => base.InnerException;
+    public string Повідомлення => base.Message;
+    public string Джерело { get => base.Source; set => base.Source = value; }
+    public string ТрасіровкаСтека => base.StackTrace;
+    public MethodBase ЦільовийМетод => base.TargetSite;
+    public virtual Exception ОтриматиБазовеВиключення() => base.GetBaseException();
+    public override Exception GetBaseException() => this.ОтриматиБазовеВиключення();
+    public Type ОтриматиТип() => base.GetType();
+    public virtual string ВРядок() => base.ToString();
+    public override string ToString() => this.ВРядок();
 }

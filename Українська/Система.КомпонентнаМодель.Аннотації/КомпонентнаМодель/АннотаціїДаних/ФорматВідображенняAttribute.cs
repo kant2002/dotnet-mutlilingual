@@ -12,5 +12,14 @@ public class ФорматВідображенняAttribute : DisplayFormatAttrib
     public bool КодуватиГіпертекст { get => base.HtmlEncode; set => base.HtmlEncode = value; }
     public string ТекстВідображенняНуля { get => base.NullDisplayText; set => base.NullDisplayText = value; }
     public Type ТипРесурсуТекстуВідображенняНуля { get => base.NullDisplayTextResourceType; set => base.NullDisplayTextResourceType = value; }
+    public object ІдТипу => base.TypeId;
     public string ОтриматиТекстВідображенняНуля() => base.GetNullDisplayText();
+    public virtual bool Дорівнює(object обєкт) => base.Equals(обєкт);
+    public override bool Equals(object obj) => this.Дорівнює(obj);
+    public virtual int ОтриматиХешКод() => base.GetHashCode();
+    public override int GetHashCode() => this.ОтриматиХешКод();
+    public virtual bool ЄАтрибутомЗаЗамовчуванням() => base.IsDefaultAttribute();
+    public override bool IsDefaultAttribute() => this.ЄАтрибутомЗаЗамовчуванням();
+    public virtual bool Відповідає(object обєкт) => base.Match(обєкт);
+    public override bool Match(object obj) => this.Відповідає(obj);
 }

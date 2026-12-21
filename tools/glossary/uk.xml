@@ -320,4 +320,14 @@
     <entry src="validation exception" translation="ВиключенняВалідації" />
     <entry src="validation result" translation="РезультатВалідації" />
     <entry src="get validation result" translation="ОтриматиРезультатВалідації" />
+    <entry src="data" translation="Дані" />
+
+    <entry src="match" translation="Відповідає" />
+    <entry src="type id" translation="ІдТипу" />
+    <entry src="is default attribute" translation="ЄАтрибутомЗаЗамовчуванням" />
+    <entry src="get base exception" translation="ОтриматиБазовеВиключення" />
+
+    <entry src="help link" translation="ПосиланняНаДовідку" />
+
+    <entry src="target site" translation="ЦільовийМетод" />
 </glossary>

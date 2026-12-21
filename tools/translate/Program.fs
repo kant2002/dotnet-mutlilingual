@@ -6,6 +6,7 @@
 // A top-level enum is written to its own file. Public enums nested in a class are written
 // inside its wrapper, and a request for a nested enum generates its declaring class.
 // A non-sealed class is wrapped by a derived class, so its instance members call through `base`.
+// Members inherited from parent classes (up to, but not including, System.Object) are translated too.
 
 open System
 open System.Collections.Generic
@@ -68,8 +69,9 @@ let splitWords (name: string) =
 
 let isNumber (word: string) = Regex.IsMatch(word, "^[0-9]+$")
 
-// Words kept in their source form on purpose. They are copied without a glossary entry and without a warning.
-let untranslatedWords = set [ "windows"; "utc" ]
+// Words and phrases kept in their source form on purpose (technical terms). They are copied without a
+// glossary entry and without a warning. Phrases use the same lowercase space-separated form as glossary keys.
+let untranslatedWords = set [ "windows"; "utc"; "h result" ]
 
 // Numbers are never translated: a number is copied as-is, but may be part of a multi-word glossary key.
 let translateWords (glossary: Map<string, string>) (name: string) =
@@ -80,7 +82,11 @@ let translateWords (glossary: Map<string, string>) (name: string) =
             let phrase n = String.Join(" ", words.[i .. i + n - 1]).ToLowerInvariant()
             let found =
                 [ words.Length - i .. -1 .. 1 ]
-                |> List.tryPick (fun n -> Map.tryFind (phrase n) glossary |> Option.map (fun t -> n, t))
+                |> List.tryPick (fun n ->
+                    match Map.tryFind (phrase n) glossary with
+                    | Some t -> Some (n, t)
+                    | None when untranslatedWords.Contains(phrase n) -> Some (n, String.concat "" words.[i .. i + n - 1])
+                    | None -> None)
             match found with
             | Some (n, t) when n > 1 || not (isNumber words.[i]) -> go (i + n) (t :: acc)
             | _ when isNumber words.[i] || untranslatedWords.Contains(words.[i].ToLowerInvariant()) -> go (i + 1) (words.[i] :: acc)
@@ -216,7 +222,15 @@ let registerGeneratedEnums (glossary: Glossary) (asmName: string) (wrapperNs: st
 
 let generate (glossary: Glossary) (asmName: string) (typeName: string) =
     let entries = glossary.Entries
-    let translate = translateName entries
+    let translate =
+        let cache = Dictionary<string, string>()
+        fun (name: string) ->
+            match cache.TryGetValue name with
+            | true, v -> v
+            | _ ->
+                let v = translateName entries name
+                cache.[name] <- v
+                v
     let resolver = PathAssemblyResolver(referenceFolders asmName |> Seq.collect (fun d -> Directory.GetFiles(d, "*.dll")))
     use ctx = new MetadataLoadContext(resolver, "netstandard")
     let requested = ctx.LoadFromAssemblyName(AssemblyName(asmName)).GetType(typeName, true)
@@ -231,7 +245,6 @@ let generate (glossary: Glossary) (asmName: string) (typeName: string) =
         failwithf "'%s' is not a public static class, public enum or public non-sealed class" typeName
     if t.IsGenericTypeDefinition then failwithf "'%s' is a generic type, which is not supported" typeName
 
-    let flags = BindingFlags.Public ||| BindingFlags.Static ||| BindingFlags.Instance ||| BindingFlags.DeclaredOnly
     let src = t.FullName.Replace('+', '.')
     let folder, ns = targetOf glossary asmName t
     // C# and F# let an attribute be applied without its "Attribute" suffix, which only works
@@ -246,11 +259,41 @@ let generate (glossary: Glossary) (asmName: string) (typeName: string) =
     let nestedEnums = t.GetNestedTypes(BindingFlags.Public) |> Array.filter (fun n -> n.IsEnum)
     for e in nestedEnums do translatedEnums.[e.FullName] <- translate e.Name
 
+    // Members come from the class and its parent classes up to System.Object. A parent member is
+    // skipped when a more derived class declares one with the same signature (an override or `new`).
+    // Static members are taken only from the class itself.
+    let hierarchy =
+        let rec up (x: Type) = if isNull x || x.FullName = "System.Object" then [] else x :: up x.BaseType
+        if t.IsEnum then [] elif isStatic then [ t ] else up t
+    let declared (x: Type) =
+        BindingFlags.Public ||| BindingFlags.Instance ||| BindingFlags.DeclaredOnly
+        ||| (if obj.ReferenceEquals(x, t) then BindingFlags.Static else BindingFlags.Default)
+    let signatureKey (name: string) (ps: ParameterInfo[]) =
+        name + "(" + (ps |> Array.map (fun p -> p.ParameterType.FullName) |> String.concat ",") + ")"
+    let collect (get: Type -> 'M[]) (key: 'M -> string) =
+        let seen = HashSet<string>()
+        [| for x in hierarchy do
+               for m in get x do
+                   if seen.Add(key m) then yield m |]
+    let properties =
+        collect (fun x -> x.GetProperties(declared x)) (fun p -> signatureKey p.Name (p.GetIndexParameters()))
+        |> Array.filter (fun p ->
+            if p.GetIndexParameters().Length > 0 then
+                eprintfn "warning: skipped indexer '%s'" p.Name
+                false
+            else true)
+    let events = collect (fun x -> x.GetEvents(declared x)) (fun e -> e.Name)
+    let methods =
+        collect (fun x -> x.GetMethods(declared x)) (fun m -> signatureKey m.Name (m.GetParameters()))
+        // Formatter-based serialization (Exception.GetObjectData) is obsolete since .NET 8 (SYSLIB0051).
+        |> Array.filter (fun m ->
+            m.GetParameters() |> Array.forall (fun p -> p.ParameterType.FullName <> "System.Runtime.Serialization.SerializationInfo"))
+
     if not t.IsEnum then
         let signature =
             Seq.concat [
-                t.GetProperties(flags) |> Seq.map (fun p -> p.PropertyType)
-                t.GetMethods(flags) |> Seq.collect (fun m -> Seq.append [ m.ReturnType ] (m.GetParameters() |> Seq.map (fun p -> p.ParameterType)))
+                properties |> Seq.map (fun p -> p.PropertyType)
+                methods |> Seq.collect (fun m -> Seq.append [ m.ReturnType ] (m.GetParameters() |> Seq.map (fun p -> p.ParameterType)))
                 ctors |> Seq.collect (fun c -> c.GetParameters() |> Seq.map (fun p -> p.ParameterType))
             ]
         registerGeneratedEnums glossary asmName ns signature
@@ -260,6 +303,9 @@ let generate (glossary: Glossary) (asmName: string) (typeName: string) =
     let checkConcrete (m: MethodInfo) =
         if not (isNull m) && m.IsAbstract then
             failwithf "'%s' has abstract member '%s', which is not supported" typeName m.Name
+    // A derived wrapper already inherits members whose name stays the same after translation
+    // (e.g. HResult); redeclaring them would only hide the inherited member.
+    let inheritsUnchanged (isStaticMember: bool) (name: string) = not isStatic && not isStaticMember && translate name = name
 
     for c in ctors do
         let ps = c.GetParameters()
@@ -267,21 +313,23 @@ let generate (glossary: Glossary) (asmName: string) (typeName: string) =
         let call = ps |> Array.map (paramCall entries) |> String.concat ", "
         members.Add(sprintf "public %s(%s) : base(%s) { }" className decl call)
 
-    for p in t.GetProperties(flags) do
-        checkConcrete p.GetMethod
-        checkConcrete p.SetMethod
-        let accessor = if isNull p.GetMethod then p.SetMethod else p.GetMethod
+    for p in properties |> Array.filter (fun p -> not (inheritsUnchanged ((if isNull (p.GetGetMethod()) then p.GetSetMethod() else p.GetGetMethod()).IsStatic) p.Name)) do
+        let getMethod = p.GetGetMethod()
+        let setMethod = p.GetSetMethod()
+        checkConcrete getMethod
+        checkConcrete setMethod
+        let accessor = if isNull getMethod then setMethod else getMethod
         let decl = sprintf "%s %s %s" (memberPrefix accessor.IsStatic) (csType p.PropertyType) (translate p.Name)
         let target = sprintf "%s.%s" (receiver accessor.IsStatic) p.Name
-        let hasGet = not (isNull p.GetMethod)
-        let hasSet = not (isNull p.SetMethod)
+        let hasGet = not (isNull getMethod)
+        let hasSet = not (isNull setMethod)
         let getter = toWrapper p.PropertyType target
         let setter = sprintf "%s = %s;" target (toBcl p.PropertyType "value")
         if hasGet && hasSet then members.Add(sprintf "%s { get => %s; set => %s }" decl getter setter)
         elif hasGet then members.Add(sprintf "%s => %s;" decl getter)
         elif hasSet then members.Add(sprintf "%s { set => %s }" decl setter)
 
-    for e in t.GetEvents(flags) do
+    for e in events |> Array.filter (fun e -> not (inheritsUnchanged ((if isNull e.AddMethod then e.RemoveMethod else e.AddMethod).IsStatic) e.Name)) do
         checkConcrete e.AddMethod
         checkConcrete e.RemoveMethod
         let adder = if isNull e.AddMethod then e.RemoveMethod else e.AddMethod
@@ -290,7 +338,7 @@ let generate (glossary: Glossary) (asmName: string) (typeName: string) =
                 (memberPrefix adder.IsStatic) (csType e.EventHandlerType) (translate e.Name)
                 (receiver adder.IsStatic) e.Name (receiver adder.IsStatic) e.Name)
 
-    for m in t.GetMethods(flags) do
+    for m in methods |> Array.filter (fun m -> m.IsSpecialName || not (inheritsUnchanged m.IsStatic m.Name)) do
         if not m.IsSpecialName then
             if m.IsGenericMethodDefinition then
                 eprintfn "warning: skipped generic method '%s'" m.Name

@@ -1,0 +1,31 @@
+#nullable enable
+Мікрософт.Розширення.Хостінг.ІБудівникХоста
+Мікрософт.Розширення.Хостінг.ІБудівникХоста.ВикористатиФабрикуПостачальникаСервісів<TContainerBuilder>(Microsoft.Extensions.DependencyInjection.IServiceProviderFactory<TContainerBuilder>! фабрика) -> Мікрософт.Розширення.Хостінг.ІБудівникХоста!
+Мікрософт.Розширення.Хостінг.ІБудівникХоста.ВикористатиФабрикуПостачальникаСервісів<TContainerBuilder>(System.Func<Microsoft.Extensions.Hosting.HostBuilderContext!, Microsoft.Extensions.DependencyInjection.IServiceProviderFactory<TContainerBuilder>!>! фабрика) -> Мікрософт.Розширення.Хостінг.ІБудівникХоста!
+Мікрософт.Розширення.Хостінг.ІБудівникХоста.Властивості.get -> System.Collections.Generic.IDictionary<object!, object!>!
+Мікрософт.Розширення.Хостінг.ІБудівникХоста.Побудувати() -> Мікрософт.Розширення.Хостінг.ІХост!
+Мікрософт.Розширення.Хостінг.ІБудівникХоста.СконфігуруватиКонтейнер<TContainerBuilder>(System.Action<Microsoft.Extensions.Hosting.HostBuilderContext!, TContainerBuilder>! делегатКонфігурації) -> Мікрософт.Розширення.Хостінг.ІБудівникХоста!
+Мікрософт.Розширення.Хостінг.ІБудівникХоста.СконфігуруватиКонфігураціюАпки(System.Action<Microsoft.Extensions.Hosting.HostBuilderContext!, Microsoft.Extensions.Configuration.IConfigurationBuilder!>! делегатКонфігурації) -> Мікрософт.Розширення.Хостінг.ІБудівникХоста!
+Мікрософт.Розширення.Хостінг.ІБудівникХоста.СконфігуруватиКонфігураціюХоста(System.Action<Microsoft.Extensions.Configuration.IConfigurationBuilder!>! делегатКонфігурації) -> Мікрософт.Розширення.Хостінг.ІБудівникХоста!
+Мікрософт.Розширення.Хостінг.ІБудівникХоста.СконфігуруватиСервіси(System.Action<Microsoft.Extensions.Hosting.HostBuilderContext!, Microsoft.Extensions.DependencyInjection.IServiceCollection!>! делегатКонфігурації) -> Мікрософт.Розширення.Хостінг.ІБудівникХоста!
+Мікрософт.Розширення.Хостінг.ІОточенняХоста
+Мікрософт.Розширення.Хостінг.ІОточенняХоста.НазваДодатка.get -> string!
+Мікрософт.Розширення.Хостінг.ІОточенняХоста.НазваДодатка.set -> void
+Мікрософт.Розширення.Хостінг.ІОточенняХоста.НазваОточення.get -> string!
+Мікрософт.Розширення.Хостінг.ІОточенняХоста.НазваОточення.set -> void
+Мікрософт.Розширення.Хостінг.ІОточенняХоста.ПровайдерФайлівКореняКонтенту.get -> Microsoft.Extensions.FileProviders.IFileProvider!
+Мікрософт.Розширення.Хостінг.ІОточенняХоста.ПровайдерФайлівКореняКонтенту.set -> void
+Мікрософт.Розширення.Хостінг.ІОточенняХоста.ШляхКореняКонтенту.get -> string!
+Мікрософт.Розширення.Хостінг.ІОточенняХоста.ШляхКореняКонтенту.set -> void
+Мікрософт.Розширення.Хостінг.ІХост
+Мікрософт.Розширення.Хостінг.ІХост.ЗапуститиАсінх(System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.Task!
+Мікрософт.Розширення.Хостінг.ІХост.ЗупинитиАсінх(System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.Task!
+Мікрософт.Розширення.Хостінг.ІХост.Сервіси.get -> System.IServiceProvider!
+Мікрософт.Розширення.Хостінг.КонтекстБудівникаХоста
+Мікрософт.Розширення.Хостінг.КонтекстБудівникаХоста.Властивості.get -> System.Collections.Generic.IDictionary<object!, object!>!
+Мікрософт.Розширення.Хостінг.КонтекстБудівникаХоста.КонтекстБудівникаХоста(Microsoft.Extensions.Hosting.HostBuilderContext! hostBuilderContext) -> void
+Мікрософт.Розширення.Хостінг.КонтекстБудівникаХоста.КонтекстБудівникаХоста(System.Collections.Generic.IDictionary<object!, object!>! properties) -> void
+Мікрософт.Розширення.Хостінг.КонтекстБудівникаХоста.Конфігурація.get -> Microsoft.Extensions.Configuration.IConfiguration!
+Мікрософт.Розширення.Хостінг.КонтекстБудівникаХоста.Конфігурація.set -> void
+Мікрософт.Розширення.Хостінг.КонтекстБудівникаХоста.ОточенняХоста.get -> Мікрософт.Розширення.Хостінг.ІОточенняХоста!
+Мікрософт.Розширення.Хостінг.КонтекстБудівникаХоста.ОточенняХоста.set -> void

@@ -1,0 +1,61 @@
+#nullable enable
+static Мікрософт.АспНетЯдро.Апка.ВебАплікація.Створити(string![]? args = null) -> Мікрософт.АспНетЯдро.Апка.ВебАплікація!
+static Мікрософт.АспНетЯдро.Апка.ВебАплікація.СтворитиБудівника() -> Мікрософт.АспНетЯдро.Апка.БудівникВебАплікації!
+static Мікрософт.АспНетЯдро.Апка.ВебАплікація.СтворитиБудівника(Microsoft.AspNetCore.Builder.WebApplicationOptions! options) -> Мікрософт.АспНетЯдро.Апка.БудівникВебАплікації!
+static Мікрософт.АспНетЯдро.Апка.ВебАплікація.СтворитиБудівника(string![]! args) -> Мікрософт.АспНетЯдро.Апка.БудівникВебАплікації!
+static Мікрософт.АспНетЯдро.Апка.ВебАплікація.СтворитиПустогоБудівника(Microsoft.AspNetCore.Builder.WebApplicationOptions! options) -> Мікрософт.АспНетЯдро.Апка.БудівникВебАплікації!
+static Мікрософт.АспНетЯдро.Апка.ВебАплікація.СтворитиСтрункогоБудівника() -> Мікрософт.АспНетЯдро.Апка.БудівникВебАплікації!
+static Мікрософт.АспНетЯдро.Апка.ВебАплікація.СтворитиСтрункогоБудівника(Microsoft.AspNetCore.Builder.WebApplicationOptions! options) -> Мікрософт.АспНетЯдро.Апка.БудівникВебАплікації!
+static Мікрософт.АспНетЯдро.Апка.ВебАплікація.СтворитиСтрункогоБудівника(string![]! args) -> Мікрософт.АспНетЯдро.Апка.БудівникВебАплікації!
+static Мікрософт.АспНетЯдро.Апка.РозширенняБудівникаHsts.ВикористовуватиHsts(this Microsoft.AspNetCore.Builder.IApplicationBuilder! апка) -> Microsoft.AspNetCore.Builder.IApplicationBuilder!
+static Мікрософт.АспНетЯдро.Будівник.РозширенняБудівникаАплікаційАнтипідробки.ВикористовуватиАнтипідробку(this Microsoft.AspNetCore.Builder.IApplicationBuilder! будівник) -> Microsoft.AspNetCore.Builder.IApplicationBuilder!
+static Мікрософт.АспНетЯдро.Будівник.РозширенняБудівникаКонвенційКінцевихТочок.ДодатиДодатковіЗбірки(this Microsoft.AspNetCore.Builder.RazorComponentsEndpointConventionBuilder! будівник, params System.Reflection.Assembly![]! збірки) -> Microsoft.AspNetCore.Builder.RazorComponentsEndpointConventionBuilder!
+static Мікрософт.АспНетЯдро.Будівник.РозширенняБудівникаКонвенційКінцевихТочокСервернихРазорКомпонентів.ДодатиІнтерактивнийРежимСерверногоРендеру(this Microsoft.AspNetCore.Builder.RazorComponentsEndpointConventionBuilder! builder) -> Microsoft.AspNetCore.Builder.RazorComponentsEndpointConventionBuilder!
+static Мікрософт.АспНетЯдро.Будівник.РозширенняБудівникаПолітикиHttps.ВикористовуватиПеренаправленняHttps(this Microsoft.AspNetCore.Builder.IApplicationBuilder! апка) -> Microsoft.AspNetCore.Builder.IApplicationBuilder!
+static Мікрософт.АспНетЯдро.Будівник.РозширенняБудівникаРазорКомпонентівМаршрутівКінцевихТочок.ВідобразитиРазорКомпоненти<TRootComponent>(this Microsoft.AspNetCore.Routing.IEndpointRouteBuilder! кінцевіТочки) -> Microsoft.AspNetCore.Builder.RazorComponentsEndpointConventionBuilder!
+static Мікрософт.АспНетЯдро.Будівник.РозширенняОбробникаПомилок.ВикористовуватиОбробникПомилок(this Microsoft.AspNetCore.Builder.IApplicationBuilder! апка, Microsoft.AspNetCore.Builder.ExceptionHandlerOptions! опції) -> Microsoft.AspNetCore.Builder.IApplicationBuilder!
+static Мікрософт.АспНетЯдро.Будівник.РозширенняОбробникаПомилок.ВикористовуватиОбробникПомилок(this Microsoft.AspNetCore.Builder.IApplicationBuilder! апка, string! шляхОбробникаПомилок, bool створюватиОбластьДляПомилок) -> Microsoft.AspNetCore.Builder.IApplicationBuilder!
+static Мікрософт.АспНетЯдро.Будівник.РозширенняОбробникаПомилок.ВикористовуватиОбробникПомилок(this Microsoft.AspNetCore.Builder.IApplicationBuilder! апка, string! шляхОбробникаПомилок) -> Microsoft.AspNetCore.Builder.IApplicationBuilder!
+static Мікрософт.АспНетЯдро.Будівник.РозширенняОбробникаПомилок.ВикористовуватиОбробникПомилок(this Microsoft.AspNetCore.Builder.IApplicationBuilder! апка, System.Action<Microsoft.AspNetCore.Builder.IApplicationBuilder!>! конфігурувати) -> Microsoft.AspNetCore.Builder.IApplicationBuilder!
+static Мікрософт.АспНетЯдро.Будівник.РозширенняОбробникаПомилок.ВикористовуватиОбробникПомилок(this Microsoft.AspNetCore.Builder.IApplicationBuilder! апка) -> Microsoft.AspNetCore.Builder.IApplicationBuilder!
+static Мікрософт.АспНетЯдро.Будівник.РозширенняСтатичногоФайла.ВикористовуватиСтатичніФайли(this Microsoft.AspNetCore.Builder.IApplicationBuilder! апка, Microsoft.AspNetCore.Builder.StaticFileOptions! опції) -> Microsoft.AspNetCore.Builder.IApplicationBuilder!
+static Мікрософт.АспНетЯдро.Будівник.РозширенняСтатичногоФайла.ВикористовуватиСтатичніФайли(this Microsoft.AspNetCore.Builder.IApplicationBuilder! апка, string! шлязЗапиту) -> Microsoft.AspNetCore.Builder.IApplicationBuilder!
+static Мікрософт.АспНетЯдро.Будівник.РозширенняСтатичногоФайла.ВикористовуватиСтатичніФайли(this Microsoft.AspNetCore.Builder.IApplicationBuilder! апка) -> Microsoft.AspNetCore.Builder.IApplicationBuilder!
+static Мікрософт.Розширення.ВприскЗалежностей.РозширенняКолекціїСервісівРазорКомпонентів.ДодатиРазорКомпоненти(this Microsoft.Extensions.DependencyInjection.IServiceCollection! сервіси, System.Action<Microsoft.AspNetCore.Components.Endpoints.RazorComponentsServiceOptions!>? конфігурувати = null) -> Microsoft.Extensions.DependencyInjection.IRazorComponentsBuilder!
+static Мікрософт.Розширення.ВприскЗалежностей.РозширенняСерверногоБудівникаРазорКомпонентів.ДодатиІнтерактивніСерверніКомпоненти(this Microsoft.Extensions.DependencyInjection.IRazorComponentsBuilder! будівник, System.Action<Microsoft.AspNetCore.Components.Server.CircuitOptions!>? конфігурувати = null) -> Microsoft.Extensions.DependencyInjection.IServerSideBlazorBuilder!
+static Мікрософт.Розширення.Хостінг.РозширенняОточенняХоста.УВиробництві(this Microsoft.Extensions.Hosting.IHostEnvironment! оточенняХоста) -> bool
+static Мікрософт.Розширення.Хостінг.РозширенняОточенняХоста.УОточенні(this Microsoft.Extensions.Hosting.IHostEnvironment! оточенняХоста, string! назваОточення) -> bool
+static Мікрософт.Розширення.Хостінг.РозширенняОточенняХоста.УРозробці(this Microsoft.Extensions.Hosting.IHostEnvironment! оточенняХоста) -> bool
+Мікрософт.АспНетЯдро.Апка.БудівникВебАплікації
+Мікрософт.АспНетЯдро.Апка.БудівникВебАплікації.ВебХост.get -> Microsoft.AspNetCore.Builder.ConfigureWebHostBuilder!
+Мікрософт.АспНетЯдро.Апка.БудівникВебАплікації.Конфігурація.get -> Microsoft.Extensions.Configuration.ConfigurationManager!
+Мікрософт.АспНетЯдро.Апка.БудівникВебАплікації.Метріки.get -> Microsoft.Extensions.Diagnostics.Metrics.IMetricsBuilder!
+Мікрософт.АспНетЯдро.Апка.БудівникВебАплікації.Оточення.get -> Microsoft.AspNetCore.Hosting.IWebHostEnvironment!
+Мікрософт.АспНетЯдро.Апка.БудівникВебАплікації.Побудувати() -> Мікрософт.АспНетЯдро.Апка.ВебАплікація!
+Мікрософт.АспНетЯдро.Апка.БудівникВебАплікації.Протоколювач.get -> Microsoft.Extensions.Logging.ILoggingBuilder!
+Мікрософт.АспНетЯдро.Апка.БудівникВебАплікації.Сервіси.get -> Microsoft.Extensions.DependencyInjection.IServiceCollection!
+Мікрософт.АспНетЯдро.Апка.БудівникВебАплікації.Хост.get -> Microsoft.AspNetCore.Builder.ConfigureHostBuilder!
+Мікрософт.АспНетЯдро.Апка.ВебАплікація
+Мікрософт.АспНетЯдро.Апка.ВебАплікація.DisposeAsync() -> System.Threading.Tasks.ValueTask
+Мікрософт.АспНетЯдро.Апка.ВебАплікація.Використовувати(System.Func<Microsoft.AspNetCore.Http.RequestDelegate!, Microsoft.AspNetCore.Http.RequestDelegate!>! проміжник) -> Microsoft.AspNetCore.Builder.IApplicationBuilder!
+Мікрософт.АспНетЯдро.Апка.ВебАплікація.Запустити(string? урл = null) -> void
+Мікрософт.АспНетЯдро.Апка.ВебАплікація.ЗапуститиАсінх(string? урл = null) -> System.Threading.Tasks.Task!
+Мікрософт.АспНетЯдро.Апка.ВебАплікація.ЗупинитиАсінх(System.Threading.CancellationToken маркерВідміни = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.Task!
+Мікрософт.АспНетЯдро.Апка.ВебАплікація.Конфігурація.get -> Microsoft.Extensions.Configuration.IConfiguration!
+Мікрософт.АспНетЯдро.Апка.ВебАплікація.Оточення.get -> Microsoft.AspNetCore.Hosting.IWebHostEnvironment!
+Мікрософт.АспНетЯдро.Апка.ВебАплікація.Протоколювач.get -> Microsoft.Extensions.Logging.ILogger!
+Мікрософт.АспНетЯдро.Апка.ВебАплікація.Сервіси.get -> System.IServiceProvider!
+Мікрософт.АспНетЯдро.Апка.ВебАплікація.СтартуватиАсінх(System.Threading.CancellationToken маркерВідміни = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.Task!
+Мікрософт.АспНетЯдро.Апка.ВебАплікація.Урли.get -> System.Collections.Generic.ICollection<string!>!
+Мікрософт.АспНетЯдро.Апка.ВебАплікація.ЧасЖиття.get -> Microsoft.Extensions.Hosting.IHostApplicationLifetime!
+Мікрософт.АспНетЯдро.Апка.РозширенняБудівникаHsts
+Мікрософт.АспНетЯдро.Будівник.РозширенняБудівникаАплікаційАнтипідробки
+Мікрософт.АспНетЯдро.Будівник.РозширенняБудівникаКонвенційКінцевихТочок
+Мікрософт.АспНетЯдро.Будівник.РозширенняБудівникаКонвенційКінцевихТочокСервернихРазорКомпонентів
+Мікрософт.АспНетЯдро.Будівник.РозширенняБудівникаПолітикиHttps
+Мікрософт.АспНетЯдро.Будівник.РозширенняБудівникаРазорКомпонентівМаршрутівКінцевихТочок
+Мікрософт.АспНетЯдро.Будівник.РозширенняОбробникаПомилок
+Мікрософт.АспНетЯдро.Будівник.РозширенняСтатичногоФайла
+Мікрософт.Розширення.ВприскЗалежностей.РозширенняКолекціїСервісівРазорКомпонентів
+Мікрософт.Розширення.ВприскЗалежностей.РозширенняСерверногоБудівникаРазорКомпонентів
+Мікрософт.Розширення.Хостінг.РозширенняОточенняХоста

@@ -1,0 +1,8 @@
+#nullable enable
+static Мікрософт.АспНетЯдро.Будівник.РозширенняБудівникаHttpПротоколювання.ВикористовуватиHttpПротоколювання(this Microsoft.AspNetCore.Builder.IApplicationBuilder! апка) -> Microsoft.AspNetCore.Builder.IApplicationBuilder!
+static Мікрософт.АспНетЯдро.Будівник.РозширенняБудівникаHttpПротоколювання.ВикористовуватиW3CПротоколювання(this Microsoft.AspNetCore.Builder.IApplicationBuilder! апка) -> Microsoft.AspNetCore.Builder.IApplicationBuilder!
+static Мікрософт.Розширення.ВприскЗалежностей.РозширенняСервісівHttpПротоколювання.ДодатиHttpПротоколювання(this Microsoft.Extensions.DependencyInjection.IServiceCollection! сервіси, System.Action<Microsoft.AspNetCore.HttpLogging.HttpLoggingOptions!>! налаштувантиОпції) -> Microsoft.Extensions.DependencyInjection.IServiceCollection!
+static Мікрософт.Розширення.ВприскЗалежностей.РозширенняСервісівHttpПротоколювання.ДодатиW3CПротоколювання(this Microsoft.Extensions.DependencyInjection.IServiceCollection! сервіси, System.Action<Microsoft.AspNetCore.HttpLogging.W3CLoggerOptions!>! налаштувантиОпції) -> Microsoft.Extensions.DependencyInjection.IServiceCollection!
+static Мікрософт.Розширення.ВприскЗалежностей.РозширенняСервісівHttpПротоколювання.ДодатиПерехоплювачHttpПротоколювання<T>(this Microsoft.Extensions.DependencyInjection.IServiceCollection! сервіси) -> Microsoft.Extensions.DependencyInjection.IServiceCollection!
+Мікрософт.АспНетЯдро.Будівник.РозширенняБудівникаHttpПротоколювання
+Мікрософт.Розширення.ВприскЗалежностей.РозширенняСервісівHttpПротоколювання

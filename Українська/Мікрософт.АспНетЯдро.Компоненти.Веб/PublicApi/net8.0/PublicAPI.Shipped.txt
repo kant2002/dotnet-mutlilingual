@@ -1,0 +1,11 @@
+#nullable enable
+static Мікрософт.АспНетЯдро.Компоненти.Веб.РежимРендера.ІнтерактивнийАвто.get -> Microsoft.AspNetCore.Components.Web.InteractiveAutoRenderMode!
+static Мікрософт.АспНетЯдро.Компоненти.Веб.РежимРендера.ІнтерактивнийВебАсемблі.get -> Microsoft.AspNetCore.Components.Web.InteractiveWebAssemblyRenderMode!
+static Мікрософт.АспНетЯдро.Компоненти.Веб.РежимРендера.ІнтерактивнийСервер.get -> Microsoft.AspNetCore.Components.Web.InteractiveServerRenderMode!
+Мікрософт.АспНетЯдро.Компоненти.Веб.ВіддушинаЗаголовка
+Мікрософт.АспНетЯдро.Компоненти.Веб.ВіддушинаЗаголовка.ВіддушинаЗаголовка() -> void
+Мікрософт.АспНетЯдро.Компоненти.Веб.НазваСторінки
+Мікрософт.АспНетЯдро.Компоненти.Веб.НазваСторінки.ChildContent.get -> Microsoft.AspNetCore.Components.RenderFragment?
+Мікрософт.АспНетЯдро.Компоненти.Веб.НазваСторінки.ChildContent.set -> void
+Мікрософт.АспНетЯдро.Компоненти.Веб.НазваСторінки.НазваСторінки() -> void
+Мікрософт.АспНетЯдро.Компоненти.Веб.РежимРендера

@@ -1,0 +1,130 @@
+const Система.Безпека.Вимоги.ОсобистістьВимог.ВипускаючаСторонаЗаЗамовчанням = "LOCAL AUTHORITY" -> string
+const Система.Безпека.Вимоги.ОсобистістьВимог.ТипВимогиІменіЗаЗамовчанням = "http://schemas.xmlsoap.org/ws/2005/05/identity/claims/name" -> string
+const Система.Безпека.Вимоги.ОсобистістьВимог.ТипВимогиРольЗаЗамовчанням = "http://schemas.microsoft.com/ws/2008/06/identity/claims/role" -> string
+static Система.Безпека.Вимоги.СубєктВимог.Поточний.get -> System.Security.Claims.ClaimsPrincipal
+static Система.Безпека.Вимоги.СубєктВимог.СелекторГоловноїОсобистості.get -> System.Func<System.Collections.Generic.IEnumerable<System.Security.Claims.ClaimsIdentity>, System.Security.Claims.ClaimsIdentity>
+static Система.Безпека.Вимоги.СубєктВимог.СелекторГоловноїОсобистості.set -> void
+static Система.Безпека.Вимоги.СубєктВимог.СелекторСубєкта.get -> System.Func<System.Security.Claims.ClaimsPrincipal>
+static Система.Безпека.Вимоги.СубєктВимог.СелекторСубєкта.set -> void
+static Система.Безпека.Вимоги.ТипиЗначеньСтверджень.DaytimeDuration.get -> string
+static Система.Безпека.Вимоги.ТипиЗначеньСтверджень.DsaKeyValue.get -> string
+static Система.Безпека.Вимоги.ТипиЗначеньСтверджень.Fqbn.get -> string
+static Система.Безпека.Вимоги.ТипиЗначеньСтверджень.KeyInfo.get -> string
+static Система.Безпека.Вимоги.ТипиЗначеньСтверджень.Rfc822Name.get -> string
+static Система.Безпека.Вимоги.ТипиЗначеньСтверджень.Rsa.get -> string
+static Система.Безпека.Вимоги.ТипиЗначеньСтверджень.RsaKeyValue.get -> string
+static Система.Безпека.Вимоги.ТипиЗначеньСтверджень.Sid.get -> string
+static Система.Безпека.Вимоги.ТипиЗначеньСтверджень.X500Name.get -> string
+static Система.Безпека.Вимоги.ТипиЗначеньСтверджень.YearMonthDuration.get -> string
+static Система.Безпека.Вимоги.ТипиЗначеньСтверджень.БінарніБаза64.get -> string
+static Система.Безпека.Вимоги.ТипиЗначеньСтверджень.БінарніГекс.get -> string
+static Система.Безпека.Вимоги.ТипиЗначеньСтверджень.БЦіле32.get -> string
+static Система.Безпека.Вимоги.ТипиЗначеньСтверджень.БЦіле64.get -> string
+static Система.Безпека.Вимоги.ТипиЗначеньСтверджень.Дата.get -> string
+static Система.Безпека.Вимоги.ТипиЗначеньСтверджень.ДатаІЧас.get -> string
+static Система.Безпека.Вимоги.ТипиЗначеньСтверджень.ІмяDns.get -> string
+static Система.Безпека.Вимоги.ТипиЗначеньСтверджень.ІмяUpn.get -> string
+static Система.Безпека.Вимоги.ТипиЗначеньСтверджень.Логічне.get -> string
+static Система.Безпека.Вимоги.ТипиЗначеньСтверджень.ОктетБаза64.get -> string
+static Система.Безпека.Вимоги.ТипиЗначеньСтверджень.Подвійне.get -> string
+static Система.Безпека.Вимоги.ТипиЗначеньСтверджень.Пошта.get -> string
+static Система.Безпека.Вимоги.ТипиЗначеньСтверджень.Рядок.get -> string
+static Система.Безпека.Вимоги.ТипиЗначеньСтверджень.Ціле.get -> string
+static Система.Безпека.Вимоги.ТипиЗначеньСтверджень.Ціле32.get -> string
+static Система.Безпека.Вимоги.ТипиЗначеньСтверджень.Ціле64.get -> string
+static Система.Безпека.Вимоги.ТипиЗначеньСтверджень.Час.get -> string
+static Система.Безпека.Вимоги.ТипиСтверджень.Rsa.get -> string
+static Система.Безпека.Вимоги.ТипиСтверджень.Sid.get -> string
+static Система.Безпека.Вимоги.ТипиСтверджень.Spn.get -> string
+static Система.Безпека.Вимоги.ТипиСтверджень.Upn.get -> string
+static Система.Безпека.Вимоги.ТипиСтверджень.Uri.get -> string
+static Система.Безпека.Вимоги.ТипиСтверджень.Адреса.get -> string
+static Система.Безпека.Вимоги.ТипиСтверджень.Актор.get -> string
+static Система.Безпека.Вимоги.ТипиСтверджень.ВебСторінка.get -> string
+static Система.Безпека.Вимоги.ТипиСтверджень.Версія.get -> string
+static Система.Безпека.Вимоги.ТипиСтверджень.Відбиток.get -> string
+static Система.Безпека.Вимоги.ТипиСтверджень.ГоловнийSid.get -> string
+static Система.Безпека.Вимоги.ТипиСтверджень.ГоловнийSidГрупи.get -> string
+static Система.Безпека.Вимоги.ТипиСтверджень.ДаніКористувача.get -> string
+static Система.Безпека.Вимоги.ТипиСтверджень.Імя.get -> string
+static Система.Безпека.Вимоги.ТипиСтверджень.Індекс.get -> string
+static Система.Безпека.Вимоги.ТипиСтверджень.Роль.get -> string
+static Система.Безпека.Вимоги.ТипиСтверджень.СерійнийНомер.get -> string
+static Система.Безпека.Вимоги.ТипиСтверджень.Система.get -> string
+static Система.Безпека.Вимоги.ТипиСтверджень.Фамілія.get -> string
+static Система.Безпека.Вимоги.ТипиСтверджень.ШтатАбоПровінція.get -> string
+virtual Система.Безпека.Вимоги.ОсобистістьВимог.Аутентіфіковано.get -> bool
+virtual Система.Безпека.Вимоги.ОсобистістьВимог.ВидалитиВимога(System.Security.Claims.Claim вимога) -> void
+virtual Система.Безпека.Вимоги.ОсобистістьВимог.Вимоги.get -> System.Collections.Generic.IEnumerable<System.Security.Claims.Claim>
+virtual Система.Безпека.Вимоги.ОсобистістьВимог.ДодатиВимоги(System.Collections.Generic.IEnumerable<System.Security.Claims.Claim> вимоги) -> void
+virtual Система.Безпека.Вимоги.ОсобистістьВимог.ДодатиВимогу(System.Security.Claims.Claim вимога) -> void
+virtual Система.Безпека.Вимоги.ОсобистістьВимог.ЗнайтиПерше(string тип) -> System.Security.Claims.Claim
+virtual Система.Безпека.Вимоги.ОсобистістьВимог.ЗнайтиПерше(System.Predicate<System.Security.Claims.Claim> співставлення) -> System.Security.Claims.Claim
+virtual Система.Безпека.Вимоги.ОсобистістьВимог.ЗнайтиУсі(string тип) -> System.Collections.Generic.IEnumerable<System.Security.Claims.Claim>
+virtual Система.Безпека.Вимоги.ОсобистістьВимог.ЗнайтиУсі(System.Predicate<System.Security.Claims.Claim> співставлення) -> System.Collections.Generic.IEnumerable<System.Security.Claims.Claim>
+virtual Система.Безпека.Вимоги.ОсобистістьВимог.Імя.get -> string
+virtual Система.Безпека.Вимоги.ОсобистістьВимог.ІснуєВимога(string тип, string значення) -> bool
+virtual Система.Безпека.Вимоги.ОсобистістьВимог.ІснуєВимога(System.Predicate<System.Security.Claims.Claim> співставлення) -> bool
+virtual Система.Безпека.Вимоги.ОсобистістьВимог.Склонувати() -> System.Security.Claims.ClaimsIdentity
+virtual Система.Безпека.Вимоги.ОсобистістьВимог.СпробуватиВидалитиВимога(System.Security.Claims.Claim вимога) -> bool
+virtual Система.Безпека.Вимоги.ОсобистістьВимог.ТипАутентіфікації.get -> string
+virtual Система.Безпека.Вимоги.СубєктВимог.Вимоги.get -> System.Collections.Generic.IEnumerable<System.Security.Claims.Claim>
+virtual Система.Безпека.Вимоги.СубєктВимог.ДодатиОсобистості(System.Collections.Generic.IEnumerable<System.Security.Claims.ClaimsIdentity> особистості) -> void
+virtual Система.Безпека.Вимоги.СубєктВимог.ДодатиОсобистость(System.Security.Claims.ClaimsIdentity особистость) -> void
+virtual Система.Безпека.Вимоги.СубєктВимог.ЗнайтиПерше(string тип) -> System.Security.Claims.Claim
+virtual Система.Безпека.Вимоги.СубєктВимог.ЗнайтиПерше(System.Predicate<System.Security.Claims.Claim> співставлення) -> System.Security.Claims.Claim
+virtual Система.Безпека.Вимоги.СубєктВимог.ЗнайтиУсі(string тип) -> System.Collections.Generic.IEnumerable<System.Security.Claims.Claim>
+virtual Система.Безпека.Вимоги.СубєктВимог.ЗнайтиУсі(System.Predicate<System.Security.Claims.Claim> співставлення) -> System.Collections.Generic.IEnumerable<System.Security.Claims.Claim>
+virtual Система.Безпека.Вимоги.СубєктВимог.ІснуєВимога(string тип, string значення) -> bool
+virtual Система.Безпека.Вимоги.СубєктВимог.ІснуєВимога(System.Predicate<System.Security.Claims.Claim> співставлення) -> bool
+virtual Система.Безпека.Вимоги.СубєктВимог.Особистість.get -> System.Security.Principal.IIdentity
+virtual Система.Безпека.Вимоги.СубєктВимог.Особистості.get -> System.Collections.Generic.IEnumerable<System.Security.Claims.ClaimsIdentity>
+virtual Система.Безпека.Вимоги.СубєктВимог.Склонувати() -> System.Security.Claims.ClaimsPrincipal
+virtual Система.Безпека.Вимоги.СубєктВимог.УРолі(string роль) -> bool
+Система.Безпека.Вимоги.Вимога
+Система.Безпека.Вимоги.Вимога.Вимога(string тип, string значення, string типЗначення, string випускаючаСторона, string орігінальнаВипускаючаСторона, System.Security.Claims.ClaimsIdentity субєкт) -> void
+Система.Безпека.Вимоги.Вимога.Вимога(string тип, string значення, string типЗначення, string випускаючаСторона, string орігінальнаВипускаючаСторона) -> void
+Система.Безпека.Вимоги.Вимога.Вимога(string тип, string значення, string типЗначення, string випускаючаСторона) -> void
+Система.Безпека.Вимоги.Вимога.Вимога(string тип, string значення, string типЗначення) -> void
+Система.Безпека.Вимоги.Вимога.Вимога(string тип, string значення) -> void
+Система.Безпека.Вимоги.Вимога.Вимога(System.IO.BinaryReader читач, System.Security.Claims.ClaimsIdentity субєкт) -> void
+Система.Безпека.Вимоги.Вимога.Вимога(System.IO.BinaryReader читач) -> void
+Система.Безпека.Вимоги.Вимога.Вимога(System.Security.Claims.Claim інший, System.Security.Claims.ClaimsIdentity субєкт) -> void
+Система.Безпека.Вимоги.Вимога.Вимога(System.Security.Claims.Claim інший) -> void
+Система.Безпека.Вимоги.Вимога.ВипускаючаСторона.get -> string
+Система.Безпека.Вимоги.Вимога.Властивості.get -> System.Collections.Generic.IDictionary<string, string>
+Система.Безпека.Вимоги.Вимога.Значення.get -> string
+Система.Безпека.Вимоги.Вимога.ОрігінальнаВипускаючаСторона.get -> string
+Система.Безпека.Вимоги.Вимога.Субєкт.get -> System.Security.Claims.ClaimsIdentity
+Система.Безпека.Вимоги.Вимога.Тип.get -> string
+Система.Безпека.Вимоги.Вимога.ТипЗначення.get -> string
+Система.Безпека.Вимоги.ОсобистістьВимог
+Система.Безпека.Вимоги.ОсобистістьВимог.Актор.get -> System.Security.Claims.ClaimsIdentity
+Система.Безпека.Вимоги.ОсобистістьВимог.Актор.set -> void
+Система.Безпека.Вимоги.ОсобистістьВимог.ОсобистістьВимог() -> void
+Система.Безпека.Вимоги.ОсобистістьВимог.ОсобистістьВимог(string типАутентіфікації, string типІмені, string типРолі) -> void
+Система.Безпека.Вимоги.ОсобистістьВимог.ОсобистістьВимог(string типАутентіфікації) -> void
+Система.Безпека.Вимоги.ОсобистістьВимог.ОсобистістьВимог(System.Collections.Generic.IEnumerable<System.Security.Claims.Claim> вимоги, string типАутентіфікації, string типІмені, string типРолі) -> void
+Система.Безпека.Вимоги.ОсобистістьВимог.ОсобистістьВимог(System.Collections.Generic.IEnumerable<System.Security.Claims.Claim> вимоги, string типАутентіфікації) -> void
+Система.Безпека.Вимоги.ОсобистістьВимог.ОсобистістьВимог(System.Collections.Generic.IEnumerable<System.Security.Claims.Claim> ствердження) -> void
+Система.Безпека.Вимоги.ОсобистістьВимог.ОсобистістьВимог(System.Collections.Generic.IEnumerable<Система.Безпека.Вимоги.Вимога> ствердження) -> void
+Система.Безпека.Вимоги.ОсобистістьВимог.ОсобистістьВимог(System.IO.BinaryReader читач) -> void
+Система.Безпека.Вимоги.ОсобистістьВимог.ОсобистістьВимог(System.Runtime.Serialization.SerializationInfo інфо, System.Runtime.Serialization.StreamingContext контекст) -> void
+Система.Безпека.Вимоги.ОсобистістьВимог.ОсобистістьВимог(System.Runtime.Serialization.SerializationInfo інфо) -> void
+Система.Безпека.Вимоги.ОсобистістьВимог.ОсобистістьВимог(System.Security.Claims.ClaimsIdentity інша) -> void
+Система.Безпека.Вимоги.ОсобистістьВимог.ОсобистістьВимог(System.Security.Principal.IIdentity особистість, System.Collections.Generic.IEnumerable<System.Security.Claims.Claim> вимоги, string типАутентіфікації, string типІмені, string типРолі) -> void
+Система.Безпека.Вимоги.ОсобистістьВимог.ОсобистістьВимог(System.Security.Principal.IIdentity особистість, System.Collections.Generic.IEnumerable<System.Security.Claims.Claim> вимоги) -> void
+Система.Безпека.Вимоги.ОсобистістьВимог.ОсобистістьВимог(System.Security.Principal.IIdentity особистість) -> void
+Система.Безпека.Вимоги.ОсобистістьВимог.Помітка.get -> string
+Система.Безпека.Вимоги.ОсобистістьВимог.Помітка.set -> void
+Система.Безпека.Вимоги.ОсобистістьВимог.ТипВимогиІмя.get -> string
+Система.Безпека.Вимоги.ОсобистістьВимог.ТипВимогиРоль.get -> string
+Система.Безпека.Вимоги.СубєктВимог
+Система.Безпека.Вимоги.СубєктВимог.СубєктВимог() -> void
+Система.Безпека.Вимоги.СубєктВимог.СубєктВимог(System.Collections.Generic.IEnumerable<System.Security.Claims.ClaimsIdentity> особистісті) -> void
+Система.Безпека.Вимоги.СубєктВимог.СубєктВимог(System.Collections.Generic.IEnumerable<Система.Безпека.Вимоги.ОсобистістьВимог> особистісті) -> void
+Система.Безпека.Вимоги.СубєктВимог.СубєктВимог(System.IO.BinaryReader читач) -> void
+Система.Безпека.Вимоги.СубєктВимог.СубєктВимог(System.Security.Principal.IIdentity особистість) -> void
+Система.Безпека.Вимоги.СубєктВимог.СубєктВимог(System.Security.Principal.IPrincipal субєкт) -> void
+Система.Безпека.Вимоги.ТипиЗначеньСтверджень
+Система.Безпека.Вимоги.ТипиСтверджень

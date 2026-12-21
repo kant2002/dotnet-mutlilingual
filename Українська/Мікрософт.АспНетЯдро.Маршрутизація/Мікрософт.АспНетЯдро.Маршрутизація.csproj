@@ -8,6 +8,7 @@
     <LangVersion>10</LangVersion>
     <PackageReadmeFile>README.md</PackageReadmeFile>
     <PackageLicenseExpression>MIT</PackageLicenseExpression>
+        <PerformApiCheck>true</PerformApiCheck>
     <PackageId>Ukrainian.Microsoft.AspNetCore.Routing</PackageId>
     <Description>Переклад `Microsoft.AspNetCore.Routing` на українську.</Description>
   </PropertyGroup>

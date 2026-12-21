@@ -1,0 +1,224 @@
+#nullable enable
+static Система.Лінкью.Перечисляєме.Агрегувати<ТДжерело, TAccumulate, ТРезультат>(this System.Collections.Generic.IEnumerable<ТДжерело>! джерело, TAccumulate зерно, System.Func<TAccumulate, ТДжерело, TAccumulate>! функ, System.Func<TAccumulate, ТРезультат>! resultSelector) -> ТРезультат
+static Система.Лінкью.Перечисляєме.Агрегувати<ТДжерело, TAccumulate>(this System.Collections.Generic.IEnumerable<ТДжерело>! джерело, TAccumulate зерно, System.Func<TAccumulate, ТДжерело, TAccumulate>! функ) -> TAccumulate
+static Система.Лінкью.Перечисляєме.Агрегувати<ТДжерело>(this System.Collections.Generic.IEnumerable<ТДжерело>! джерело, System.Func<ТДжерело, ТДжерело, ТДжерело>! функ) -> ТДжерело
+static Система.Лінкью.Перечисляєме.БудьХто<ТДжерело>(this System.Collections.Generic.IEnumerable<ТДжерело>! джерело, System.Func<ТДжерело, bool>! предікат) -> bool
+static Система.Лінкью.Перечисляєме.БудьХто<ТДжерело>(this System.Collections.Generic.IEnumerable<ТДжерело>! джерело) -> bool
+static Система.Лінкью.Перечисляєме.Взяти<ТДжерело>(this System.Collections.Generic.IEnumerable<ТДжерело>! джерело, int count) -> System.Collections.Generic.IEnumerable<ТДжерело>!
+static Система.Лінкью.Перечисляєме.Взяти<ТДжерело>(this System.Collections.Generic.IEnumerable<ТДжерело>! джерело, System.Range range) -> System.Collections.Generic.IEnumerable<ТДжерело>!
+static Система.Лінкью.Перечисляєме.ВзятиЗКінця<ТДжерело>(this System.Collections.Generic.IEnumerable<ТДжерело>! джерело, int count) -> System.Collections.Generic.IEnumerable<ТДжерело>!
+static Система.Лінкью.Перечисляєме.ВзятиПоки<ТДжерело>(this System.Collections.Generic.IEnumerable<ТДжерело>! джерело, System.Func<ТДжерело, bool>! предікат) -> System.Collections.Generic.IEnumerable<ТДжерело>!
+static Система.Лінкью.Перечисляєме.ВзятиПоки<ТДжерело>(this System.Collections.Generic.IEnumerable<ТДжерело>! джерело, System.Func<ТДжерело, int, bool>! предікат) -> System.Collections.Generic.IEnumerable<ТДжерело>!
+static Система.Лінкью.Перечисляєме.Вибрати<ТДжерело, ТРезультат>(this System.Collections.Generic.IEnumerable<ТДжерело>! джерело, System.Func<ТДжерело, int, ТРезультат>! вибирач) -> System.Collections.Generic.IEnumerable<ТРезультат>!
+static Система.Лінкью.Перечисляєме.Вибрати<ТДжерело, ТРезультат>(this System.Collections.Generic.IEnumerable<ТДжерело>! джерело, System.Func<ТДжерело, ТРезультат>! вибирач) -> System.Collections.Generic.IEnumerable<ТРезультат>!
+static Система.Лінкью.Перечисляєме.ВибратиБагато<ТДжерело, TCollection, ТРезультат>(this System.Collections.Generic.IEnumerable<ТДжерело>! джерело, System.Func<ТДжерело, int, System.Collections.Generic.IEnumerable<TCollection>!>! collectionSelector, System.Func<ТДжерело, TCollection, ТРезультат>! resultSelector) -> System.Collections.Generic.IEnumerable<ТРезультат>!
+static Система.Лінкью.Перечисляєме.ВибратиБагато<ТДжерело, TCollection, ТРезультат>(this System.Collections.Generic.IEnumerable<ТДжерело>! джерело, System.Func<ТДжерело, System.Collections.Generic.IEnumerable<TCollection>!>! collectionSelector, System.Func<ТДжерело, TCollection, ТРезультат>! resultSelector) -> System.Collections.Generic.IEnumerable<ТРезультат>!
+static Система.Лінкью.Перечисляєме.ВибратиБагато<ТДжерело, ТРезультат>(this System.Collections.Generic.IEnumerable<ТДжерело>! джерело, System.Func<ТДжерело, int, System.Collections.Generic.IEnumerable<ТРезультат>!>! вибирач) -> System.Collections.Generic.IEnumerable<ТРезультат>!
+static Система.Лінкью.Перечисляєме.ВибратиБагато<ТДжерело, ТРезультат>(this System.Collections.Generic.IEnumerable<ТДжерело>! джерело, System.Func<ТДжерело, System.Collections.Generic.IEnumerable<ТРезультат>!>! вибирач) -> System.Collections.Generic.IEnumerable<ТРезультат>!
+static Система.Лінкью.Перечисляєме.ВказанногоТипу<ТРезультат>(this System.Collections.IEnumerable! джерело) -> System.Collections.Generic.IEnumerable<ТРезультат>!
+static Система.Лінкью.Перечисляєме.Впорядкувати<T>(this System.Collections.Generic.IEnumerable<T>! джерело, System.Collections.Generic.IComparer<T>? comparer) -> System.Linq.IOrderedEnumerable<T>!
+static Система.Лінкью.Перечисляєме.Впорядкувати<T>(this System.Collections.Generic.IEnumerable<T>! джерело) -> System.Linq.IOrderedEnumerable<T>!
+static Система.Лінкью.Перечисляєме.ВпорядкуватиПо<ТДжерело, TKey>(this System.Collections.Generic.IEnumerable<ТДжерело>! джерело, System.Func<ТДжерело, TKey>! keySelector, System.Collections.Generic.IComparer<TKey>? comparer) -> System.Linq.IOrderedEnumerable<ТДжерело>!
+static Система.Лінкью.Перечисляєме.ВпорядкуватиПо<ТДжерело, TKey>(this System.Collections.Generic.IEnumerable<ТДжерело>! джерело, System.Func<ТДжерело, TKey>! keySelector) -> System.Linq.IOrderedEnumerable<ТДжерело>!
+static Система.Лінкью.Перечисляєме.ВпорядкуватиПоСпаданню<ТДжерело, TKey>(this System.Collections.Generic.IEnumerable<ТДжерело>! джерело, System.Func<ТДжерело, TKey>! keySelector, System.Collections.Generic.IComparer<TKey>? comparer) -> System.Linq.IOrderedEnumerable<ТДжерело>!
+static Система.Лінкью.Перечисляєме.ВпорядкуватиПоСпаданню<ТДжерело, TKey>(this System.Collections.Generic.IEnumerable<ТДжерело>! джерело, System.Func<ТДжерело, TKey>! keySelector) -> System.Linq.IOrderedEnumerable<ТДжерело>!
+static Система.Лінкью.Перечисляєме.ВпорядкуватиСпадаючи<T>(this System.Collections.Generic.IEnumerable<T>! джерело, System.Collections.Generic.IComparer<T>? comparer) -> System.Linq.IOrderedEnumerable<T>!
+static Система.Лінкью.Перечисляєме.ВпорядкуватиСпадаючи<T>(this System.Collections.Generic.IEnumerable<T>! джерело) -> System.Linq.IOrderedEnumerable<T>!
+static Система.Лінкью.Перечисляєме.ВПочаток<ТДжерело>(this System.Collections.Generic.IEnumerable<ТДжерело>! джерело, ТДжерело елемент) -> System.Collections.Generic.IEnumerable<ТДжерело>!
+static Система.Лінкью.Перечисляєме.Діапазон(int start, int count) -> System.Collections.Generic.IEnumerable<int>!
+static Система.Лінкью.Перечисляєме.ДовгаКількість<ТДжерело>(this System.Collections.Generic.IEnumerable<ТДжерело>! джерело, System.Func<ТДжерело, bool>! предікат) -> long
+static Система.Лінкью.Перечисляєме.ДовгаКількість<ТДжерело>(this System.Collections.Generic.IEnumerable<ТДжерело>! джерело) -> long
+static Система.Лінкью.Перечисляєме.Додати<ТДжерело>(this System.Collections.Generic.IEnumerable<ТДжерело>! джерело, ТДжерело елемент) -> System.Collections.Generic.IEnumerable<ТДжерело>!
+static Система.Лінкью.Перечисляєме.ДоМасиву<ТДжерело>(this System.Collections.Generic.IEnumerable<ТДжерело>! джерело) -> ТДжерело[]!
+static Система.Лінкью.Перечисляєме.ДоПошуку<ТДжерело, TKey, TElement>(this System.Collections.Generic.IEnumerable<ТДжерело>! джерело, System.Func<ТДжерело, TKey>! keySelector, System.Func<ТДжерело, TElement>! elementSelector, System.Collections.Generic.IEqualityComparer<TKey>? comparer) -> System.Linq.ILookup<TKey, TElement>!
+static Система.Лінкью.Перечисляєме.ДоПошуку<ТДжерело, TKey, TElement>(this System.Collections.Generic.IEnumerable<ТДжерело>! джерело, System.Func<ТДжерело, TKey>! keySelector, System.Func<ТДжерело, TElement>! elementSelector) -> System.Linq.ILookup<TKey, TElement>!
+static Система.Лінкью.Перечисляєме.ДоПошуку<ТДжерело, TKey>(this System.Collections.Generic.IEnumerable<ТДжерело>! джерело, System.Func<ТДжерело, TKey>! keySelector, System.Collections.Generic.IEqualityComparer<TKey>? comparer) -> System.Linq.ILookup<TKey, ТДжерело>!
+static Система.Лінкью.Перечисляєме.ДоПошуку<ТДжерело, TKey>(this System.Collections.Generic.IEnumerable<ТДжерело>! джерело, System.Func<ТДжерело, TKey>! keySelector) -> System.Linq.ILookup<TKey, ТДжерело>!
+static Система.Лінкью.Перечисляєме.ДоСловника<TKey, TValue>(this System.Collections.Generic.IEnumerable<(TKey Key, TValue Value)>! джерело, System.Collections.Generic.IEqualityComparer<TKey>? comparer) -> System.Collections.Generic.Dictionary<TKey, TValue>!
+static Система.Лінкью.Перечисляєме.ДоСловника<TKey, TValue>(this System.Collections.Generic.IEnumerable<(TKey Key, TValue Value)>! джерело) -> System.Collections.Generic.Dictionary<TKey, TValue>!
+static Система.Лінкью.Перечисляєме.ДоСловника<TKey, TValue>(this System.Collections.Generic.IEnumerable<System.Collections.Generic.KeyValuePair<TKey, TValue>>! джерело, System.Collections.Generic.IEqualityComparer<TKey>? comparer) -> System.Collections.Generic.Dictionary<TKey, TValue>!
+static Система.Лінкью.Перечисляєме.ДоСловника<TKey, TValue>(this System.Collections.Generic.IEnumerable<System.Collections.Generic.KeyValuePair<TKey, TValue>>! джерело) -> System.Collections.Generic.Dictionary<TKey, TValue>!
+static Система.Лінкью.Перечисляєме.ДоСловника<ТДжерело, TKey, TElement>(this System.Collections.Generic.IEnumerable<ТДжерело>! джерело, System.Func<ТДжерело, TKey>! keySelector, System.Func<ТДжерело, TElement>! elementSelector, System.Collections.Generic.IEqualityComparer<TKey>? comparer) -> System.Collections.Generic.Dictionary<TKey, TElement>!
+static Система.Лінкью.Перечисляєме.ДоСловника<ТДжерело, TKey, TElement>(this System.Collections.Generic.IEnumerable<ТДжерело>! джерело, System.Func<ТДжерело, TKey>! keySelector, System.Func<ТДжерело, TElement>! elementSelector) -> System.Collections.Generic.Dictionary<TKey, TElement>!
+static Система.Лінкью.Перечисляєме.ДоСловника<ТДжерело, TKey>(this System.Collections.Generic.IEnumerable<ТДжерело>! джерело, System.Func<ТДжерело, TKey>! keySelector, System.Collections.Generic.IEqualityComparer<TKey>? comparer) -> System.Collections.Generic.Dictionary<TKey, ТДжерело>!
+static Система.Лінкью.Перечисляєме.ДоСловника<ТДжерело, TKey>(this System.Collections.Generic.IEnumerable<ТДжерело>! джерело, System.Func<ТДжерело, TKey>! keySelector) -> System.Collections.Generic.Dictionary<TKey, ТДжерело>!
+static Система.Лінкью.Перечисляєме.ДоСписку<ТДжерело>(this System.Collections.Generic.IEnumerable<ТДжерело>! джерело) -> System.Collections.Generic.List<ТДжерело>!
+static Система.Лінкью.Перечисляєме.ДоХешованоїМножини<ТДжерело>(this System.Collections.Generic.IEnumerable<ТДжерело>! джерело, System.Collections.Generic.IEqualityComparer<ТДжерело>? comparer) -> System.Collections.Generic.HashSet<ТДжерело>!
+static Система.Лінкью.Перечисляєме.ДоХешованоїМножини<ТДжерело>(this System.Collections.Generic.IEnumerable<ТДжерело>! джерело) -> System.Collections.Generic.HashSet<ТДжерело>!
+static Система.Лінкью.Перечисляєме.ЕлементВ<ТДжерело>(this System.Collections.Generic.IEnumerable<ТДжерело>! джерело, int index) -> ТДжерело
+static Система.Лінкью.Перечисляєме.ЕлементВ<ТДжерело>(this System.Collections.Generic.IEnumerable<ТДжерело>! джерело, System.Index index) -> ТДжерело
+static Система.Лінкью.Перечисляєме.ЕлементВАбоЗаЗамовчанням<ТДжерело>(this System.Collections.Generic.IEnumerable<ТДжерело>! джерело, int index) -> ТДжерело?
+static Система.Лінкью.Перечисляєме.ЕлементВАбоЗаЗамовчанням<ТДжерело>(this System.Collections.Generic.IEnumerable<ТДжерело>! джерело, System.Index index) -> ТДжерело?
+static Система.Лінкью.Перечисляєме.ЗаВинятком<ТДжерело>(this System.Collections.Generic.IEnumerable<ТДжерело>! first, System.Collections.Generic.IEnumerable<ТДжерело>! second, System.Collections.Generic.IEqualityComparer<ТДжерело>? comparer) -> System.Collections.Generic.IEnumerable<ТДжерело>!
+static Система.Лінкью.Перечисляєме.ЗаВинятком<ТДжерело>(this System.Collections.Generic.IEnumerable<ТДжерело>! first, System.Collections.Generic.IEnumerable<ТДжерело>! second) -> System.Collections.Generic.IEnumerable<ТДжерело>!
+static Система.Лінкью.Перечисляєме.ЗаВиняткомПо<ТДжерело, TKey>(this System.Collections.Generic.IEnumerable<ТДжерело>! first, System.Collections.Generic.IEnumerable<TKey>! second, System.Func<ТДжерело, TKey>! keySelector, System.Collections.Generic.IEqualityComparer<TKey>? comparer) -> System.Collections.Generic.IEnumerable<ТДжерело>!
+static Система.Лінкью.Перечисляєме.ЗаВиняткомПо<ТДжерело, TKey>(this System.Collections.Generic.IEnumerable<ТДжерело>! first, System.Collections.Generic.IEnumerable<TKey>! second, System.Func<ТДжерело, TKey>! keySelector) -> System.Collections.Generic.IEnumerable<ТДжерело>!
+static Система.Лінкью.Перечисляєме.ЗаЗамовчаннямЯкщоПусто<ТДжерело>(this System.Collections.Generic.IEnumerable<ТДжерело>! джерело, ТДжерело defaultValue) -> System.Collections.Generic.IEnumerable<ТДжерело>!
+static Система.Лінкью.Перечисляєме.ЗаЗамовчаннямЯкщоПусто<ТДжерело>(this System.Collections.Generic.IEnumerable<ТДжерело>! джерело) -> System.Collections.Generic.IEnumerable<ТДжерело?>!
+static Система.Лінкью.Перечисляєме.Зазіпувати<TFirst, TSecond, TThird>(this System.Collections.Generic.IEnumerable<TFirst>! first, System.Collections.Generic.IEnumerable<TSecond>! second, System.Collections.Generic.IEnumerable<TThird>! third) -> System.Collections.Generic.IEnumerable<(TFirst First, TSecond Second, TThird Third)>!
+static Система.Лінкью.Перечисляєме.Зазіпувати<TFirst, TSecond, ТРезультат>(this System.Collections.Generic.IEnumerable<TFirst>! first, System.Collections.Generic.IEnumerable<TSecond>! second, System.Func<TFirst, TSecond, ТРезультат>! resultSelector) -> System.Collections.Generic.IEnumerable<ТРезультат>!
+static Система.Лінкью.Перечисляєме.Зазіпувати<TFirst, TSecond>(this System.Collections.Generic.IEnumerable<TFirst>! first, System.Collections.Generic.IEnumerable<TSecond>! second) -> System.Collections.Generic.IEnumerable<(TFirst First, TSecond Second)>!
+static Система.Лінкью.Перечисляєме.Кількість<ТДжерело>(this System.Collections.Generic.IEnumerable<ТДжерело>! джерело, System.Func<ТДжерело, bool>! предікат) -> int
+static Система.Лінкью.Перечисляєме.Кількість<ТДжерело>(this System.Collections.Generic.IEnumerable<ТДжерело>! джерело) -> int
+static Система.Лінкью.Перечисляєме.Коли<ТДжерело>(this System.Collections.Generic.IEnumerable<ТДжерело>! джерело, System.Func<ТДжерело, bool>! предікат) -> System.Collections.Generic.IEnumerable<ТДжерело>!
+static Система.Лінкью.Перечисляєме.Коли<ТДжерело>(this System.Collections.Generic.IEnumerable<ТДжерело>! джерело, System.Func<ТДжерело, int, bool>! предікат) -> System.Collections.Generic.IEnumerable<ТДжерело>!
+static Система.Лінкью.Перечисляєме.Кусок<ТДжерело>(this System.Collections.Generic.IEnumerable<ТДжерело>! джерело, int size) -> System.Collections.Generic.IEnumerable<ТДжерело[]!>!
+static Система.Лінкью.Перечисляєме.Макс(this System.Collections.Generic.IEnumerable<decimal?>! джерело) -> decimal?
+static Система.Лінкью.Перечисляєме.Макс(this System.Collections.Generic.IEnumerable<decimal>! джерело) -> decimal
+static Система.Лінкью.Перечисляєме.Макс(this System.Collections.Generic.IEnumerable<double?>! джерело) -> double?
+static Система.Лінкью.Перечисляєме.Макс(this System.Collections.Generic.IEnumerable<double>! джерело) -> double
+static Система.Лінкью.Перечисляєме.Макс(this System.Collections.Generic.IEnumerable<float?>! джерело) -> float?
+static Система.Лінкью.Перечисляєме.Макс(this System.Collections.Generic.IEnumerable<float>! джерело) -> float
+static Система.Лінкью.Перечисляєме.Макс(this System.Collections.Generic.IEnumerable<int?>! джерело) -> int?
+static Система.Лінкью.Перечисляєме.Макс(this System.Collections.Generic.IEnumerable<int>! джерело) -> int
+static Система.Лінкью.Перечисляєме.Макс(this System.Collections.Generic.IEnumerable<long?>! джерело) -> long?
+static Система.Лінкью.Перечисляєме.Макс(this System.Collections.Generic.IEnumerable<long>! джерело) -> long
+static Система.Лінкью.Перечисляєме.Макс<ТДжерело, ТРезультат>(this System.Collections.Generic.IEnumerable<ТДжерело>! джерело, System.Func<ТДжерело, ТРезультат>! вибирач) -> ТРезультат?
+static Система.Лінкью.Перечисляєме.Макс<ТДжерело>(this System.Collections.Generic.IEnumerable<ТДжерело>! джерело, System.Collections.Generic.IComparer<ТДжерело>? comparer) -> ТДжерело?
+static Система.Лінкью.Перечисляєме.Макс<ТДжерело>(this System.Collections.Generic.IEnumerable<ТДжерело>! джерело, System.Func<ТДжерело, decimal?>! вибирач) -> decimal?
+static Система.Лінкью.Перечисляєме.Макс<ТДжерело>(this System.Collections.Generic.IEnumerable<ТДжерело>! джерело, System.Func<ТДжерело, decimal>! вибирач) -> decimal
+static Система.Лінкью.Перечисляєме.Макс<ТДжерело>(this System.Collections.Generic.IEnumerable<ТДжерело>! джерело, System.Func<ТДжерело, double?>! вибирач) -> double?
+static Система.Лінкью.Перечисляєме.Макс<ТДжерело>(this System.Collections.Generic.IEnumerable<ТДжерело>! джерело, System.Func<ТДжерело, double>! вибирач) -> double
+static Система.Лінкью.Перечисляєме.Макс<ТДжерело>(this System.Collections.Generic.IEnumerable<ТДжерело>! джерело, System.Func<ТДжерело, float?>! вибирач) -> float?
+static Система.Лінкью.Перечисляєме.Макс<ТДжерело>(this System.Collections.Generic.IEnumerable<ТДжерело>! джерело, System.Func<ТДжерело, float>! вибирач) -> float
+static Система.Лінкью.Перечисляєме.Макс<ТДжерело>(this System.Collections.Generic.IEnumerable<ТДжерело>! джерело, System.Func<ТДжерело, int?>! вибирач) -> int?
+static Система.Лінкью.Перечисляєме.Макс<ТДжерело>(this System.Collections.Generic.IEnumerable<ТДжерело>! джерело, System.Func<ТДжерело, int>! вибирач) -> int
+static Система.Лінкью.Перечисляєме.Макс<ТДжерело>(this System.Collections.Generic.IEnumerable<ТДжерело>! джерело, System.Func<ТДжерело, long?>! вибирач) -> long?
+static Система.Лінкью.Перечисляєме.Макс<ТДжерело>(this System.Collections.Generic.IEnumerable<ТДжерело>! джерело, System.Func<ТДжерело, long>! вибирач) -> long
+static Система.Лінкью.Перечисляєме.Макс<ТДжерело>(this System.Collections.Generic.IEnumerable<ТДжерело>! джерело) -> ТДжерело?
+static Система.Лінкью.Перечисляєме.МаксПо<ТДжерело, TKey>(this System.Collections.Generic.IEnumerable<ТДжерело>! джерело, System.Func<ТДжерело, TKey>! keySelector, System.Collections.Generic.IComparer<TKey>? comparer) -> ТДжерело?
+static Система.Лінкью.Перечисляєме.МаксПо<ТДжерело, TKey>(this System.Collections.Generic.IEnumerable<ТДжерело>! джерело, System.Func<ТДжерело, TKey>! keySelector) -> ТДжерело?
+static Система.Лінкью.Перечисляєме.Мин(this System.Collections.Generic.IEnumerable<decimal?>! джерело) -> decimal?
+static Система.Лінкью.Перечисляєме.Мин(this System.Collections.Generic.IEnumerable<decimal>! джерело) -> decimal
+static Система.Лінкью.Перечисляєме.Мин(this System.Collections.Generic.IEnumerable<double?>! джерело) -> double?
+static Система.Лінкью.Перечисляєме.Мин(this System.Collections.Generic.IEnumerable<double>! джерело) -> double
+static Система.Лінкью.Перечисляєме.Мин(this System.Collections.Generic.IEnumerable<float?>! джерело) -> float?
+static Система.Лінкью.Перечисляєме.Мин(this System.Collections.Generic.IEnumerable<float>! джерело) -> float
+static Система.Лінкью.Перечисляєме.Мин(this System.Collections.Generic.IEnumerable<int?>! джерело) -> int?
+static Система.Лінкью.Перечисляєме.Мин(this System.Collections.Generic.IEnumerable<int>! джерело) -> int
+static Система.Лінкью.Перечисляєме.Мин(this System.Collections.Generic.IEnumerable<long?>! джерело) -> long?
+static Система.Лінкью.Перечисляєме.Мин(this System.Collections.Generic.IEnumerable<long>! джерело) -> long
+static Система.Лінкью.Перечисляєме.Мин<ТДжерело, ТРезультат>(this System.Collections.Generic.IEnumerable<ТДжерело>! джерело, System.Func<ТДжерело, ТРезультат>! вибирач) -> ТРезультат?
+static Система.Лінкью.Перечисляєме.Мин<ТДжерело>(this System.Collections.Generic.IEnumerable<ТДжерело>! джерело, System.Collections.Generic.IComparer<ТДжерело>? comparer) -> ТДжерело?
+static Система.Лінкью.Перечисляєме.Мин<ТДжерело>(this System.Collections.Generic.IEnumerable<ТДжерело>! джерело, System.Func<ТДжерело, decimal?>! вибирач) -> decimal?
+static Система.Лінкью.Перечисляєме.Мин<ТДжерело>(this System.Collections.Generic.IEnumerable<ТДжерело>! джерело, System.Func<ТДжерело, decimal>! вибирач) -> decimal
+static Система.Лінкью.Перечисляєме.Мин<ТДжерело>(this System.Collections.Generic.IEnumerable<ТДжерело>! джерело, System.Func<ТДжерело, double?>! вибирач) -> double?
+static Система.Лінкью.Перечисляєме.Мин<ТДжерело>(this System.Collections.Generic.IEnumerable<ТДжерело>! джерело, System.Func<ТДжерело, double>! вибирач) -> double
+static Система.Лінкью.Перечисляєме.Мин<ТДжерело>(this System.Collections.Generic.IEnumerable<ТДжерело>! джерело, System.Func<ТДжерело, float?>! вибирач) -> float?
+static Система.Лінкью.Перечисляєме.Мин<ТДжерело>(this System.Collections.Generic.IEnumerable<ТДжерело>! джерело, System.Func<ТДжерело, float>! вибирач) -> float
+static Система.Лінкью.Перечисляєме.Мин<ТДжерело>(this System.Collections.Generic.IEnumerable<ТДжерело>! джерело, System.Func<ТДжерело, int?>! вибирач) -> int?
+static Система.Лінкью.Перечисляєме.Мин<ТДжерело>(this System.Collections.Generic.IEnumerable<ТДжерело>! джерело, System.Func<ТДжерело, int>! вибирач) -> int
+static Система.Лінкью.Перечисляєме.Мин<ТДжерело>(this System.Collections.Generic.IEnumerable<ТДжерело>! джерело, System.Func<ТДжерело, long?>! вибирач) -> long?
+static Система.Лінкью.Перечисляєме.Мин<ТДжерело>(this System.Collections.Generic.IEnumerable<ТДжерело>! джерело, System.Func<ТДжерело, long>! вибирач) -> long
+static Система.Лінкью.Перечисляєме.Мин<ТДжерело>(this System.Collections.Generic.IEnumerable<ТДжерело>! джерело) -> ТДжерело?
+static Система.Лінкью.Перечисляєме.МинПо<ТДжерело, TKey>(this System.Collections.Generic.IEnumerable<ТДжерело>! джерело, System.Func<ТДжерело, TKey>! keySelector, System.Collections.Generic.IComparer<TKey>? comparer) -> ТДжерело?
+static Система.Лінкью.Перечисляєме.МинПо<ТДжерело, TKey>(this System.Collections.Generic.IEnumerable<ТДжерело>! джерело, System.Func<ТДжерело, TKey>! keySelector) -> ТДжерело?
+static Система.Лінкью.Перечисляєме.Містить<ТДжерело>(this System.Collections.Generic.IEnumerable<ТДжерело>! джерело, ТДжерело value, System.Collections.Generic.IEqualityComparer<ТДжерело>? comparer) -> bool
+static Система.Лінкью.Перечисляєме.Містить<ТДжерело>(this System.Collections.Generic.IEnumerable<ТДжерело>! джерело, ТДжерело value) -> bool
+static Система.Лінкью.Перечисляєме.Обєднати<ТДжерело>(this System.Collections.Generic.IEnumerable<ТДжерело>! first, System.Collections.Generic.IEnumerable<ТДжерело>! second, System.Collections.Generic.IEqualityComparer<ТДжерело>? comparer) -> System.Collections.Generic.IEnumerable<ТДжерело>!
+static Система.Лінкью.Перечисляєме.Обєднати<ТДжерело>(this System.Collections.Generic.IEnumerable<ТДжерело>! first, System.Collections.Generic.IEnumerable<ТДжерело>! second) -> System.Collections.Generic.IEnumerable<ТДжерело>!
+static Система.Лінкью.Перечисляєме.ОбєднатиПо<ТДжерело, TKey>(this System.Collections.Generic.IEnumerable<ТДжерело>! first, System.Collections.Generic.IEnumerable<ТДжерело>! second, System.Func<ТДжерело, TKey>! keySelector, System.Collections.Generic.IEqualityComparer<TKey>? comparer) -> System.Collections.Generic.IEnumerable<ТДжерело>!
+static Система.Лінкью.Перечисляєме.ОбєднатиПо<ТДжерело, TKey>(this System.Collections.Generic.IEnumerable<ТДжерело>! first, System.Collections.Generic.IEnumerable<ТДжерело>! second, System.Func<ТДжерело, TKey>! keySelector) -> System.Collections.Generic.IEnumerable<ТДжерело>!
+static Система.Лінкью.Перечисляєме.Один<ТДжерело>(this System.Collections.Generic.IEnumerable<ТДжерело>! джерело, System.Func<ТДжерело, bool>! предікат) -> ТДжерело
+static Система.Лінкью.Перечисляєме.Один<ТДжерело>(this System.Collections.Generic.IEnumerable<ТДжерело>! джерело) -> ТДжерело
+static Система.Лінкью.Перечисляєме.ОдинАбоЗаЗамовчанням<ТДжерело>(this System.Collections.Generic.IEnumerable<ТДжерело>! джерело, System.Func<ТДжерело, bool>! предікат, ТДжерело defaultValue) -> ТДжерело
+static Система.Лінкью.Перечисляєме.ОдинАбоЗаЗамовчанням<ТДжерело>(this System.Collections.Generic.IEnumerable<ТДжерело>! джерело, System.Func<ТДжерело, bool>! предікат) -> ТДжерело?
+static Система.Лінкью.Перечисляєме.ОдинАбоЗаЗамовчанням<ТДжерело>(this System.Collections.Generic.IEnumerable<ТДжерело>! джерело, ТДжерело defaultValue) -> ТДжерело
+static Система.Лінкью.Перечисляєме.ОдинАбоЗаЗамовчанням<ТДжерело>(this System.Collections.Generic.IEnumerable<ТДжерело>! джерело) -> ТДжерело?
+static Система.Лінкью.Перечисляєме.Останній<ТДжерело>(this System.Collections.Generic.IEnumerable<ТДжерело>! джерело, System.Func<ТДжерело, bool>! предікат) -> ТДжерело
+static Система.Лінкью.Перечисляєме.Останній<ТДжерело>(this System.Collections.Generic.IEnumerable<ТДжерело>! джерело) -> ТДжерело
+static Система.Лінкью.Перечисляєме.ОстаннійАбоЗаЗамовчанням<ТДжерело>(this System.Collections.Generic.IEnumerable<ТДжерело>! джерело, System.Func<ТДжерело, bool>! предікат, ТДжерело defaultValue) -> ТДжерело
+static Система.Лінкью.Перечисляєме.ОстаннійАбоЗаЗамовчанням<ТДжерело>(this System.Collections.Generic.IEnumerable<ТДжерело>! джерело, System.Func<ТДжерело, bool>! предікат) -> ТДжерело?
+static Система.Лінкью.Перечисляєме.ОстаннійАбоЗаЗамовчанням<ТДжерело>(this System.Collections.Generic.IEnumerable<ТДжерело>! джерело, ТДжерело defaultValue) -> ТДжерело
+static Система.Лінкью.Перечисляєме.ОстаннійАбоЗаЗамовчанням<ТДжерело>(this System.Collections.Generic.IEnumerable<ТДжерело>! джерело) -> ТДжерело?
+static Система.Лінкью.Перечисляєме.Остання<ТДжерело>(this System.Collections.Generic.IEnumerable<ТДжерело>! джерело, System.Func<ТДжерело, bool>! предікат) -> ТДжерело
+static Система.Лінкью.Перечисляєме.Остання<ТДжерело>(this System.Collections.Generic.IEnumerable<ТДжерело>! джерело) -> ТДжерело
+static Система.Лінкью.Перечисляєме.ОстанняАбоЗаЗамовчанням<ТДжерело>(this System.Collections.Generic.IEnumerable<ТДжерело>! джерело, System.Func<ТДжерело, bool>! предікат, ТДжерело defaultValue) -> ТДжерело
+static Система.Лінкью.Перечисляєме.ОстанняАбоЗаЗамовчанням<ТДжерело>(this System.Collections.Generic.IEnumerable<ТДжерело>! джерело, System.Func<ТДжерело, bool>! предікат) -> ТДжерело?
+static Система.Лінкью.Перечисляєме.ОстанняАбоЗаЗамовчанням<ТДжерело>(this System.Collections.Generic.IEnumerable<ТДжерело>! джерело, ТДжерело defaultValue) -> ТДжерело
+static Система.Лінкью.Перечисляєме.ОстанняАбоЗаЗамовчанням<ТДжерело>(this System.Collections.Generic.IEnumerable<ТДжерело>! джерело) -> ТДжерело?
+static Система.Лінкью.Перечисляєме.Перетнути<ТДжерело>(this System.Collections.Generic.IEnumerable<ТДжерело>! first, System.Collections.Generic.IEnumerable<ТДжерело>! second, System.Collections.Generic.IEqualityComparer<ТДжерело>? comparer) -> System.Collections.Generic.IEnumerable<ТДжерело>!
+static Система.Лінкью.Перечисляєме.Перетнути<ТДжерело>(this System.Collections.Generic.IEnumerable<ТДжерело>! first, System.Collections.Generic.IEnumerable<ТДжерело>! second) -> System.Collections.Generic.IEnumerable<ТДжерело>!
+static Система.Лінкью.Перечисляєме.ПеретнутиПо<ТДжерело, TKey>(this System.Collections.Generic.IEnumerable<ТДжерело>! first, System.Collections.Generic.IEnumerable<TKey>! second, System.Func<ТДжерело, TKey>! keySelector, System.Collections.Generic.EqualityComparer<TKey>? comparer) -> System.Collections.Generic.IEnumerable<ТДжерело>!
+static Система.Лінкью.Перечисляєме.ПеретнутиПо<ТДжерело, TKey>(this System.Collections.Generic.IEnumerable<ТДжерело>! first, System.Collections.Generic.IEnumerable<TKey>! second, System.Func<ТДжерело, TKey>! keySelector) -> System.Collections.Generic.IEnumerable<ТДжерело>!
+static Система.Лінкью.Перечисляєме.Перший<ТДжерело>(this System.Collections.Generic.IEnumerable<ТДжерело>! джерело, System.Func<ТДжерело, bool>! предікат) -> ТДжерело
+static Система.Лінкью.Перечисляєме.Перший<ТДжерело>(this System.Collections.Generic.IEnumerable<ТДжерело>! джерело) -> ТДжерело
+static Система.Лінкью.Перечисляєме.ПершийАбоЗаЗамовчанням<ТДжерело>(this System.Collections.Generic.IEnumerable<ТДжерело>! джерело, System.Func<ТДжерело, bool>! предікат, ТДжерело defaultValue) -> ТДжерело
+static Система.Лінкью.Перечисляєме.ПершийАбоЗаЗамовчанням<ТДжерело>(this System.Collections.Generic.IEnumerable<ТДжерело>! джерело, System.Func<ТДжерело, bool>! предікат) -> ТДжерело?
+static Система.Лінкью.Перечисляєме.ПершийАбоЗаЗамовчанням<ТДжерело>(this System.Collections.Generic.IEnumerable<ТДжерело>! джерело, ТДжерело defaultValue) -> ТДжерело
+static Система.Лінкью.Перечисляєме.ПершийАбоЗаЗамовчанням<ТДжерело>(this System.Collections.Generic.IEnumerable<ТДжерело>! джерело) -> ТДжерело?
+static Система.Лінкью.Перечисляєме.Повторити<ТРезультат>(ТРезультат елемент, int count) -> System.Collections.Generic.IEnumerable<ТРезультат>!
+static Система.Лінкью.Перечисляєме.Поєднати<TOuter, TInner, TKey, ТРезультат>(this System.Collections.Generic.IEnumerable<TOuter>! outer, System.Collections.Generic.IEnumerable<TInner>! inner, System.Func<TOuter, TKey>! outerKeySelector, System.Func<TInner, TKey>! innerKeySelector, System.Func<TOuter, TInner, ТРезультат>! resultSelector, System.Collections.Generic.IEqualityComparer<TKey>? comparer) -> System.Collections.Generic.IEnumerable<ТРезультат>!
+static Система.Лінкью.Перечисляєме.Поєднати<TOuter, TInner, TKey, ТРезультат>(this System.Collections.Generic.IEnumerable<TOuter>! outer, System.Collections.Generic.IEnumerable<TInner>! inner, System.Func<TOuter, TKey>! outerKeySelector, System.Func<TInner, TKey>! innerKeySelector, System.Func<TOuter, TInner, ТРезультат>! resultSelector) -> System.Collections.Generic.IEnumerable<ТРезультат>!
+static Система.Лінкью.Перечисляєме.ПоєднатиСгруповано<TOuter, TInner, TKey, ТРезультат>(this System.Collections.Generic.IEnumerable<TOuter>! outer, System.Collections.Generic.IEnumerable<TInner>! inner, System.Func<TOuter, TKey>! outerKeySelector, System.Func<TInner, TKey>! innerKeySelector, System.Func<TOuter, System.Collections.Generic.IEnumerable<TInner>!, ТРезультат>! resultSelector, System.Collections.Generic.IEqualityComparer<TKey>? comparer) -> System.Collections.Generic.IEnumerable<ТРезультат>!
+static Система.Лінкью.Перечисляєме.ПоєднатиСгруповано<TOuter, TInner, TKey, ТРезультат>(this System.Collections.Generic.IEnumerable<TOuter>! outer, System.Collections.Generic.IEnumerable<TInner>! inner, System.Func<TOuter, TKey>! outerKeySelector, System.Func<TInner, TKey>! innerKeySelector, System.Func<TOuter, System.Collections.Generic.IEnumerable<TInner>!, ТРезультат>! resultSelector) -> System.Collections.Generic.IEnumerable<ТРезультат>!
+static Система.Лінкью.Перечисляєме.ПослідовнеДорівнює<ТДжерело>(this System.Collections.Generic.IEnumerable<ТДжерело>! first, System.Collections.Generic.IEnumerable<ТДжерело>! second, System.Collections.Generic.IEqualityComparer<ТДжерело>? comparer) -> bool
+static Система.Лінкью.Перечисляєме.ПослідовнеДорівнює<ТДжерело>(this System.Collections.Generic.IEnumerable<ТДжерело>! first, System.Collections.Generic.IEnumerable<ТДжерело>! second) -> bool
+static Система.Лінкью.Перечисляєме.ПотімПо<ТДжерело, TKey>(this System.Linq.IOrderedEnumerable<ТДжерело>! джерело, System.Func<ТДжерело, TKey>! keySelector, System.Collections.Generic.IComparer<TKey>? comparer) -> System.Linq.IOrderedEnumerable<ТДжерело>!
+static Система.Лінкью.Перечисляєме.ПотімПо<ТДжерело, TKey>(this System.Linq.IOrderedEnumerable<ТДжерело>! джерело, System.Func<ТДжерело, TKey>! keySelector) -> System.Linq.IOrderedEnumerable<ТДжерело>!
+static Система.Лінкью.Перечисляєме.ПотімПоСпаданню<ТДжерело, TKey>(this System.Linq.IOrderedEnumerable<ТДжерело>! джерело, System.Func<ТДжерело, TKey>! keySelector, System.Collections.Generic.IComparer<TKey>? comparer) -> System.Linq.IOrderedEnumerable<ТДжерело>!
+static Система.Лінкью.Перечисляєме.ПотімПоСпаданню<ТДжерело, TKey>(this System.Linq.IOrderedEnumerable<ТДжерело>! джерело, System.Func<ТДжерело, TKey>! keySelector) -> System.Linq.IOrderedEnumerable<ТДжерело>!
+static Система.Лінкью.Перечисляєме.Привести<ТРезультат>(this System.Collections.IEnumerable! джерело) -> System.Collections.Generic.IEnumerable<ТРезультат>!
+static Система.Лінкью.Перечисляєме.Пропустити<ТДжерело>(this System.Collections.Generic.IEnumerable<ТДжерело>! джерело, int count) -> System.Collections.Generic.IEnumerable<ТДжерело>!
+static Система.Лінкью.Перечисляєме.ПропуститиЗКінця<ТДжерело>(this System.Collections.Generic.IEnumerable<ТДжерело>! джерело, int count) -> System.Collections.Generic.IEnumerable<ТДжерело>!
+static Система.Лінкью.Перечисляєме.ПропуститиПоки<ТДжерело>(this System.Collections.Generic.IEnumerable<ТДжерело>! джерело, System.Func<ТДжерело, bool>! предікат) -> System.Collections.Generic.IEnumerable<ТДжерело>!
+static Система.Лінкью.Перечисляєме.ПропуститиПоки<ТДжерело>(this System.Collections.Generic.IEnumerable<ТДжерело>! джерело, System.Func<ТДжерело, int, bool>! предікат) -> System.Collections.Generic.IEnumerable<ТДжерело>!
+static Система.Лінкью.Перечисляєме.Пусте<ТРезультат>() -> System.Collections.Generic.IEnumerable<ТРезультат>!
+static Система.Лінкью.Перечисляєме.Розвернути<ТДжерело>(this System.Collections.Generic.IEnumerable<ТДжерело>! джерело) -> System.Collections.Generic.IEnumerable<ТДжерело>!
+static Система.Лінкью.Перечисляєме.СгрупуватиПо<ТДжерело, TKey, TElement, ТРезультат>(this System.Collections.Generic.IEnumerable<ТДжерело>! джерело, System.Func<ТДжерело, TKey>! keySelector, System.Func<ТДжерело, TElement>! elementSelector, System.Func<TKey, System.Collections.Generic.IEnumerable<TElement>!, ТРезультат>! resultSelector, System.Collections.Generic.IEqualityComparer<TKey>? comparer) -> System.Collections.Generic.IEnumerable<ТРезультат>!
+static Система.Лінкью.Перечисляєме.СгрупуватиПо<ТДжерело, TKey, TElement, ТРезультат>(this System.Collections.Generic.IEnumerable<ТДжерело>! джерело, System.Func<ТДжерело, TKey>! keySelector, System.Func<ТДжерело, TElement>! elementSelector, System.Func<TKey, System.Collections.Generic.IEnumerable<TElement>!, ТРезультат>! resultSelector) -> System.Collections.Generic.IEnumerable<ТРезультат>!
+static Система.Лінкью.Перечисляєме.СгрупуватиПо<ТДжерело, TKey, TElement>(this System.Collections.Generic.IEnumerable<ТДжерело>! джерело, System.Func<ТДжерело, TKey>! keySelector, System.Func<ТДжерело, TElement>! elementSelector, System.Collections.Generic.IEqualityComparer<TKey>? comparer) -> System.Collections.Generic.IEnumerable<System.Linq.IGrouping<TKey, TElement>!>!
+static Система.Лінкью.Перечисляєме.СгрупуватиПо<ТДжерело, TKey, TElement>(this System.Collections.Generic.IEnumerable<ТДжерело>! джерело, System.Func<ТДжерело, TKey>! keySelector, System.Func<ТДжерело, TElement>! elementSelector) -> System.Collections.Generic.IEnumerable<System.Linq.IGrouping<TKey, TElement>!>!
+static Система.Лінкью.Перечисляєме.СгрупуватиПо<ТДжерело, TKey, ТРезультат>(this System.Collections.Generic.IEnumerable<ТДжерело>! джерело, System.Func<ТДжерело, TKey>! keySelector, System.Func<TKey, System.Collections.Generic.IEnumerable<ТДжерело>!, ТРезультат>! resultSelector, System.Collections.Generic.IEqualityComparer<TKey>? comparer) -> System.Collections.Generic.IEnumerable<ТРезультат>!
+static Система.Лінкью.Перечисляєме.СгрупуватиПо<ТДжерело, TKey, ТРезультат>(this System.Collections.Generic.IEnumerable<ТДжерело>! джерело, System.Func<ТДжерело, TKey>! keySelector, System.Func<TKey, System.Collections.Generic.IEnumerable<ТДжерело>!, ТРезультат>! resultSelector) -> System.Collections.Generic.IEnumerable<ТРезультат>!
+static Система.Лінкью.Перечисляєме.СгрупуватиПо<ТДжерело, TKey>(this System.Collections.Generic.IEnumerable<ТДжерело>! джерело, System.Func<ТДжерело, TKey>! keySelector, System.Collections.Generic.IEqualityComparer<TKey>? comparer) -> System.Collections.Generic.IEnumerable<System.Linq.IGrouping<TKey, ТДжерело>!>!
+static Система.Лінкью.Перечисляєме.СгрупуватиПо<ТДжерело, TKey>(this System.Collections.Generic.IEnumerable<ТДжерело>! джерело, System.Func<ТДжерело, TKey>! keySelector) -> System.Collections.Generic.IEnumerable<System.Linq.IGrouping<TKey, ТДжерело>!>!
+static Система.Лінкью.Перечисляєме.Середне(this System.Collections.Generic.IEnumerable<decimal?>! джерело) -> decimal?
+static Система.Лінкью.Перечисляєме.Середне(this System.Collections.Generic.IEnumerable<decimal>! джерело) -> decimal
+static Система.Лінкью.Перечисляєме.Середне(this System.Collections.Generic.IEnumerable<double?>! джерело) -> double?
+static Система.Лінкью.Перечисляєме.Середне(this System.Collections.Generic.IEnumerable<double>! джерело) -> double
+static Система.Лінкью.Перечисляєме.Середне(this System.Collections.Generic.IEnumerable<float?>! джерело) -> float?
+static Система.Лінкью.Перечисляєме.Середне(this System.Collections.Generic.IEnumerable<float>! джерело) -> float
+static Система.Лінкью.Перечисляєме.Середне(this System.Collections.Generic.IEnumerable<int?>! джерело) -> double?
+static Система.Лінкью.Перечисляєме.Середне(this System.Collections.Generic.IEnumerable<int>! джерело) -> double
+static Система.Лінкью.Перечисляєме.Середне(this System.Collections.Generic.IEnumerable<long?>! джерело) -> double?
+static Система.Лінкью.Перечисляєме.Середне(this System.Collections.Generic.IEnumerable<long>! джерело) -> double
+static Система.Лінкью.Перечисляєме.Середне<ТДжерело>(this System.Collections.Generic.IEnumerable<ТДжерело>! джерело, System.Func<ТДжерело, decimal?>! вибирач) -> decimal?
+static Система.Лінкью.Перечисляєме.Середне<ТДжерело>(this System.Collections.Generic.IEnumerable<ТДжерело>! джерело, System.Func<ТДжерело, decimal>! вибирач) -> decimal
+static Система.Лінкью.Перечисляєме.Середне<ТДжерело>(this System.Collections.Generic.IEnumerable<ТДжерело>! джерело, System.Func<ТДжерело, double?>! вибирач) -> double?
+static Система.Лінкью.Перечисляєме.Середне<ТДжерело>(this System.Collections.Generic.IEnumerable<ТДжерело>! джерело, System.Func<ТДжерело, double>! вибирач) -> double
+static Система.Лінкью.Перечисляєме.Середне<ТДжерело>(this System.Collections.Generic.IEnumerable<ТДжерело>! джерело, System.Func<ТДжерело, float?>! вибирач) -> float?
+static Система.Лінкью.Перечисляєме.Середне<ТДжерело>(this System.Collections.Generic.IEnumerable<ТДжерело>! джерело, System.Func<ТДжерело, float>! вибирач) -> float
+static Система.Лінкью.Перечисляєме.Середне<ТДжерело>(this System.Collections.Generic.IEnumerable<ТДжерело>! джерело, System.Func<ТДжерело, int?>! вибирач) -> double?
+static Система.Лінкью.Перечисляєме.Середне<ТДжерело>(this System.Collections.Generic.IEnumerable<ТДжерело>! джерело, System.Func<ТДжерело, int>! вибирач) -> double
+static Система.Лінкью.Перечисляєме.Середне<ТДжерело>(this System.Collections.Generic.IEnumerable<ТДжерело>! джерело, System.Func<ТДжерело, long?>! вибирач) -> double?
+static Система.Лінкью.Перечисляєме.Середне<ТДжерело>(this System.Collections.Generic.IEnumerable<ТДжерело>! джерело, System.Func<ТДжерело, long>! вибирач) -> double
+static Система.Лінкью.Перечисляєме.Скласти<ТДжерело>(this System.Collections.Generic.IEnumerable<ТДжерело>! first, System.Collections.Generic.IEnumerable<ТДжерело>! second) -> System.Collections.Generic.IEnumerable<ТДжерело>!
+static Система.Лінкью.Перечисляєме.СпробуватиВзятиНеПеречисляємуКількість<ТДжерело>(this System.Collections.Generic.IEnumerable<ТДжерело>! джерело, out int count) -> bool
+static Система.Лінкью.Перечисляєме.Сума(this System.Collections.Generic.IEnumerable<decimal?>! джерело) -> decimal?
+static Система.Лінкью.Перечисляєме.Сума(this System.Collections.Generic.IEnumerable<decimal>! джерело) -> decimal
+static Система.Лінкью.Перечисляєме.Сума(this System.Collections.Generic.IEnumerable<double?>! джерело) -> double?
+static Система.Лінкью.Перечисляєме.Сума(this System.Collections.Generic.IEnumerable<double>! джерело) -> double
+static Система.Лінкью.Перечисляєме.Сума(this System.Collections.Generic.IEnumerable<float?>! джерело) -> float?
+static Система.Лінкью.Перечисляєме.Сума(this System.Collections.Generic.IEnumerable<float>! джерело) -> float
+static Система.Лінкью.Перечисляєме.Сума(this System.Collections.Generic.IEnumerable<int?>! джерело) -> int?
+static Система.Лінкью.Перечисляєме.Сума(this System.Collections.Generic.IEnumerable<int>! джерело) -> int
+static Система.Лінкью.Перечисляєме.Сума(this System.Collections.Generic.IEnumerable<long?>! джерело) -> long?
+static Система.Лінкью.Перечисляєме.Сума(this System.Collections.Generic.IEnumerable<long>! джерело) -> long
+static Система.Лінкью.Перечисляєме.Сума<ТДжерело>(this System.Collections.Generic.IEnumerable<ТДжерело>! джерело, System.Func<ТДжерело, decimal?>! вибирач) -> decimal?
+static Система.Лінкью.Перечисляєме.Сума<ТДжерело>(this System.Collections.Generic.IEnumerable<ТДжерело>! джерело, System.Func<ТДжерело, decimal>! вибирач) -> decimal
+static Система.Лінкью.Перечисляєме.Сума<ТДжерело>(this System.Collections.Generic.IEnumerable<ТДжерело>! джерело, System.Func<ТДжерело, double?>! вибирач) -> double?
+static Система.Лінкью.Перечисляєме.Сума<ТДжерело>(this System.Collections.Generic.IEnumerable<ТДжерело>! джерело, System.Func<ТДжерело, double>! вибирач) -> double
+static Система.Лінкью.Перечисляєме.Сума<ТДжерело>(this System.Collections.Generic.IEnumerable<ТДжерело>! джерело, System.Func<ТДжерело, float?>! вибирач) -> float?
+static Система.Лінкью.Перечисляєме.Сума<ТДжерело>(this System.Collections.Generic.IEnumerable<ТДжерело>! джерело, System.Func<ТДжерело, float>! вибирач) -> float
+static Система.Лінкью.Перечисляєме.Сума<ТДжерело>(this System.Collections.Generic.IEnumerable<ТДжерело>! джерело, System.Func<ТДжерело, int?>! вибирач) -> int?
+static Система.Лінкью.Перечисляєме.Сума<ТДжерело>(this System.Collections.Generic.IEnumerable<ТДжерело>! джерело, System.Func<ТДжерело, int>! вибирач) -> int
+static Система.Лінкью.Перечисляєме.Сума<ТДжерело>(this System.Collections.Generic.IEnumerable<ТДжерело>! джерело, System.Func<ТДжерело, long?>! вибирач) -> long?
+static Система.Лінкью.Перечисляєме.Сума<ТДжерело>(this System.Collections.Generic.IEnumerable<ТДжерело>! джерело, System.Func<ТДжерело, long>! вибирач) -> long
+static Система.Лінкью.Перечисляєме.Унікальні<ТДжерело>(this System.Collections.Generic.IEnumerable<ТДжерело>! джерело, System.Collections.Generic.IEqualityComparer<ТДжерело>? comparer) -> System.Collections.Generic.IEnumerable<ТДжерело>!
+static Система.Лінкью.Перечисляєме.Унікальні<ТДжерело>(this System.Collections.Generic.IEnumerable<ТДжерело>! джерело) -> System.Collections.Generic.IEnumerable<ТДжерело>!
+static Система.Лінкью.Перечисляєме.УнікальніПо<ТДжерело, TKey>(this System.Collections.Generic.IEnumerable<ТДжерело>! джерело, System.Func<ТДжерело, TKey>! keySelector, System.Collections.Generic.IEqualityComparer<TKey>? comparer) -> System.Collections.Generic.IEnumerable<ТДжерело>!
+static Система.Лінкью.Перечисляєме.УнікальніПо<ТДжерело, TKey>(this System.Collections.Generic.IEnumerable<ТДжерело>! джерело, System.Func<ТДжерело, TKey>! keySelector) -> System.Collections.Generic.IEnumerable<ТДжерело>!
+static Система.Лінкью.Перечисляєме.Усі<ТДжерело>(this System.Collections.Generic.IEnumerable<ТДжерело>! джерело, System.Func<ТДжерело, bool>! предікат) -> bool
+static Система.Лінкью.Перечисляєме.ЯкПеречисляєме<ТДжерело>(this System.Collections.Generic.IEnumerable<ТДжерело>! джерело) -> System.Collections.Generic.IEnumerable<ТДжерело>!
+Система.Лінкью.Перечисляєме

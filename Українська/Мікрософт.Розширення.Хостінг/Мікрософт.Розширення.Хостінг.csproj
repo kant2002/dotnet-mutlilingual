@@ -8,6 +8,7 @@
     <LangVersion>10</LangVersion>
     <PackageReadmeFile>README.md</PackageReadmeFile>
     <PackageLicenseExpression>MIT</PackageLicenseExpression>
+        <PerformApiCheck>true</PerformApiCheck>
     <PackageId>Ukrainian.Microsoft.Extensions.Hosting</PackageId>
     <Description>Переклад `Microsoft.Extensions.Hosting` на українську.</Description>
   </PropertyGroup>

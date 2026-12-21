@@ -8,6 +8,7 @@
     <LangVersion>10</LangVersion>
     <PackageReadmeFile>README.md</PackageReadmeFile>
     <PackageLicenseExpression>MIT</PackageLicenseExpression>
+        <PerformApiCheck>true</PerformApiCheck>
     <PackageId>Ukrainian.Microsoft.AspNetCore.Components.WebAssembly</PackageId>
     <Description>Переклад `Microsoft.AspNetCore.Components.WebAssembly` на українську.</Description>
   </PropertyGroup>

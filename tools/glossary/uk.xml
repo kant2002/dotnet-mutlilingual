@@ -27,25 +27,25 @@
     <entry src="size" translation="Розмір" />
     <entry src="visible" translation="Видимий" />
     <entry src="error" translation="Помилка" />
-    <entry src="error redirected" translation="ПомилкаПеренаправлена" />
+    <entry src="is error redirected" translation="ПомилкаПеренаправлена" />
     <entry src="standard error" translation="СтандартнуПомилку" />
     <entry src="new error" translation="НоваПомилка" />
     <entry src="set error" translation="ВстановитиПомилку" />
     <entry src="in" translation="Вхід" />
     <entry src="input" translation="Вхід" />
     <entry src="input encoding" translation="КодировкаВходу" />
-    <entry src="new in" translation="новийВхід" />
+    <entry src="new in" translation="НовийВхід" />
     <entry src="out" translation="Вивід" />
     <entry src="output" translation="Вихід" />
     <entry src="output encoding" translation="КодировкаВиводу" />
-    <entry src="output redirected" translation="ВивідПеренаправлен" />
+    <entry src="is output redirected" translation="ВивідПеренаправлен" />
     <entry src="new out" translation="НовийВивід" />
     <entry src="set out" translation="ВстановитиВивід" />
     <entry src="standard" translation="Стандартний" />
     <entry src="open" translation="Відкрити" />
     <entry src="encoding" translation="Кодування" />
-    <entry src="is" translation="" />
-    <entry src="redirected" translation="Перенаправлен" />
+    <entry src="is" translation="Є" />
+    <entry src="is input redirected" translation="ВхідПеренаправлен" />
     <entry src="title" translation="Заголовок" />
     <entry src="treat" translation="Обробляти" />
     <entry src="as" translation="Як" />
@@ -73,7 +73,7 @@
     <entry src="source width" translation="ДжерелоШиріна" />
     <entry src="source fore color" translation="ДжерелоПередКолір" />
     <entry src="source back color" translation="ДжерелоФонКолір" />
-    <entry src="target" translation="ціль" />
+    <entry src="target" translation="Ціль" />
     <entry src="target left" translation="ОдержувачЛіво" />
     <entry src="target top" translation="ОдержувачВерх" />
     <entry src="char" translation="Символ" />
@@ -101,7 +101,7 @@
     <entry src="environment variable" translation="ЗміннуОточення" />
     <entry src="environment variables" translation="ЗмінниОточення" />
     <entry src="expand" translation="Розкрити" />
-    <entry src="variable" translation="змінна" />
+    <entry src="variable" translation="Змінна" />
     <entry src="exit" translation="Вихід" />
     <entry src="exit code" translation="КодВиходу" />
     <entry src="current directory" translation="ПоточнаДіректорія" />
@@ -125,12 +125,13 @@
     <entry src="has shutdown started" translation="ВиключенняПочалося" />
     <entry src="is 64 bit process" translation="Є64БітнимПроцесом" />
     <entry src="is 64 bit operating system" translation="Є64БітноїОпераційноюСистемою" />
-    <entry src="folder" translation="папка" />
+    <entry src="folder" translation="Папка" />
     <entry src="folder path" translation="ШляхПапки" />
     <entry src="logical drives" translation="ЛогічніДиски" />
     <entry src="fail fast" translation="АварійнаЗупинка" />
-    <entry src="exception" translation="виключення" />
-    <entry src="option" translation="параметр" />
+    <entry src="exception" translation="Виключення" />
+    <entry src="option" translation="Опція" />
+    <entry src="options" translation="Опції" />
     <entry src="special folder" translation="СпеціальнаПапка" />
     <entry src="special folder option" translation="ПараметриСпеціальноїПапки" />
     <entry src="desktop" translation="РобочийСтіл" />
@@ -182,4 +183,40 @@
     <entry src="history" translation="Історія" />
     <entry src="startup" translation="Автозапуск" />
     <entry src="common startup" translation="СпільнийАвтозапуск" />
+    <entry src="file" translation="Файл" />
+    <entry src="io" translation="ВВ" />
+    <entry src="path" translation="Шлях" />
+    <entry src="contents" translation="Зміст" />
+    <entry src="mode" translation="Режим" />
+    <entry src="access" translation="Доступ" />
+    <entry src="create text" translation="СтворитиТекст" />
+    <entry src="write all lines" translation="ЗаписатиУсіЛінії" />
+    <entry src="all lines" translation="ВсіЛінії" />
+    <entry src="lines" translation="Лінії" />
+    <entry src="write all bytes" translation="ЗаписатиУсіБайти" />
+    <entry src="all bytes" translation="ВсіБайти" />
+    <entry src="write all text" translation="ЗаписатиВесьТекст" />
+    <entry src="all text" translation="ВесьТекст" />
+    <entry src="text" translation="Текст" />
+    <entry src="last access time" translation="ЧасОстанньогоДоступу" />
+    <entry src="last write time" translation="ЧасОстанньогоЗапису" />
+    <entry src="creation time" translation="ЧасСтворення" />
+    <entry src="bytes" translation="Байти" />
+    <entry src="file attributes" translation="АтрібутиФайлів" />
+    <entry src="attributes" translation="Атрібути" />
+    <entry src="ignore" translation="Ігнорувати" />
+    <entry src="metadata errors" translation="ПомилкиМетаданих" />
+    <entry src="exists" translation="Існує" />
+    <entry src="delete" translation="Видалити" />
+    <entry src="append" translation="Додати" />
+    <entry src="replace" translation="Замінити" />
+    <entry src="copy" translation="Скопіювати" />
+    <entry src="overwrite" translation="Перезаписати" />
+    <entry src="decrypt" translation="Розшифрувати" />
+    <entry src="encrypt" translation="Зашифрувати" />
+    <entry src="share" translation="СпільнийДоступ" />
+    <entry src="source file name" translation="ІмяВхідногоФайла" />
+    <entry src="destination file name" translation="ІмяЦільовогоФайла" />
+    <entry src="dest file name" translation="ІмяЦільовФайла" />
+    <entry src="destination backup file name" translation="ІмяРезервноїКопіїЦільовогоФайла" />
 </glossary>

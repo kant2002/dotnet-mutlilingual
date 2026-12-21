@@ -35,7 +35,7 @@ public static class Оточення
     public static IDictionary ОтриматиЗмінниОточення() => System.Environment.GetEnvironmentVariables();
     public static IDictionary ОтриматиЗмінниОточення(EnvironmentVariableTarget ціль) => System.Environment.GetEnvironmentVariables(ціль);
     public static string ОтриматиШляхПапки(СпеціальнаПапка папка) => System.Environment.GetFolderPath((Environment.SpecialFolder)(int)(папка));
-    public static string ОтриматиШляхПапки(СпеціальнаПапка папка, ПараметриСпеціальноїПапки параметр) => System.Environment.GetFolderPath((Environment.SpecialFolder)(int)(папка), (Environment.SpecialFolderOption)(int)(параметр));
+    public static string ОтриматиШляхПапки(СпеціальнаПапка папка, ПараметриСпеціальноїПапки опція) => System.Environment.GetFolderPath((Environment.SpecialFolder)(int)(папка), (Environment.SpecialFolderOption)(int)(опція));
     public static string[] ОтриматиЛогічніДиски() => System.Environment.GetLogicalDrives();
     public static void ВстановитиЗміннуОточення(string змінна, string значення) => System.Environment.SetEnvironmentVariable(змінна, значення);
     public static void ВстановитиЗміннуОточення(string змінна, string значення, EnvironmentVariableTarget ціль) => System.Environment.SetEnvironmentVariable(змінна, значення, ціль);

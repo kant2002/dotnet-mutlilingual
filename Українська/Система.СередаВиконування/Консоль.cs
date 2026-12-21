@@ -57,7 +57,7 @@ public static class Консоль
     public static void ВстановитиРозмірБуфера(int ширина, int висота) => System.Console.SetBufferSize(ширина, висота);
     public static void ВстановитиПозиціюКурсора(int ліво, int верх) => System.Console.SetCursorPosition(ліво, верх);
     public static void ВстановитиПомилку(TextWriter новаПомилка) => System.Console.SetError(новаПомилка);
-    public static void ВстановитиВхід(TextReader newIn) => System.Console.SetIn(newIn);
+    public static void ВстановитиВхід(TextReader новийВхід) => System.Console.SetIn(новийВхід);
     public static void ВстановитиВивід(TextWriter новийВивід) => System.Console.SetOut(новийВивід);
     public static void ВстановитиПозиціюВікна(int ліво, int верх) => System.Console.SetWindowPosition(ліво, верх);
     public static void ВстановитиРазмірВікна(int ширина, int висота) => System.Console.SetWindowSize(ширина, висота);

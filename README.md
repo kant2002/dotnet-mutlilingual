@@ -4,8 +4,10 @@ Multilingual wrappers for the .NET Base class library
 ## Regenerate
 
 ```
-dotnet fsi tools/translate.fsx netstandard System.Environment uk
-dotnet fsi tools/translate.fsx netstandard System.Console uk
+dotnet run --project tools/translate -- netstandard System.Environment uk
+dotnet run --project tools/translate -- netstandard System.Console uk
+dotnet run --project tools/translate -- netstandard System.Environment uk
+dotnet run --project tools/translate -- netstandard System.IO.File uk
 dotnet build .\Українська\Система.СередаВиконування\
 ```
 

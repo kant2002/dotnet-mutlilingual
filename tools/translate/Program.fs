@@ -1,12 +1,10 @@
 // Generates a translated wrapper for a public static .NET class, or a translated public enum.
-// Usage: dotnet fsi tools/translate.fsx <assemblyName> <fullTypeName> <language>
-// Example: dotnet fsi tools/translate.fsx System.Console System.Console uk
+// Usage: dotnet run --project tools/translate -- <assemblyName> <fullTypeName> <language>
+// Example: dotnet run --project tools/translate -- System.Console System.Console uk
 // The glossary is read from tools/glossary/<language>.xml. Its `folder` attribute names
 // the output folder under the repository root.
 // A top-level enum is written to its own file. Public enums nested in a static class are written
 // inside its wrapper, and a request for a nested enum generates its declaring class.
-
-#r "nuget: System.Reflection.MetadataLoadContext, 10.0.8"
 
 open System
 open System.Collections.Generic
@@ -19,10 +17,19 @@ open System.Xml.Linq
 
 type Glossary = { Folder: string; Entries: Map<string, string> }
 
+// The tool sits in tools/translate, so the repository root is the nearest ancestor of the
+// build output that contains tools/glossary.
+let repoRoot =
+    let rec up (dir: DirectoryInfo) =
+        if isNull dir then failwith "Repository root containing tools/glossary was not found above the tool output"
+        elif Directory.Exists(Path.Combine(dir.FullName, "tools", "glossary")) then dir.FullName
+        else up dir.Parent
+    up (DirectoryInfo(AppContext.BaseDirectory))
+
 // Keys are lowercase words or space-separated phrases (longest match wins).
 // An empty translation drops the word (like "is" in IsInputRedirected).
 let loadGlossary (language: string) : Glossary =
-    let path = Path.Combine(__SOURCE_DIRECTORY__, "glossary", language + ".xml")
+    let path = Path.Combine(repoRoot, "tools", "glossary", language + ".xml")
     if not (File.Exists path) then failwithf "Language %s is not supported for translation" language
     let root = XDocument.Load(path).Root
     { Folder = root.Attribute("folder").Value
@@ -61,7 +68,7 @@ let splitWords (name: string) =
 let isNumber (word: string) = Regex.IsMatch(word, "^[0-9]+$")
 
 // Words kept in their source form on purpose. They are copied without a glossary entry and without a warning.
-let untranslatedWords = set [ "windows" ]
+let untranslatedWords = set [ "windows"; "utc" ]
 
 // Numbers are never translated: a number is copied as-is, but may be part of a multi-word glossary key.
 let translateWords (glossary: Map<string, string>) (name: string) =
@@ -225,7 +232,6 @@ let generate (glossary: Glossary) (asmName: string) (typeName: string) =
     let nested = if nsParts.Length > 0 && nsParts.[0] = rootNs then nsParts.[1..] else nsParts
     let translatedNested = nested |> Array.map translate
     let ns = String.Join(".", Array.append [| translate rootNs |] translatedNested)
-    let repoRoot = Path.GetFullPath(Path.Combine(__SOURCE_DIRECTORY__, ".."))
     let folder = Path.Combine(Array.append [| repoRoot; glossary.Folder; translateAssembly entries outAsm |] translatedNested)
     let className = translate t.Name
 
@@ -243,6 +249,12 @@ let generate (glossary: Glossary) (asmName: string) (typeName: string) =
     File.WriteAllText(path, text, UTF8Encoding(false))
     printfn "Generated %s" path
 
-match fsi.CommandLineArgs |> Array.skip 1 with
-| [| asmName; typeName; language |] -> generate (loadGlossary language) asmName typeName
-| _ -> eprintfn "Usage: dotnet fsi translate.fsx <assemblyName> <fullTypeName> <language>"
+[<EntryPoint>]
+let main argv =
+    match argv with
+    | [| asmName; typeName; language |] ->
+        generate (loadGlossary language) asmName typeName
+        0
+    | _ ->
+        eprintfn "Usage: dotnet run --project tools/translate -- <assemblyName> <fullTypeName> <language>"
+        1

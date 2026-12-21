@@ -1,6 +1,7 @@
 // Validates every glossary file in tools/glossary and exits with code 1 when a rule is violated.
 // Usage: dotnet fsi tools/validate-glossary.fsx
 
+open System
 open System.IO
 open System.Text.RegularExpressions
 open System.Xml.Linq
@@ -23,6 +24,11 @@ let errors =
                 yield
                     sprintf
                         "Entry %s have %s which contains characters other than Cyrillic letters, digits or Latin abbreviations of up to three letters, which is prohibited. Fix translation in glossary file"
+                        src translation
+            if translation <> "" && not (Char.IsUpper translation.[0]) then
+                yield
+                    sprintf
+                        "Entry %s have %s which does not start with an uppercase letter, which is prohibited. Fix translation in glossary file"
                         src translation ]
 
 for error in errors do eprintfn "%s" error

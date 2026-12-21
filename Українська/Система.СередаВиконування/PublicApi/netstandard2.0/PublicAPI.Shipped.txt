@@ -7,55 +7,28 @@ static Система.Консоль.НаписатиРядок(string знач�
 static Система.Консоль.НаписатиРядок(float значення) -> void
 static Система.ВВ.Файл.Існує(string шлях) -> bool
 static Система.ВВ.Файл.Видалити(string шлях) -> void
-static Система.ВВ.Файл.ВстановитиАтрібути(string шлях, System.IO.FileAttributes атрібутиФайла) -> void
-static Система.ВВ.Файл.ВстановитиЧасОстанньогоДоступу(string шлях, System.DateTime часОстанньогоДоступа) -> void
-static Система.ВВ.Файл.ВстановитиЧасОстанньогоДоступуUtc(string шлях, System.DateTime часОстанньогоДоступаUtc) -> void
 static Система.ВВ.Файл.ВстановитиЧасОстанньогоЗапису(string шлях, System.DateTime часОстанньогоЗапису) -> void
 static Система.ВВ.Файл.ВстановитиЧасОстанньогоЗаписуUtc(string шлях, System.DateTime часОстанньогоЗаписуUtc) -> void
 static Система.ВВ.Файл.ВстановитиЧасСтворення(string шлях, System.DateTime часСтворення) -> void
 static Система.ВВ.Файл.ВстановитиЧасСтворенняUtc(string шлях, System.DateTime часСтворенняUtc) -> void
 static Система.ВВ.Файл.Відкрити(string шлях, System.IO.FileMode режим) -> System.IO.FileStream
 static Система.ВВ.Файл.Відкрити(string шлях, System.IO.FileMode режим, System.IO.FileAccess доступ) -> System.IO.FileStream
-static Система.ВВ.Файл.Відкрити(string шлях, System.IO.FileMode режим, System.IO.FileAccess доступ, System.IO.FileShare share) -> System.IO.FileStream
-static Система.ВВ.Файл.ВідкритиЗапис(string шлях) -> System.IO.FileStream
 static Система.ВВ.Файл.ВідкритиТекст(string шлях) -> System.IO.StreamReader
-static Система.ВВ.Файл.ВідкритиЧитання(string шлях) -> System.IO.FileStream
-static Система.ВВ.Файл.ДобавитьВсеЛинии(string шлях, System.Collections.Generic.IEnumerable<string> содержимое) -> void
-static Система.ВВ.Файл.ДобавитьВсеЛинии(string шлях, System.Collections.Generic.IEnumerable<string> содержимое, System.Text.Encoding кодування) -> void
-static Система.ВВ.Файл.ДобавитьТекст(string шлях) -> System.IO.StreamWriter
-static Система.ВВ.Файл.ДобавитьУвесьТекст(string шлях, string содержимое) -> void
-static Система.ВВ.Файл.ДобавитьУвесьТекст(string шлях, string содержимое, System.Text.Encoding кодування) -> void
-static Система.ВВ.Файл.Замінити(string імяВихідногоФайла, string імяЦільовогоФайла, string імяРезервноїКопіїЦільовогоФайла) -> void
-static Система.ВВ.Файл.Замінити(string імяВихідногоФайла, string імяЦільовогоФайла, string імяРезервноїКопіїЦільовогоФайла, bool ігноруватиПомилкиМетаданих) -> void
-static Система.ВВ.Файл.ЗаписатиВесьТекст(string шлях, string зміст) -> void
-static Система.ВВ.Файл.ЗаписатиВесьТекст(string шлях, string зміст, System.Text.Encoding кодування) -> void
-static Система.ВВ.Файл.ЗаписатиУсіБайти(string шлях, byte[] байти) -> void
-static Система.ВВ.Файл.ЗаписатиУсіЛінії(string шлях, System.Collections.Generic.IEnumerable<string> зміст) -> void
-static Система.ВВ.Файл.ЗаписатиУсіЛінії(string шлях, System.Collections.Generic.IEnumerable<string> зміст, System.Text.Encoding кодування) -> void
-static Система.ВВ.Файл.ЗаписатиУсіЛінії(string шлях, string[] зміст) -> void
-static Система.ВВ.Файл.ЗаписатиУсіЛінії(string шлях, string[] зміст, System.Text.Encoding кодування) -> void
 static Система.ВВ.Файл.Зашифрувати(string шлях) -> void
-static Система.ВВ.Файл.ОтриматиАтрибути(string шлях) -> System.IO.FileAttributes
 static Система.ВВ.Файл.ОтриматиЧасОстанньогоДоступу(string шлях) -> System.DateTime
 static Система.ВВ.Файл.ОтриматиЧасОстанньогоДоступуUtc(string шлях) -> System.DateTime
 static Система.ВВ.Файл.ОтриматиЧасОстанньогоЗапису(string шлях) -> System.DateTime
 static Система.ВВ.Файл.ОтриматиЧасОстанньогоЗаписуUtc(string шлях) -> System.DateTime
 static Система.ВВ.Файл.ОтриматиЧасСтворення(string шлях) -> System.DateTime
 static Система.ВВ.Файл.ОтриматиЧасСтворенняUtc(string шлях) -> System.DateTime
-static Система.ВВ.Файл.Перемістити(string імяВихідногоФайла, string імяЦільовФайла) -> void
 static Система.ВВ.Файл.ПрочитатиЛінії(string шлях) -> System.Collections.Generic.IEnumerable<string>
 static Система.ВВ.Файл.ПрочитатиЛінії(string шлях, System.Text.Encoding кодування) -> System.Collections.Generic.IEnumerable<string>
-static Система.ВВ.Файл.ПрочитатиУсіБайти(string шлях) -> byte[]
-static Система.ВВ.Файл.ПрочитатиУсіЛінії(string шлях) -> string[]
-static Система.ВВ.Файл.ПрочитатиУсіЛінії(string шлях, System.Text.Encoding кодування) -> string[]
-static Система.ВВ.Файл.ПрочитатиУсіТекст(string шлях) -> string
-static Система.ВВ.Файл.ПрочитатиУсіТекст(string шлях, System.Text.Encoding кодування) -> string
 static Система.ВВ.Файл.Розшифрувати(string шлях) -> void
-static Система.ВВ.Файл.Скопіювати(string імяВихідногоФайла, string імяЦільовФайла) -> void
-static Система.ВВ.Файл.Скопіювати(string імяВихідногоФайла, string імяЦільовФайла, bool перезаписать) -> void
+static Система.ВВ.Файл.Скопіювати(string імяВхідногоФайла, string імяЦільовФайла) -> void
+static Система.ВВ.Файл.Скопіювати(string імяВхідногоФайла, string імяЦільовФайла, bool перезаписати) -> void
 static Система.ВВ.Файл.Створити(string шлях) -> System.IO.FileStream
 static Система.ВВ.Файл.Створити(string шлях, int розмірБуфера) -> System.IO.FileStream
-static Система.ВВ.Файл.Створити(string шлях, int розмірБуфера, System.IO.FileOptions опции) -> System.IO.FileStream
+static Система.ВВ.Файл.Створити(string шлях, int розмірБуфера, System.IO.FileOptions опції) -> System.IO.FileStream
 static Система.ВВ.Файл.СтворитиТекст(string шлях) -> System.IO.StreamWriter
 static Система.Консоль.БлокЗагол.get -> bool
 static Система.Консоль.БлокЦифр.get -> bool
@@ -70,7 +43,7 @@ static Система.Консоль.ВисотаБуфера.set -> void
 static Система.Консоль.ВисотаВікна.get -> int
 static Система.Консоль.ВисотаВікна.set -> void
 static Система.Консоль.ВстановитиВивід(System.IO.TextWriter новийВивід) -> void
-static Система.Консоль.ВстановитиВхід(System.IO.TextReader newIn) -> void
+static Система.Консоль.ВстановитиВхід(System.IO.TextReader новийВхід) -> void
 static Система.Консоль.ВстановитиПозиціюВікна(int ліво, int верх) -> void
 static Система.Консоль.ВстановитиПозиціюКурсора(int ліво, int верх) -> void
 static Система.Консоль.ВстановитиПомилку(System.IO.TextWriter новаПомилка) -> void
@@ -180,7 +153,6 @@ static Система.Оточення.ОтриматиЗміннуОточен�
 static Система.Оточення.ОтриматиЗміннуОточення(string змінна, System.EnvironmentVariableTarget ціль) -> string
 static Система.Оточення.ОтриматиЛогічніДиски() -> string[]
 static Система.Оточення.ОтриматиШляхПапки(Система.Оточення.СпеціальнаПапка папка) -> string
-static Система.Оточення.ОтриматиШляхПапки(Система.Оточення.СпеціальнаПапка папка, Система.Оточення.ПараметриСпеціальноїПапки параметр) -> string
 static Система.Оточення.ПоточнаДіректорія.get -> string
 static Система.Оточення.ПоточнаДіректорія.set -> void
 static Система.Оточення.ПоточнийИдКерованогоПотока.get -> int
@@ -243,3 +215,31 @@ static Система.Оточення.ТрасіровкаСтека.get -> str
 Система.Оточення.СпеціальнаПапка.СпільніДокументи = 46 -> Система.Оточення.СпеціальнаПапка
 Система.Оточення.СпеціальнаПапка.ПапкаРобочогоСтола = 16 -> Система.Оточення.СпеціальнаПапка
 Система.Оточення.СпеціальнаПапка.Ресурси = 56 -> Система.Оточення.СпеціальнаПапка
+static Система.ВВ.Файл.ДодатиВсіЛінії(string шлях, System.Collections.Generic.IEnumerable<string> зміст) -> void
+static Система.ВВ.Файл.ДодатиВсіЛінії(string шлях, System.Collections.Generic.IEnumerable<string> зміст, System.Text.Encoding кодування) -> void
+static Система.ВВ.Файл.ДодатиТекст(string шлях) -> System.IO.StreamWriter
+static Система.ВВ.Файл.ДодатиВесьТекст(string шлях, string зміст) -> void
+static Система.ВВ.Файл.ОтриматиАтрібути(string шлях) -> System.IO.FileAttributes
+static Система.ВВ.Файл.ДодатиВесьТекст(string шлях, string зміст, System.Text.Encoding кодування) -> void
+static Система.ВВ.Файл.Перемістити(string імяВхідногоФайла, string імяЦільовФайла) -> void
+static Система.ВВ.Файл.Відкрити(string шлях, System.IO.FileMode режим, System.IO.FileAccess доступ, System.IO.FileShare спільнийДоступ) -> System.IO.FileStream
+static Система.ВВ.Файл.ВідкритиПрочитати(string шлях) -> System.IO.FileStream
+static Система.ВВ.Файл.ВідкритиНаписати(string шлях) -> System.IO.FileStream
+static Система.ВВ.Файл.ПрочитатиВсіБайти(string шлях) -> byte[]
+static Система.ВВ.Файл.ПрочитатиВсіЛінії(string шлях) -> string[]
+static Система.ВВ.Файл.ПрочитатиВсіЛінії(string шлях, System.Text.Encoding кодування) -> string[]
+static Система.ВВ.Файл.ПрочитатиВесьТекст(string шлях) -> string
+static Система.ВВ.Файл.ПрочитатиВесьТекст(string шлях, System.Text.Encoding кодування) -> string
+static Система.ВВ.Файл.Замінити(string імяВхідногоФайла, string імяЦільовогоФайла, string імяРезервноїКопіїЦільовогоФайла) -> void
+static Система.Оточення.ОтриматиШляхПапки(Система.Оточення.СпеціальнаПапка папка, Система.Оточення.ПараметриСпеціальноїПапки опція) -> string
+static Система.ВВ.Файл.ВстановитиЧасОстанньогоДоступу(string шлях, System.DateTime часОстанньогоДоступу) -> void
+static Система.ВВ.Файл.ВстановитиАтрібути(string шлях, System.IO.FileAttributes атрібутиФайлів) -> void
+static Система.ВВ.Файл.Замінити(string імяВхідногоФайла, string імяЦільовогоФайла, string імяРезервноїКопіїЦільовогоФайла, bool ігноруватиПомилкиМетаданих) -> void
+static Система.ВВ.Файл.ЗаписатиУсіБайти(string шлях, byte[] байти) -> void
+static Система.ВВ.Файл.ЗаписатиУсіЛінії(string шлях, System.Collections.Generic.IEnumerable<string> зміст, System.Text.Encoding кодування) -> void
+static Система.ВВ.Файл.ЗаписатиУсіЛінії(string шлях, System.Collections.Generic.IEnumerable<string> зміст) -> void
+static Система.ВВ.Файл.ЗаписатиВесьТекст(string шлях, string зміст, System.Text.Encoding кодування) -> void
+static Система.ВВ.Файл.ЗаписатиУсіЛінії(string шлях, string[] зміст) -> void
+static Система.ВВ.Файл.ЗаписатиУсіЛінії(string шлях, string[] зміст, System.Text.Encoding кодування) -> void
+static Система.ВВ.Файл.ЗаписатиВесьТекст(string шлях, string зміст) -> void
+static Система.ВВ.Файл.ВстановитиЧасОстанньогоДоступуUtc(string шлях, System.DateTime часОстанньогоДоступуUtc) -> void

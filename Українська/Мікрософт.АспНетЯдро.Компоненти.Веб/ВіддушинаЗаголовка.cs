@@ -13,10 +13,10 @@ public sealed class ВіддушинаЗаголовка : ComponentBase
 
     internal static readonly object ИдСекціїНазви = new object();
 
-    private string _defaultTitle;
+    private string? _defaultTitle;
 
     [Inject]
-    private IJSRuntime JSRuntime { get; set; }
+    private IJSRuntime JSRuntime { get; set; } = null!;
 
     protected override async Task OnAfterRenderAsync(bool firstRender)
     {

@@ -1,5 +1,6 @@
 <Project>
 	<PropertyGroup>
+		<TreatWarningsAsErrors>true</TreatWarningsAsErrors>
 		<PerformApiCheck Condition="$(PerformApiCheck) == ''">false</PerformApiCheck>
 	</PropertyGroup>
 

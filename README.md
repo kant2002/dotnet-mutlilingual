@@ -8,7 +8,10 @@ dotnet run --project tools/translate -- netstandard System.Environment uk
 dotnet run --project tools/translate -- netstandard System.Console uk
 dotnet run --project tools/translate -- netstandard System.Environment uk
 dotnet run --project tools/translate -- netstandard System.IO.File uk
+dotnet run --project tools/translate -- System.ComponentModel.Annotations System.ComponentModel.DataAnnotations.Validator uk
+dotnet run --project tools/translate -- System.ComponentModel.Annotations System.ComponentModel.DataAnnotations.Schema.DatabaseGeneratedOption uk
 dotnet build .\Українська\Система.СередаВиконування\
+dotnet build .\Українська\Система.КомпонентнаМодель.Аннотації\
 ```
 
 ## Validate translation script

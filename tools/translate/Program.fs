@@ -162,7 +162,9 @@ let enumDecl (glossary: Map<string, string>) (e: Type) =
 
 // netstandard2.0 reference assemblies from the NETStandard.Library package. Types are read
 // from these instead of the running runtime, so only APIs that exist on netstandard2.0 are emitted.
-let referenceFolder () =
+// Assemblies that are not part of the BCL (e.g. System.ComponentModel.Annotations) are read from
+// the netstandard2.0 reference folder of their own package, using the highest cached version.
+let referenceFolders (asmName: string) : string list =
     let packages =
         match Environment.GetEnvironmentVariable "NUGET_PACKAGES" with
         | null | "" -> Path.Combine(Environment.GetFolderPath Environment.SpecialFolder.UserProfile, ".nuget", "packages")
@@ -170,12 +172,26 @@ let referenceFolder () =
     let dir = Path.Combine(packages, "netstandard.library", "2.0.3", "build", "netstandard2.0", "ref")
     if not (Directory.Exists dir) then
         failwithf "netstandard2.0 reference assemblies not found at '%s'. Run 'dotnet restore' on the netstandard2.0 project first." dir
-    dir
+    let packageDir = Path.Combine(packages, asmName.ToLowerInvariant())
+    let packageRef =
+        if asmName = "netstandard" || not (Directory.Exists packageDir) then []
+        else
+            let version (d: string) =
+                match Version.TryParse(Path.GetFileName d) with
+                | true, v -> v
+                | _ -> Version()
+            Directory.GetDirectories packageDir
+            |> Array.sortByDescending version
+            |> Array.map (fun v -> Path.Combine(v, "ref", "netstandard2.0"))
+            |> Array.filter Directory.Exists
+            |> Array.truncate 1
+            |> List.ofArray
+    dir :: packageRef
 
 let generate (glossary: Glossary) (asmName: string) (typeName: string) =
     let entries = glossary.Entries
     let translate = translateName entries
-    let resolver = PathAssemblyResolver(Directory.GetFiles(referenceFolder (), "*.dll"))
+    let resolver = PathAssemblyResolver(referenceFolders asmName |> Seq.collect (fun d -> Directory.GetFiles(d, "*.dll")))
     use ctx = new MetadataLoadContext(resolver, "netstandard")
     let requested = ctx.LoadFromAssemblyName(AssemblyName(asmName)).GetType(typeName, true)
     let t =

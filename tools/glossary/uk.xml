@@ -172,7 +172,7 @@
     <entry src="templates" translation="Шаблони" />
     <entry src="common templates" translation="СпільніШаблони" />
     <entry src="create" translation="Створити" />
-    <entry src="none" translation="Ніяких" />
+    <entry src="none" translation="Немає" />
     <entry src="do not verify" translation="НеПеревіряти" />
     <entry src="internet cache" translation="КешІнтернету" />
     <entry src="cd burning" translation="ЗаписCD" />
@@ -219,4 +219,21 @@
     <entry src="destination file name" translation="ІмяЦільовогоФайла" />
     <entry src="dest file name" translation="ІмяЦільовФайла" />
     <entry src="destination backup file name" translation="ІмяРезервноїКопіїЦільовогоФайла" />
+    <entry src="annotations" translation="Аннотації" />
+    <entry src="component model" translation="КомпонентнаМодель" />
+    <entry src="data annotations" translation="АннотаціїДаних" />
+    <entry src="schema" translation="Схема" />
+    <entry src="database generated option" translation="ОпціяГенераціїБазоюДаних" />
+    <entry src="identity" translation="Ідентичність" />
+    <entry src="computed" translation="Обчислюване" />
+    <entry src="validator" translation="Валідатор" />
+    <entry src="try" translation="Спробувати" />
+    <entry src="instance" translation="Екземпляр" />
+    <entry src="validate object" translation="Валідувати" />
+    <entry src="validate property" translation="ВалідуватиВластивість" />
+    <entry src="validate value" translation="ВалідуватиЗначення" />
+    <entry src="validate all properties" translation="ВалідуватиВсіВластивості" />
+    <entry src="validation context" translation="КонтекстВалідації" />
+    <entry src="validation results" translation="РезультатиВалідації" />
+    <entry src="validation attributes" translation="АтрибутиВалідації" />
 </glossary>

@@ -236,7 +236,6 @@
     <entry src="validation context" translation="КонтекстВалідації" />
     <entry src="validation results" translation="РезультатиВалідації" />
     <entry src="validation attributes" translation="АтрибутиВалідації" />
-
     <entry src="column" translation="Стовпчик" />
     <entry src="order" translation="Послідовність" />
     <entry src="type name" translation="НазваТипу" />
@@ -247,4 +246,78 @@
     <entry src="not mapped" translation="НеВідображений" />
     <entry src="complex type" translation="СкладнийТип" />
     <entry src="database generated" translation="ГенеруєтьсяБазоюДаних" />
+    <entry src="allow empty strings" translation="ДозволитиПорожніРядки" />
+    <entry src="apply format in edit mode" translation="ЗастосуватиФорматУРежиміРедагування" />
+    <entry src="compare" translation="Порівняти" />
+    <entry src="control parameters" translation="ПараметриЕлементаКерування" />
+    <entry src="convert empty string to null" translation="ПеретворюватиПорожнійРядокНаНуль" />
+    <entry src="convert value in invariant culture" translation="ПеретворюватиЗначенняВІнваріантнійКультурі" />
+    <entry src="parse limits in invariant culture" translation="РозбиратиМежіВІнваріантнійКультурі" />
+    <entry src="credit card" translation="КредитнаКартка" />
+    <entry src="currency" translation="Валюта" />
+    <entry src="custom" translation="Власний" />
+    <entry src="custom data type" translation="ВласнийТипДаних" />
+    <entry src="data type" translation="ТипДаних" />
+    <entry src="get data type name" translation="ОтриматиІмяТипуДаних" />
+    <entry src="data format string" translation="РядокФорматуДаних" />
+    <entry src="date" translation="Дата" />
+    <entry src="date time" translation="ДатаЧас" />
+    <entry src="time" translation="Час" />
+    <entry src="display column" translation="СтовпчикВідображення" />
+    <entry src="display format" translation="ФорматВідображення" />
+    <entry src="email address" translation="АдресаЕлектронноїПошти" />
+    <entry src="equals" translation="Дорівнює" />
+    <entry src="obj" translation="Обєкт" />
+    <entry src="get hash code" translation="ОтриматиХешКод" />
+    <entry src="to string" translation="ВРядок" />
+    <entry src="error message" translation="ПовідомленняПроПомилку" />
+    <entry src="format error message" translation="ФорматуватиПовідомленняПроПомилку" />
+    <entry src="error message resource name" translation="ІмяРесурсуПовідомленняПроПомилку" />
+    <entry src="error message resource type" translation="ТипРесурсуПовідомленняПроПомилку" />
+    <entry src="null display text" translation="ТекстВідображенняНуля" />
+    <entry src="get null display text" translation="ОтриматиТекстВідображенняНуля" />
+    <entry src="null display text resource type" translation="ТипРесурсуТекстуВідображенняНуля" />
+    <entry src="html" translation="Гіпертекст" />
+    <entry src="html encode" translation="КодуватиГіпертекст" />
+    <entry src="url" translation="Посилання" />
+    <entry src="image url" translation="ПосиланняНаЗображення" />
+    <entry src="inner exception" translation="ВнутрішнєВиключення" />
+    <entry src="is valid" translation="ЄВалідним" />
+    <entry src="length" translation="Довжина" />
+    <entry src="max length" translation="МаксимальнаДовжина" />
+    <entry src="min length" translation="МінімальнаДовжина" />
+    <entry src="maximum length" translation="МаксимальнаДовжина" />
+    <entry src="minimum length" translation="МінімальнаДовжина" />
+    <entry src="string length" translation="ДовжинаРядка" />
+    <entry src="maximum" translation="Максимум" />
+    <entry src="minimum" translation="Мінімум" />
+    <entry src="match timeout in milliseconds" translation="ТаймаутЗбігуВМілісекундах" />
+    <entry src="member names" translation="ІменаЧленів" />
+    <entry src="multiline text" translation="БагаторядковийТекст" />
+    <entry src="operand type" translation="ТипОперанда" />
+    <entry src="other property" translation="ІншаВластивість" />
+    <entry src="other property display name" translation="ВідображуванеІмяІншоїВластивості" />
+    <entry src="password" translation="Пароль" />
+    <entry src="pattern" translation="Шаблон" />
+    <entry src="phone number" translation="НомерТелефону" />
+    <entry src="postal code" translation="ПоштовийІндекс" />
+    <entry src="presentation layer" translation="РівеньПредставлення" />
+    <entry src="range" translation="Діапазон" />
+    <entry src="regular expression" translation="РегулярнийВираз" />
+    <entry src="required" translation="Обовязковий" />
+    <entry src="requires validation context" translation="ПотребуєКонтекстуВалідації" />
+    <entry src="scaffold" translation="Каркас" />
+    <entry src="scaffold column" translation="КаркаснийСтовпчик" />
+    <entry src="sort column" translation="СтовпчикСортування" />
+    <entry src="sort descending" translation="СортуватиЗаСпаданням" />
+    <entry src="type" translation="Тип" />
+    <entry src="ui hint" translation="ПідказкаІнтерфейсу" />
+    <entry src="upload" translation="Завантаження" />
+    <entry src="validate" translation="Валідувати" />
+    <entry src="validating attribute" translation="АтрибутЩоВалідує" />
+    <entry src="validation" translation="Валідація" />
+    <entry src="validation attribute" translation="АтрибутВалідації" />
+    <entry src="validation exception" translation="ВиключенняВалідації" />
+    <entry src="validation result" translation="РезультатВалідації" />
+    <entry src="get validation result" translation="ОтриматиРезультатВалідації" />
 </glossary>

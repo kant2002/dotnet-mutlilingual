@@ -137,9 +137,11 @@ let toBcl (t: Type) (expr: string) =
 let modifier (p: ParameterInfo) =
     if p.ParameterType.IsByRef then (if p.IsOut then "out " else "ref ") else ""
 
+let isParams (p: ParameterInfo) =
+    p.GetCustomAttributesData() |> Seq.exists (fun a -> a.AttributeType.FullName = "System.ParamArrayAttribute")
+
 let paramDecl (glossary: Map<string, string>) (p: ParameterInfo) =
-    let isParams = p.GetCustomAttributesData() |> Seq.exists (fun a -> a.AttributeType.FullName = "System.ParamArrayAttribute")
-    let pars = if isParams then "params " else ""
+    let pars = if isParams p then "params " else ""
     sprintf "%s%s%s %s" pars (modifier p) (csType p.ParameterType) (decapitalize (translateWords glossary p.Name))
 
 let paramCall (glossary: Map<string, string>) (p: ParameterInfo) =
@@ -299,7 +301,20 @@ let generate (glossary: Glossary) (asmName: string) (typeName: string) =
                 let call = ps |> Array.map (paramCall entries) |> String.concat ", "
                 let ret = csType m.ReturnType
                 let invoke = sprintf "%s.%s(%s)" (receiver m.IsStatic) m.Name call
-                members.Add(sprintf "%s %s %s(%s) => %s;" (memberPrefix m.IsStatic) ret (translate m.Name) decl (toWrapper m.ReturnType invoke))
+                let translated = translate m.Name
+                // A virtual method becomes virtual under its translated name, and the original is overridden
+                // to call it, so overriding either name in a derived class changes the behavior seen through both.
+                let overridable = m.IsVirtual && not m.IsFinal && translated <> m.Name
+                let prefix = if overridable then "public virtual" else memberPrefix m.IsStatic
+                members.Add(sprintf "%s %s %s(%s) => %s;" prefix ret translated decl (toWrapper m.ReturnType invoke))
+                if overridable then
+                    let origDecl =
+                        ps
+                        |> Array.map (fun p -> sprintf "%s%s%s %s" (if isParams p then "params " else "") (modifier p) (bclType p.ParameterType) p.Name)
+                        |> String.concat ", "
+                    let origCall = ps |> Array.map (fun p -> modifier p + toWrapper p.ParameterType p.Name) |> String.concat ", "
+                    let forward = sprintf "this.%s(%s)" translated origCall
+                    members.Add(sprintf "public override %s %s(%s) => %s;" (bclType m.ReturnType) m.Name origDecl (toBcl m.ReturnType forward))
 
     for e in nestedEnums do members.Add(enumDecl entries e)
 

@@ -1,10 +1,11 @@
-// Generates a translated wrapper for a public static .NET class, or a translated public enum.
+// Generates a translated wrapper for a public static or public non-sealed .NET class, or a translated public enum.
 // Usage: dotnet run --project tools/translate -- <assemblyName> <fullTypeName> <language>
 // Example: dotnet run --project tools/translate -- System.Console System.Console uk
 // The glossary is read from tools/glossary/<language>.xml. Its `folder` attribute names
 // the output folder under the repository root.
-// A top-level enum is written to its own file. Public enums nested in a static class are written
+// A top-level enum is written to its own file. Public enums nested in a class are written
 // inside its wrapper, and a request for a nested enum generates its declaring class.
+// A non-sealed class is wrapped by a derived class, so its instance members call through `base`.
 
 open System
 open System.Collections.Generic
@@ -99,7 +100,7 @@ let usings = HashSet<string>()
 let addUsing (t: Type) =
     if not (isNull t.Namespace) then usings.Add t.Namespace |> ignore
 
-// Public enums nested in the wrapped class, keyed by BCL full name, with their translated names.
+// Public enums used under their translated names, keyed by BCL full name, with their translated names.
 let translatedEnums = Dictionary<string, string>()
 
 // Translated enum names are used only in by-value positions. Arrays, generics and ref
@@ -188,6 +189,29 @@ let referenceFolders (asmName: string) : string list =
             |> List.ofArray
     dir :: packageRef
 
+// Folder and namespace follow the .NET project convention: the first segment of the
+// assembly name is the root namespace, further namespace segments become folders.
+// netstandard is only a facade, so output is named after the assembly that declares the types.
+let targetOf (glossary: Glossary) (asmName: string) (t: Type) =
+    let outAsm = if asmName = "netstandard" then "System.Runtime" else asmName
+    let rootNs = outAsm.Split('.').[0]
+    let nsParts = (if isNull t.Namespace then "" else t.Namespace).Split('.', StringSplitOptions.RemoveEmptyEntries)
+    let nested = if nsParts.Length > 0 && nsParts.[0] = rootNs then nsParts.[1..] else nsParts
+    let translatedNested = nested |> Array.map (translateName glossary.Entries)
+    let ns = String.Join(".", Array.append [| translateName glossary.Entries rootNs |] translatedNested)
+    let folder = Path.Combine(Array.append [| repoRoot; glossary.Folder; translateAssembly glossary.Entries outAsm |] translatedNested)
+    folder, ns
+
+// A public enum referenced by a by-value signature is used under its translated name only when
+// its translated file already exists. Enums without a translation keep their BCL names.
+let registerGeneratedEnums (glossary: Glossary) (asmName: string) (wrapperNs: string) (types: Type seq) =
+    for e in types |> Seq.filter (fun e -> e.IsEnum && e.IsPublic && not e.IsNested) do
+        let folder, ns = targetOf glossary asmName e
+        let translated = translateName glossary.Entries e.Name
+        if File.Exists(Path.Combine(folder, translated + ".cs")) then
+            translatedEnums.[e.FullName] <- translated
+            if ns <> wrapperNs then usings.Add ns |> ignore
+
 let generate (glossary: Glossary) (asmName: string) (typeName: string) =
     let entries = glossary.Entries
     let translate = translateName entries
@@ -199,19 +223,54 @@ let generate (glossary: Glossary) (asmName: string) (typeName: string) =
             eprintfn "note: nested enum '%s' is generated inside its declaring class" typeName
             requested.DeclaringType
         else requested
+    let isStatic = t.IsAbstract && t.IsSealed
     if t.IsEnum && not t.IsPublic then failwithf "'%s' is not a public enum" typeName
-    if not t.IsEnum && not (t.IsPublic && t.IsAbstract && t.IsSealed) then
-        failwithf "'%s' is not a public static class" typeName
+    if not t.IsEnum && not (t.IsPublic && (isStatic || (t.IsClass && not t.IsSealed))) then
+        failwithf "'%s' is not a public static class, public enum or public non-sealed class" typeName
+    if t.IsGenericTypeDefinition then failwithf "'%s' is a generic type, which is not supported" typeName
 
-    let flags = BindingFlags.Public ||| BindingFlags.Static ||| BindingFlags.DeclaredOnly
+    let flags = BindingFlags.Public ||| BindingFlags.Static ||| BindingFlags.Instance ||| BindingFlags.DeclaredOnly
     let src = t.FullName.Replace('+', '.')
+    let folder, ns = targetOf glossary asmName t
+    // C# and F# let an attribute be applied without its "Attribute" suffix, which only works
+    // when the suffix stays in Latin, so only the part before it is translated.
+    let rec isAttribute (b: Type) = not (isNull b) && (b.FullName = "System.Attribute" || isAttribute b.BaseType)
+    let className =
+        if isAttribute t.BaseType && t.Name.EndsWith "Attribute" && t.Name <> "Attribute" then
+            translate (t.Name.Substring(0, t.Name.Length - "Attribute".Length)) + "Attribute"
+        else translate t.Name
+    let ctors = if isStatic then [||] else t.GetConstructors(BindingFlags.Public ||| BindingFlags.Instance)
     let members = ResizeArray<string>()
     let nestedEnums = t.GetNestedTypes(BindingFlags.Public) |> Array.filter (fun n -> n.IsEnum)
     for e in nestedEnums do translatedEnums.[e.FullName] <- translate e.Name
 
+    if not t.IsEnum then
+        let signature =
+            Seq.concat [
+                t.GetProperties(flags) |> Seq.map (fun p -> p.PropertyType)
+                t.GetMethods(flags) |> Seq.collect (fun m -> Seq.append [ m.ReturnType ] (m.GetParameters() |> Seq.map (fun p -> p.ParameterType)))
+                ctors |> Seq.collect (fun c -> c.GetParameters() |> Seq.map (fun p -> p.ParameterType))
+            ]
+        registerGeneratedEnums glossary asmName ns signature
+
+    let memberPrefix (isStaticMember: bool) = if isStaticMember then "public static" else "public"
+    let receiver (isStaticMember: bool) = if isStaticMember then src else "base"
+    let checkConcrete (m: MethodInfo) =
+        if not (isNull m) && m.IsAbstract then
+            failwithf "'%s' has abstract member '%s', which is not supported" typeName m.Name
+
+    for c in ctors do
+        let ps = c.GetParameters()
+        let decl = ps |> Array.map (paramDecl entries) |> String.concat ", "
+        let call = ps |> Array.map (paramCall entries) |> String.concat ", "
+        members.Add(sprintf "public %s(%s) : base(%s) { }" className decl call)
+
     for p in t.GetProperties(flags) do
-        let decl = sprintf "public static %s %s" (csType p.PropertyType) (translate p.Name)
-        let target = sprintf "%s.%s" src p.Name
+        checkConcrete p.GetMethod
+        checkConcrete p.SetMethod
+        let accessor = if isNull p.GetMethod then p.SetMethod else p.GetMethod
+        let decl = sprintf "%s %s %s" (memberPrefix accessor.IsStatic) (csType p.PropertyType) (translate p.Name)
+        let target = sprintf "%s.%s" (receiver accessor.IsStatic) p.Name
         let hasGet = not (isNull p.GetMethod)
         let hasSet = not (isNull p.SetMethod)
         let getter = toWrapper p.PropertyType target
@@ -221,35 +280,30 @@ let generate (glossary: Glossary) (asmName: string) (typeName: string) =
         elif hasSet then members.Add(sprintf "%s { set => %s }" decl setter)
 
     for e in t.GetEvents(flags) do
+        checkConcrete e.AddMethod
+        checkConcrete e.RemoveMethod
+        let adder = if isNull e.AddMethod then e.RemoveMethod else e.AddMethod
         members.Add(
-            sprintf "public static event %s %s\n{\n    add { %s.%s += value; }\n    remove { %s.%s -= value; }\n}"
-                (csType e.EventHandlerType) (translate e.Name) src e.Name src e.Name)
+            sprintf "%s event %s %s\n{\n    add { %s.%s += value; }\n    remove { %s.%s -= value; }\n}"
+                (memberPrefix adder.IsStatic) (csType e.EventHandlerType) (translate e.Name)
+                (receiver adder.IsStatic) e.Name (receiver adder.IsStatic) e.Name)
 
     for m in t.GetMethods(flags) do
         if not m.IsSpecialName then
             if m.IsGenericMethodDefinition then
                 eprintfn "warning: skipped generic method '%s'" m.Name
             else
+                checkConcrete m
                 let ps = m.GetParameters()
                 let decl = ps |> Array.map (paramDecl entries) |> String.concat ", "
                 let call = ps |> Array.map (paramCall entries) |> String.concat ", "
                 let ret = csType m.ReturnType
-                let invoke = sprintf "%s.%s(%s)" src m.Name call
-                members.Add(sprintf "public static %s %s(%s) => %s;" ret (translate m.Name) decl (toWrapper m.ReturnType invoke))
+                let invoke = sprintf "%s.%s(%s)" (receiver m.IsStatic) m.Name call
+                members.Add(sprintf "%s %s %s(%s) => %s;" (memberPrefix m.IsStatic) ret (translate m.Name) decl (toWrapper m.ReturnType invoke))
 
     for e in nestedEnums do members.Add(enumDecl entries e)
 
-    // Folder and namespace follow the .NET project convention: the first segment of the
-    // assembly name is the root namespace, further namespace segments become folders.
-    // netstandard is only a facade, so output is named after the assembly that declares the types.
-    let outAsm = if asmName = "netstandard" then "System.Runtime" else asmName
-    let rootNs = outAsm.Split('.').[0]
-    let nsParts = (if isNull t.Namespace then "" else t.Namespace).Split('.', StringSplitOptions.RemoveEmptyEntries)
-    let nested = if nsParts.Length > 0 && nsParts.[0] = rootNs then nsParts.[1..] else nsParts
-    let translatedNested = nested |> Array.map translate
-    let ns = String.Join(".", Array.append [| translate rootNs |] translatedNested)
-    let folder = Path.Combine(Array.append [| repoRoot; glossary.Folder; translateAssembly entries outAsm |] translatedNested)
-    let className = translate t.Name
+    let baseClause = if t.IsEnum || isStatic then "" else sprintf " : %s" (bclType t)
 
     let usingBlock = usings |> Seq.sort |> Seq.map (sprintf "using %s;") |> String.concat "\n"
     let text =
@@ -258,7 +312,8 @@ let generate (glossary: Glossary) (asmName: string) (typeName: string) =
             sprintf "%snamespace %s;\n\n%s\n" header ns (enumDecl entries t)
         else
             let body = members |> Seq.map indent |> String.concat "\n"
-            sprintf "%s\n\nnamespace %s;\n\npublic static class %s\n{\n%s\n}\n" usingBlock ns className body
+            let kind = if isStatic then "public static class" elif t.IsAbstract then "public abstract class" else "public class"
+            sprintf "%s\n\nnamespace %s;\n\n%s %s%s\n{\n%s\n}\n" usingBlock ns kind className baseClause body
 
     Directory.CreateDirectory folder |> ignore
     let path = Path.Combine(folder, className + ".cs")

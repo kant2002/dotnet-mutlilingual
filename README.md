@@ -10,6 +10,9 @@ dotnet run --project tools/translate -- netstandard System.Environment uk
 dotnet run --project tools/translate -- netstandard System.IO.File uk
 dotnet run --project tools/translate -- System.ComponentModel.Annotations System.ComponentModel.DataAnnotations.Validator uk
 dotnet run --project tools/translate -- System.ComponentModel.Annotations System.ComponentModel.DataAnnotations.Schema.DatabaseGeneratedOption uk
+dotnet run --project tools/translate -- System.ComponentModel.Annotations System.ComponentModel.DataAnnotations.Schema.ComplexTypeAttribute uk
+dotnet run --project tools/translate -- System.ComponentModel.Annotations System.ComponentModel.DataAnnotations.Schema.InversePropertyAttribute uk
+dotnet run --project tools/translate -- System.ComponentModel.Annotations System.ComponentModel.DataAnnotations.Schema.NotMappedAttribute uk
 dotnet build .\Українська\Система.СередаВиконування\
 dotnet build .\Українська\Система.КомпонентнаМодель.Аннотації\
 ```

@@ -236,4 +236,15 @@
     <entry src="validation context" translation="КонтекстВалідації" />
     <entry src="validation results" translation="РезультатиВалідації" />
     <entry src="validation attributes" translation="АтрибутиВалідації" />
+
+    <entry src="column" translation="Стовпчик" />
+    <entry src="order" translation="Послідовність" />
+    <entry src="type name" translation="НазваТипу" />
+    <entry src="table" translation="Таблиця" />
+    <entry src="foreign key" translation="ЗовнішнійКлюч" />
+    <entry src="inverse property" translation="ІнвертованаВластивість" />
+    <entry src="property" translation="Властивість" />
+    <entry src="not mapped" translation="НеВідображений" />
+    <entry src="complex type" translation="СкладнийТип" />
+    <entry src="database generated" translation="ГенеруєтьсяБазоюДаних" />
 </glossary>

@@ -1,0 +1,255 @@
+override Система.Текст.Джсон.ДжсонВиключення.GetBaseException() -> System.Exception
+override Система.Текст.Джсон.ДжсонВиключення.ToString() -> string
+override Система.Текст.Джсон.Серіалізація.ДжсонAttribute.Equals(object obj) -> bool
+override Система.Текст.Джсон.Серіалізація.ДжсонAttribute.GetHashCode() -> int
+override Система.Текст.Джсон.Серіалізація.ДжсонAttribute.IsDefaultAttribute() -> bool
+override Система.Текст.Джсон.Серіалізація.ДжсонAttribute.Match(object obj) -> bool
+override Система.Текст.Джсон.Серіалізація.ДжсонКонвертерAttribute.CreateConverter(System.Type typeToConvert) -> System.Text.Json.Serialization.JsonConverter
+override Система.Текст.Джсон.Серіалізація.ДжсонКонвертерAttribute.Equals(object obj) -> bool
+override Система.Текст.Джсон.Серіалізація.ДжсонКонвертерAttribute.GetHashCode() -> int
+override Система.Текст.Джсон.Серіалізація.ДжсонКонвертерAttribute.IsDefaultAttribute() -> bool
+override Система.Текст.Джсон.Серіалізація.ДжсонКонвертерAttribute.Match(object obj) -> bool
+override Система.Текст.Джсон.Серіалізація.ДжсонОбробкаНезіставленихЧленівAttribute.Equals(object obj) -> bool
+override Система.Текст.Джсон.Серіалізація.ДжсонОбробкаНезіставленихЧленівAttribute.GetHashCode() -> int
+override Система.Текст.Джсон.Серіалізація.ДжсонОбробкаНезіставленихЧленівAttribute.IsDefaultAttribute() -> bool
+override Система.Текст.Джсон.Серіалізація.ДжсонОбробкаНезіставленихЧленівAttribute.Match(object obj) -> bool
+override Система.Текст.Джсон.Серіалізація.ДжсонПохіднийТипAttribute.Equals(object obj) -> bool
+override Система.Текст.Джсон.Серіалізація.ДжсонПохіднийТипAttribute.GetHashCode() -> int
+override Система.Текст.Джсон.Серіалізація.ДжсонПохіднийТипAttribute.IsDefaultAttribute() -> bool
+override Система.Текст.Джсон.Серіалізація.ДжсонПохіднийТипAttribute.Match(object obj) -> bool
+override Система.Текст.Джсон.Серіалізація.Метадані.СтандартнийДжсонРозвязувачІнформаціїПроТип.GetTypeInfo(System.Type type, System.Text.Json.JsonSerializerOptions options) -> System.Text.Json.Serialization.Metadata.JsonTypeInfo
+static Система.Текст.Джсон.ДжсонСеріалізатор.Десеріалізувати(ref System.Text.Json.Utf8JsonReader читач, System.Text.Json.Serialization.Metadata.JsonTypeInfo інформаціяПроТипДжсон) -> object
+static Система.Текст.Джсон.ДжсонСеріалізатор.Десеріалізувати(ref System.Text.Json.Utf8JsonReader читач, System.Type типРезультату, System.Text.Json.JsonSerializerOptions опції = null) -> object
+static Система.Текст.Джсон.ДжсонСеріалізатор.Десеріалізувати(ref System.Text.Json.Utf8JsonReader читач, System.Type типРезультату, System.Text.Json.Serialization.JsonSerializerContext контекст) -> object
+static Система.Текст.Джсон.ДжсонСеріалізатор.Десеріалізувати(string джсон, System.Text.Json.Serialization.Metadata.JsonTypeInfo інформаціяПроТипДжсон) -> object
+static Система.Текст.Джсон.ДжсонСеріалізатор.Десеріалізувати(string джсон, System.Type типРезультату, System.Text.Json.JsonSerializerOptions опції = null) -> object
+static Система.Текст.Джсон.ДжсонСеріалізатор.Десеріалізувати(string джсон, System.Type типРезультату, System.Text.Json.Serialization.JsonSerializerContext контекст) -> object
+static Система.Текст.Джсон.ДжсонСеріалізатор.Десеріалізувати(System.IO.Stream utf8Джсон, System.Text.Json.Serialization.Metadata.JsonTypeInfo інформаціяПроТипДжсон) -> object
+static Система.Текст.Джсон.ДжсонСеріалізатор.Десеріалізувати(System.IO.Stream utf8Джсон, System.Type типРезультату, System.Text.Json.JsonSerializerOptions опції = null) -> object
+static Система.Текст.Джсон.ДжсонСеріалізатор.Десеріалізувати(System.IO.Stream utf8Джсон, System.Type типРезультату, System.Text.Json.Serialization.JsonSerializerContext контекст) -> object
+static Система.Текст.Джсон.ДжсонСеріалізатор.Десеріалізувати(System.ReadOnlySpan<byte> utf8Джсон, System.Text.Json.Serialization.Metadata.JsonTypeInfo інформаціяПроТипДжсон) -> object
+static Система.Текст.Джсон.ДжсонСеріалізатор.Десеріалізувати(System.ReadOnlySpan<byte> utf8Джсон, System.Type типРезультату, System.Text.Json.JsonSerializerOptions опції = null) -> object
+static Система.Текст.Джсон.ДжсонСеріалізатор.Десеріалізувати(System.ReadOnlySpan<byte> utf8Джсон, System.Type типРезультату, System.Text.Json.Serialization.JsonSerializerContext контекст) -> object
+static Система.Текст.Джсон.ДжсонСеріалізатор.Десеріалізувати(System.ReadOnlySpan<char> джсон, System.Text.Json.Serialization.Metadata.JsonTypeInfo інформаціяПроТипДжсон) -> object
+static Система.Текст.Джсон.ДжсонСеріалізатор.Десеріалізувати(System.ReadOnlySpan<char> джсон, System.Type типРезультату, System.Text.Json.JsonSerializerOptions опції = null) -> object
+static Система.Текст.Джсон.ДжсонСеріалізатор.Десеріалізувати(System.ReadOnlySpan<char> джсон, System.Type типРезультату, System.Text.Json.Serialization.JsonSerializerContext контекст) -> object
+static Система.Текст.Джсон.ДжсонСеріалізатор.Десеріалізувати(this System.Text.Json.JsonDocument документ, System.Text.Json.Serialization.Metadata.JsonTypeInfo інформаціяПроТипДжсон) -> object
+static Система.Текст.Джсон.ДжсонСеріалізатор.Десеріалізувати(this System.Text.Json.JsonDocument документ, System.Type типРезультату, System.Text.Json.JsonSerializerOptions опції = null) -> object
+static Система.Текст.Джсон.ДжсонСеріалізатор.Десеріалізувати(this System.Text.Json.JsonDocument документ, System.Type типРезультату, System.Text.Json.Serialization.JsonSerializerContext контекст) -> object
+static Система.Текст.Джсон.ДжсонСеріалізатор.Десеріалізувати(this System.Text.Json.JsonElement елемент, System.Text.Json.Serialization.Metadata.JsonTypeInfo інформаціяПроТипДжсон) -> object
+static Система.Текст.Джсон.ДжсонСеріалізатор.Десеріалізувати(this System.Text.Json.JsonElement елемент, System.Type типРезультату, System.Text.Json.JsonSerializerOptions опції = null) -> object
+static Система.Текст.Джсон.ДжсонСеріалізатор.Десеріалізувати(this System.Text.Json.JsonElement елемент, System.Type типРезультату, System.Text.Json.Serialization.JsonSerializerContext контекст) -> object
+static Система.Текст.Джсон.ДжсонСеріалізатор.Десеріалізувати(this System.Text.Json.Nodes.JsonNode вузол, System.Text.Json.Serialization.Metadata.JsonTypeInfo інформаціяПроТипДжсон) -> object
+static Система.Текст.Джсон.ДжсонСеріалізатор.Десеріалізувати(this System.Text.Json.Nodes.JsonNode вузол, System.Type типРезультату, System.Text.Json.JsonSerializerOptions опції = null) -> object
+static Система.Текст.Джсон.ДжсонСеріалізатор.Десеріалізувати(this System.Text.Json.Nodes.JsonNode вузол, System.Type типРезультату, System.Text.Json.Serialization.JsonSerializerContext контекст) -> object
+static Система.Текст.Джсон.ДжсонСеріалізатор.Десеріалізувати<TValue>(ref System.Text.Json.Utf8JsonReader читач, System.Text.Json.JsonSerializerOptions опції = null) -> TValue
+static Система.Текст.Джсон.ДжсонСеріалізатор.Десеріалізувати<TValue>(ref System.Text.Json.Utf8JsonReader читач, System.Text.Json.Serialization.Metadata.JsonTypeInfo<TValue> інформаціяПроТипДжсон) -> TValue
+static Система.Текст.Джсон.ДжсонСеріалізатор.Десеріалізувати<TValue>(string джсон, System.Text.Json.JsonSerializerOptions опції = null) -> TValue
+static Система.Текст.Джсон.ДжсонСеріалізатор.Десеріалізувати<TValue>(string джсон, System.Text.Json.Serialization.Metadata.JsonTypeInfo<TValue> інформаціяПроТипДжсон) -> TValue
+static Система.Текст.Джсон.ДжсонСеріалізатор.Десеріалізувати<TValue>(System.IO.Stream utf8Джсон, System.Text.Json.JsonSerializerOptions опції = null) -> TValue
+static Система.Текст.Джсон.ДжсонСеріалізатор.Десеріалізувати<TValue>(System.IO.Stream utf8Джсон, System.Text.Json.Serialization.Metadata.JsonTypeInfo<TValue> інформаціяПроТипДжсон) -> TValue
+static Система.Текст.Джсон.ДжсонСеріалізатор.Десеріалізувати<TValue>(System.ReadOnlySpan<byte> utf8Джсон, System.Text.Json.JsonSerializerOptions опції = null) -> TValue
+static Система.Текст.Джсон.ДжсонСеріалізатор.Десеріалізувати<TValue>(System.ReadOnlySpan<byte> utf8Джсон, System.Text.Json.Serialization.Metadata.JsonTypeInfo<TValue> інформаціяПроТипДжсон) -> TValue
+static Система.Текст.Джсон.ДжсонСеріалізатор.Десеріалізувати<TValue>(System.ReadOnlySpan<char> джсон, System.Text.Json.JsonSerializerOptions опції = null) -> TValue
+static Система.Текст.Джсон.ДжсонСеріалізатор.Десеріалізувати<TValue>(System.ReadOnlySpan<char> джсон, System.Text.Json.Serialization.Metadata.JsonTypeInfo<TValue> інформаціяПроТипДжсон) -> TValue
+static Система.Текст.Джсон.ДжсонСеріалізатор.Десеріалізувати<TValue>(this System.Text.Json.JsonDocument документ, System.Text.Json.JsonSerializerOptions опції = null) -> TValue
+static Система.Текст.Джсон.ДжсонСеріалізатор.Десеріалізувати<TValue>(this System.Text.Json.JsonDocument документ, System.Text.Json.Serialization.Metadata.JsonTypeInfo<TValue> інформаціяПроТипДжсон) -> TValue
+static Система.Текст.Джсон.ДжсонСеріалізатор.Десеріалізувати<TValue>(this System.Text.Json.JsonElement елемент, System.Text.Json.JsonSerializerOptions опції = null) -> TValue
+static Система.Текст.Джсон.ДжсонСеріалізатор.Десеріалізувати<TValue>(this System.Text.Json.JsonElement елемент, System.Text.Json.Serialization.Metadata.JsonTypeInfo<TValue> інформаціяПроТипДжсон) -> TValue
+static Система.Текст.Джсон.ДжсонСеріалізатор.Десеріалізувати<TValue>(this System.Text.Json.Nodes.JsonNode вузол, System.Text.Json.JsonSerializerOptions опції = null) -> TValue
+static Система.Текст.Джсон.ДжсонСеріалізатор.Десеріалізувати<TValue>(this System.Text.Json.Nodes.JsonNode вузол, System.Text.Json.Serialization.Metadata.JsonTypeInfo<TValue> інформаціяПроТипДжсон) -> TValue
+static Система.Текст.Джсон.ДжсонСеріалізатор.ДесеріалізуватиАсинхронно(System.IO.Stream utf8Джсон, System.Text.Json.Serialization.Metadata.JsonTypeInfo інформаціяПроТипДжсон, System.Threading.CancellationToken токенСкасування = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.ValueTask<object>
+static Система.Текст.Джсон.ДжсонСеріалізатор.ДесеріалізуватиАсинхронно(System.IO.Stream utf8Джсон, System.Type типРезультату, System.Text.Json.JsonSerializerOptions опції = null, System.Threading.CancellationToken токенСкасування = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.ValueTask<object>
+static Система.Текст.Джсон.ДжсонСеріалізатор.ДесеріалізуватиАсинхронно(System.IO.Stream utf8Джсон, System.Type типРезультату, System.Text.Json.Serialization.JsonSerializerContext контекст, System.Threading.CancellationToken токенСкасування = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.ValueTask<object>
+static Система.Текст.Джсон.ДжсонСеріалізатор.ДесеріалізуватиАсинхронно<TValue>(System.IO.Stream utf8Джсон, System.Text.Json.JsonSerializerOptions опції = null, System.Threading.CancellationToken токенСкасування = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.ValueTask<TValue>
+static Система.Текст.Джсон.ДжсонСеріалізатор.ДесеріалізуватиАсинхронно<TValue>(System.IO.Stream utf8Джсон, System.Text.Json.Serialization.Metadata.JsonTypeInfo<TValue> інформаціяПроТипДжсон, System.Threading.CancellationToken токенСкасування = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.ValueTask<TValue>
+static Система.Текст.Джсон.ДжсонСеріалізатор.ДесеріалізуватиАсинхроннуПослідовність<TValue>(System.IO.Stream utf8Джсон, System.Text.Json.JsonSerializerOptions опції = null, System.Threading.CancellationToken токенСкасування = default(System.Threading.CancellationToken)) -> System.Collections.Generic.IAsyncEnumerable<TValue>
+static Система.Текст.Джсон.ДжсонСеріалізатор.ДесеріалізуватиАсинхроннуПослідовність<TValue>(System.IO.Stream utf8Джсон, System.Text.Json.Serialization.Metadata.JsonTypeInfo<TValue> інформаціяПроТипДжсон, System.Threading.CancellationToken токенСкасування = default(System.Threading.CancellationToken)) -> System.Collections.Generic.IAsyncEnumerable<TValue>
+static Система.Текст.Джсон.ДжсонСеріалізатор.РефлексіяУвімкненаЗаЗамовчуванням.get -> bool
+static Система.Текст.Джсон.ДжсонСеріалізатор.Серіалізувати(object значення, System.Text.Json.Serialization.Metadata.JsonTypeInfo інформаціяПроТипДжсон) -> string
+static Система.Текст.Джсон.ДжсонСеріалізатор.Серіалізувати(object значення, System.Type вхідТип, System.Text.Json.JsonSerializerOptions опції = null) -> string
+static Система.Текст.Джсон.ДжсонСеріалізатор.Серіалізувати(object значення, System.Type вхідТип, System.Text.Json.Serialization.JsonSerializerContext контекст) -> string
+static Система.Текст.Джсон.ДжсонСеріалізатор.Серіалізувати(System.IO.Stream utf8Джсон, object значення, System.Text.Json.Serialization.Metadata.JsonTypeInfo інформаціяПроТипДжсон) -> void
+static Система.Текст.Джсон.ДжсонСеріалізатор.Серіалізувати(System.IO.Stream utf8Джсон, object значення, System.Type вхідТип, System.Text.Json.JsonSerializerOptions опції = null) -> void
+static Система.Текст.Джсон.ДжсонСеріалізатор.Серіалізувати(System.IO.Stream utf8Джсон, object значення, System.Type вхідТип, System.Text.Json.Serialization.JsonSerializerContext контекст) -> void
+static Система.Текст.Джсон.ДжсонСеріалізатор.Серіалізувати(System.Text.Json.Utf8JsonWriter писач, object значення, System.Text.Json.Serialization.Metadata.JsonTypeInfo інформаціяПроТипДжсон) -> void
+static Система.Текст.Джсон.ДжсонСеріалізатор.Серіалізувати(System.Text.Json.Utf8JsonWriter писач, object значення, System.Type вхідТип, System.Text.Json.JsonSerializerOptions опції = null) -> void
+static Система.Текст.Джсон.ДжсонСеріалізатор.Серіалізувати(System.Text.Json.Utf8JsonWriter писач, object значення, System.Type вхідТип, System.Text.Json.Serialization.JsonSerializerContext контекст) -> void
+static Система.Текст.Джсон.ДжсонСеріалізатор.Серіалізувати<TValue>(System.IO.Stream utf8Джсон, TValue значення, System.Text.Json.JsonSerializerOptions опції = null) -> void
+static Система.Текст.Джсон.ДжсонСеріалізатор.Серіалізувати<TValue>(System.IO.Stream utf8Джсон, TValue значення, System.Text.Json.Serialization.Metadata.JsonTypeInfo<TValue> інформаціяПроТипДжсон) -> void
+static Система.Текст.Джсон.ДжсонСеріалізатор.Серіалізувати<TValue>(System.Text.Json.Utf8JsonWriter писач, TValue значення, System.Text.Json.JsonSerializerOptions опції = null) -> void
+static Система.Текст.Джсон.ДжсонСеріалізатор.Серіалізувати<TValue>(System.Text.Json.Utf8JsonWriter писач, TValue значення, System.Text.Json.Serialization.Metadata.JsonTypeInfo<TValue> інформаціяПроТипДжсон) -> void
+static Система.Текст.Джсон.ДжсонСеріалізатор.Серіалізувати<TValue>(TValue значення, System.Text.Json.JsonSerializerOptions опції = null) -> string
+static Система.Текст.Джсон.ДжсонСеріалізатор.Серіалізувати<TValue>(TValue значення, System.Text.Json.Serialization.Metadata.JsonTypeInfo<TValue> інформаціяПроТипДжсон) -> string
+static Система.Текст.Джсон.ДжсонСеріалізатор.СеріалізуватиАсинхронно(System.IO.Stream utf8Джсон, object значення, System.Text.Json.Serialization.Metadata.JsonTypeInfo інформаціяПроТипДжсон, System.Threading.CancellationToken токенСкасування = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.Task
+static Система.Текст.Джсон.ДжсонСеріалізатор.СеріалізуватиАсинхронно(System.IO.Stream utf8Джсон, object значення, System.Type вхідТип, System.Text.Json.JsonSerializerOptions опції = null, System.Threading.CancellationToken токенСкасування = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.Task
+static Система.Текст.Джсон.ДжсонСеріалізатор.СеріалізуватиАсинхронно(System.IO.Stream utf8Джсон, object значення, System.Type вхідТип, System.Text.Json.Serialization.JsonSerializerContext контекст, System.Threading.CancellationToken токенСкасування = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.Task
+static Система.Текст.Джсон.ДжсонСеріалізатор.СеріалізуватиАсинхронно<TValue>(System.IO.Stream utf8Джсон, TValue значення, System.Text.Json.JsonSerializerOptions опції = null, System.Threading.CancellationToken токенСкасування = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.Task
+static Система.Текст.Джсон.ДжсонСеріалізатор.СеріалізуватиАсинхронно<TValue>(System.IO.Stream utf8Джсон, TValue значення, System.Text.Json.Serialization.Metadata.JsonTypeInfo<TValue> інформаціяПроТипДжсон, System.Threading.CancellationToken токенСкасування = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.Task
+static Система.Текст.Джсон.ДжсонСеріалізатор.СеріалізуватиДоUtf8Байтів(object значення, System.Text.Json.Serialization.Metadata.JsonTypeInfo інформаціяПроТипДжсон) -> byte[]
+static Система.Текст.Джсон.ДжсонСеріалізатор.СеріалізуватиДоUtf8Байтів(object значення, System.Type вхідТип, System.Text.Json.JsonSerializerOptions опції = null) -> byte[]
+static Система.Текст.Джсон.ДжсонСеріалізатор.СеріалізуватиДоUtf8Байтів(object значення, System.Type вхідТип, System.Text.Json.Serialization.JsonSerializerContext контекст) -> byte[]
+static Система.Текст.Джсон.ДжсонСеріалізатор.СеріалізуватиДоUtf8Байтів<TValue>(TValue значення, System.Text.Json.JsonSerializerOptions опції = null) -> byte[]
+static Система.Текст.Джсон.ДжсонСеріалізатор.СеріалізуватиДоUtf8Байтів<TValue>(TValue значення, System.Text.Json.Serialization.Metadata.JsonTypeInfo<TValue> інформаціяПроТипДжсон) -> byte[]
+static Система.Текст.Джсон.ДжсонСеріалізатор.СеріалізуватиДоВузла(object значення, System.Text.Json.Serialization.Metadata.JsonTypeInfo інформаціяПроТипДжсон) -> System.Text.Json.Nodes.JsonNode
+static Система.Текст.Джсон.ДжсонСеріалізатор.СеріалізуватиДоВузла(object значення, System.Type вхідТип, System.Text.Json.JsonSerializerOptions опції = null) -> System.Text.Json.Nodes.JsonNode
+static Система.Текст.Джсон.ДжсонСеріалізатор.СеріалізуватиДоВузла(object значення, System.Type вхідТип, System.Text.Json.Serialization.JsonSerializerContext контекст) -> System.Text.Json.Nodes.JsonNode
+static Система.Текст.Джсон.ДжсонСеріалізатор.СеріалізуватиДоВузла<TValue>(TValue значення, System.Text.Json.JsonSerializerOptions опції = null) -> System.Text.Json.Nodes.JsonNode
+static Система.Текст.Джсон.ДжсонСеріалізатор.СеріалізуватиДоВузла<TValue>(TValue значення, System.Text.Json.Serialization.Metadata.JsonTypeInfo<TValue> інформаціяПроТипДжсон) -> System.Text.Json.Nodes.JsonNode
+static Система.Текст.Джсон.ДжсонСеріалізатор.СеріалізуватиДоДокументу(object значення, System.Text.Json.Serialization.Metadata.JsonTypeInfo інформаціяПроТипДжсон) -> System.Text.Json.JsonDocument
+static Система.Текст.Джсон.ДжсонСеріалізатор.СеріалізуватиДоДокументу(object значення, System.Type вхідТип, System.Text.Json.JsonSerializerOptions опції = null) -> System.Text.Json.JsonDocument
+static Система.Текст.Джсон.ДжсонСеріалізатор.СеріалізуватиДоДокументу(object значення, System.Type вхідТип, System.Text.Json.Serialization.JsonSerializerContext контекст) -> System.Text.Json.JsonDocument
+static Система.Текст.Джсон.ДжсонСеріалізатор.СеріалізуватиДоДокументу<TValue>(TValue значення, System.Text.Json.JsonSerializerOptions опції = null) -> System.Text.Json.JsonDocument
+static Система.Текст.Джсон.ДжсонСеріалізатор.СеріалізуватиДоДокументу<TValue>(TValue значення, System.Text.Json.Serialization.Metadata.JsonTypeInfo<TValue> інформаціяПроТипДжсон) -> System.Text.Json.JsonDocument
+static Система.Текст.Джсон.ДжсонСеріалізатор.СеріалізуватиДоЕлементу(object значення, System.Text.Json.Serialization.Metadata.JsonTypeInfo інформаціяПроТипДжсон) -> System.Text.Json.JsonElement
+static Система.Текст.Джсон.ДжсонСеріалізатор.СеріалізуватиДоЕлементу(object значення, System.Type вхідТип, System.Text.Json.JsonSerializerOptions опції = null) -> System.Text.Json.JsonElement
+static Система.Текст.Джсон.ДжсонСеріалізатор.СеріалізуватиДоЕлементу(object значення, System.Type вхідТип, System.Text.Json.Serialization.JsonSerializerContext контекст) -> System.Text.Json.JsonElement
+static Система.Текст.Джсон.ДжсонСеріалізатор.СеріалізуватиДоЕлементу<TValue>(TValue значення, System.Text.Json.JsonSerializerOptions опції = null) -> System.Text.Json.JsonElement
+static Система.Текст.Джсон.ДжсонСеріалізатор.СеріалізуватиДоЕлементу<TValue>(TValue значення, System.Text.Json.Serialization.Metadata.JsonTypeInfo<TValue> інформаціяПроТипДжсон) -> System.Text.Json.JsonElement
+static Система.Текст.Джсон.Серіалізація.Метадані.ДжсонРозвязувачІнформаціїПроТип.ЗДоданимМодифікатором(this System.Text.Json.Serialization.Metadata.IJsonTypeInfoResolver розвязувач, System.Action<System.Text.Json.Serialization.Metadata.JsonTypeInfo> модифікатор) -> System.Text.Json.Serialization.Metadata.IJsonTypeInfoResolver
+static Система.Текст.Джсон.Серіалізація.Метадані.ДжсонРозвязувачІнформаціїПроТип.Обєднати(params System.Text.Json.Serialization.Metadata.IJsonTypeInfoResolver[] розвязувачі) -> System.Text.Json.Serialization.Metadata.IJsonTypeInfoResolver
+virtual Система.Текст.Джсон.ДжсонВиключення.ВРядок() -> string
+virtual Система.Текст.Джсон.ДжсонВиключення.ОтриматиБазовеВиключення() -> System.Exception
+virtual Система.Текст.Джсон.Серіалізація.ДжсонAttribute.Відповідає(object обєкт) -> bool
+virtual Система.Текст.Джсон.Серіалізація.ДжсонAttribute.Дорівнює(object обєкт) -> bool
+virtual Система.Текст.Джсон.Серіалізація.ДжсонAttribute.ЄАтрибутомЗаЗамовчуванням() -> bool
+virtual Система.Текст.Джсон.Серіалізація.ДжсонAttribute.ОтриматиХешКод() -> int
+virtual Система.Текст.Джсон.Серіалізація.ДжсонКонвертерAttribute.Відповідає(object обєкт) -> bool
+virtual Система.Текст.Джсон.Серіалізація.ДжсонКонвертерAttribute.Дорівнює(object обєкт) -> bool
+virtual Система.Текст.Джсон.Серіалізація.ДжсонКонвертерAttribute.ЄАтрибутомЗаЗамовчуванням() -> bool
+virtual Система.Текст.Джсон.Серіалізація.ДжсонКонвертерAttribute.ОтриматиХешКод() -> int
+virtual Система.Текст.Джсон.Серіалізація.ДжсонКонвертерAttribute.СтворитиКонвертер(System.Type типДляПеретворення) -> System.Text.Json.Serialization.JsonConverter
+virtual Система.Текст.Джсон.Серіалізація.ДжсонОбробкаНезіставленихЧленівAttribute.Відповідає(object обєкт) -> bool
+virtual Система.Текст.Джсон.Серіалізація.ДжсонОбробкаНезіставленихЧленівAttribute.Дорівнює(object обєкт) -> bool
+virtual Система.Текст.Джсон.Серіалізація.ДжсонОбробкаНезіставленихЧленівAttribute.ЄАтрибутомЗаЗамовчуванням() -> bool
+virtual Система.Текст.Джсон.Серіалізація.ДжсонОбробкаНезіставленихЧленівAttribute.ОтриматиХешКод() -> int
+virtual Система.Текст.Джсон.Серіалізація.ДжсонПохіднийТипAttribute.Відповідає(object обєкт) -> bool
+virtual Система.Текст.Джсон.Серіалізація.ДжсонПохіднийТипAttribute.Дорівнює(object обєкт) -> bool
+virtual Система.Текст.Джсон.Серіалізація.ДжсонПохіднийТипAttribute.ЄАтрибутомЗаЗамовчуванням() -> bool
+virtual Система.Текст.Джсон.Серіалізація.ДжсонПохіднийТипAttribute.ОтриматиХешКод() -> int
+virtual Система.Текст.Джсон.Серіалізація.Метадані.СтандартнийДжсонРозвязувачІнформаціїПроТип.ОтриматиІнформаціюПроТип(System.Type тип, System.Text.Json.JsonSerializerOptions опції) -> System.Text.Json.Serialization.Metadata.JsonTypeInfo
+Система.Текст.Джсон.ДжсонВидЗначення
+Система.Текст.Джсон.ДжсонВидЗначення.Істина = 5 -> Система.Текст.Джсон.ДжсонВидЗначення
+Система.Текст.Джсон.ДжсонВидЗначення.Масив = 2 -> Система.Текст.Джсон.ДжсонВидЗначення
+Система.Текст.Джсон.ДжсонВидЗначення.Невизначений = 0 -> Система.Текст.Джсон.ДжсонВидЗначення
+Система.Текст.Джсон.ДжсонВидЗначення.Нуль = 7 -> Система.Текст.Джсон.ДжсонВидЗначення
+Система.Текст.Джсон.ДжсонВидЗначення.Обєкт = 1 -> Система.Текст.Джсон.ДжсонВидЗначення
+Система.Текст.Джсон.ДжсонВидЗначення.Рядок = 3 -> Система.Текст.Джсон.ДжсонВидЗначення
+Система.Текст.Джсон.ДжсонВидЗначення.Хибність = 6 -> Система.Текст.Джсон.ДжсонВидЗначення
+Система.Текст.Джсон.ДжсонВидЗначення.Число = 4 -> Система.Текст.Джсон.ДжсонВидЗначення
+Система.Текст.Джсон.ДжсонВиключення
+Система.Текст.Джсон.ДжсонВиключення.ВнутрішнєВиключення.get -> System.Exception
+Система.Текст.Джсон.ДжсонВиключення.Дані.get -> System.Collections.IDictionary
+Система.Текст.Джсон.ДжсонВиключення.Джерело.get -> string
+Система.Текст.Джсон.ДжсонВиключення.Джерело.set -> void
+Система.Текст.Джсон.ДжсонВиключення.ДжсонВиключення() -> void
+Система.Текст.Джсон.ДжсонВиключення.ДжсонВиключення(string повідомлення, string шлях, long? номерРядка, long? позиціяБайтаВРядку, System.Exception внутрішнєВиключення) -> void
+Система.Текст.Джсон.ДжсонВиключення.ДжсонВиключення(string повідомлення, string шлях, long? номерРядка, long? позиціяБайтаВРядку) -> void
+Система.Текст.Джсон.ДжсонВиключення.ДжсонВиключення(string повідомлення, System.Exception внутрішнєВиключення) -> void
+Система.Текст.Джсон.ДжсонВиключення.ДжсонВиключення(string повідомлення) -> void
+Система.Текст.Джсон.ДжсонВиключення.НомерРядка.get -> long?
+Система.Текст.Джсон.ДжсонВиключення.ОтриматиТип() -> System.Type
+Система.Текст.Джсон.ДжсонВиключення.Повідомлення.get -> string
+Система.Текст.Джсон.ДжсонВиключення.ПозиціяБайтаВРядку.get -> long?
+Система.Текст.Джсон.ДжсонВиключення.ПосиланняНаДовідку.get -> string
+Система.Текст.Джсон.ДжсонВиключення.ПосиланняНаДовідку.set -> void
+Система.Текст.Джсон.ДжсонВиключення.ТрасіровкаСтека.get -> string
+Система.Текст.Джсон.ДжсонВиключення.ЦільовийМетод.get -> System.Reflection.MethodBase
+Система.Текст.Джсон.ДжсонВиключення.Шлях.get -> string
+Система.Текст.Джсон.ДжсонОбробкаКоментарів
+Система.Текст.Джсон.ДжсонОбробкаКоментарів.Дозволити = 2 -> Система.Текст.Джсон.ДжсонОбробкаКоментарів
+Система.Текст.Джсон.ДжсонОбробкаКоментарів.Заборонити = 0 -> Система.Текст.Джсон.ДжсонОбробкаКоментарів
+Система.Текст.Джсон.ДжсонОбробкаКоментарів.Пропустити = 1 -> Система.Текст.Джсон.ДжсонОбробкаКоментарів
+Система.Текст.Джсон.ДжсонСеріалізатор
+Система.Текст.Джсон.ДжсонСтандартніЗначенняСеріалізатора
+Система.Текст.Джсон.ДжсонСтандартніЗначенняСеріалізатора.Веб = 1 -> Система.Текст.Джсон.ДжсонСтандартніЗначенняСеріалізатора
+Система.Текст.Джсон.ДжсонСтандартніЗначенняСеріалізатора.Загальні = 0 -> Система.Текст.Джсон.ДжсонСтандартніЗначенняСеріалізатора
+Система.Текст.Джсон.ДжсонТипТокена
+Система.Текст.Джсон.ДжсонТипТокена.ІмяВластивості = 5 -> Система.Текст.Джсон.ДжсонТипТокена
+Система.Текст.Джсон.ДжсонТипТокена.Істина = 9 -> Система.Текст.Джсон.ДжсонТипТокена
+Система.Текст.Джсон.ДжсонТипТокена.КінецьМасиву = 4 -> Система.Текст.Джсон.ДжсонТипТокена
+Система.Текст.Джсон.ДжсонТипТокена.КінецьОбєкта = 2 -> Система.Текст.Джсон.ДжсонТипТокена
+Система.Текст.Джсон.ДжсонТипТокена.Коментар = 6 -> Система.Текст.Джсон.ДжсонТипТокена
+Система.Текст.Джсон.ДжсонТипТокена.Немає = 0 -> Система.Текст.Джсон.ДжсонТипТокена
+Система.Текст.Джсон.ДжсонТипТокена.Нуль = 11 -> Система.Текст.Джсон.ДжсонТипТокена
+Система.Текст.Джсон.ДжсонТипТокена.ПочатокМасиву = 3 -> Система.Текст.Джсон.ДжсонТипТокена
+Система.Текст.Джсон.ДжсонТипТокена.ПочатокОбєкта = 1 -> Система.Текст.Джсон.ДжсонТипТокена
+Система.Текст.Джсон.ДжсонТипТокена.Рядок = 7 -> Система.Текст.Джсон.ДжсонТипТокена
+Система.Текст.Джсон.ДжсонТипТокена.Хибність = 10 -> Система.Текст.Джсон.ДжсонТипТокена
+Система.Текст.Джсон.ДжсонТипТокена.Число = 8 -> Система.Текст.Джсон.ДжсонТипТокена
+Система.Текст.Джсон.Серіалізація.ДжсонAttribute
+Система.Текст.Джсон.Серіалізація.ДжсонAttribute.ДжсонAttribute() -> void
+Система.Текст.Джсон.Серіалізація.ДжсонAttribute.ІдТипу.get -> object
+Система.Текст.Джсон.Серіалізація.ДжсонВідомаПолітикаІменування
+Система.Текст.Джсон.Серіалізація.ДжсонВідомаПолітикаІменування.ВерблюжийРегістр = 1 -> Система.Текст.Джсон.Серіалізація.ДжсонВідомаПолітикаІменування
+Система.Текст.Джсон.Серіалізація.ДжсонВідомаПолітикаІменування.ЗміїнийРегістрВеликими = 3 -> Система.Текст.Джсон.Серіалізація.ДжсонВідомаПолітикаІменування
+Система.Текст.Джсон.Серіалізація.ДжсонВідомаПолітикаІменування.ЗміїнийРегістрМалими = 2 -> Система.Текст.Джсон.Серіалізація.ДжсонВідомаПолітикаІменування
+Система.Текст.Джсон.Серіалізація.ДжсонВідомаПолітикаІменування.НеВказано = 0 -> Система.Текст.Джсон.Серіалізація.ДжсонВідомаПолітикаІменування
+Система.Текст.Джсон.Серіалізація.ДжсонВідомаПолітикаІменування.ШашличнийРегістрВеликими = 5 -> Система.Текст.Джсон.Серіалізація.ДжсонВідомаПолітикаІменування
+Система.Текст.Джсон.Серіалізація.ДжсонВідомаПолітикаІменування.ШашличнийРегістрМалими = 4 -> Система.Текст.Джсон.Серіалізація.ДжсонВідомаПолітикаІменування
+Система.Текст.Джсон.Серіалізація.ДжсонКонвертерAttribute
+Система.Текст.Джсон.Серіалізація.ДжсонКонвертерAttribute.ДжсонКонвертерAttribute(System.Type типКонвертера) -> void
+Система.Текст.Джсон.Серіалізація.ДжсонКонвертерAttribute.ІдТипу.get -> object
+Система.Текст.Джсон.Серіалізація.ДжсонКонвертерAttribute.ТипКонвертера.get -> System.Type
+Система.Текст.Джсон.Серіалізація.ДжсонКонвертерПерелікуВРядок
+Система.Текст.Джсон.Серіалізація.ДжсонКонвертерПерелікуВРядок.ДжсонКонвертерПерелікуВРядок() -> void
+Система.Текст.Джсон.Серіалізація.ДжсонКонвертерПерелікуВРядок.ДжсонКонвертерПерелікуВРядок(System.Text.Json.JsonNamingPolicy політикаІменування = null, bool дозволитиЦілочисельніЗначення = true) -> void
+Система.Текст.Джсон.Серіалізація.ДжсонКонвертерПерелікуВРядок.МожеПеретворити(System.Type типДляПеретворення) -> bool
+Система.Текст.Джсон.Серіалізація.ДжсонКонвертерПерелікуВРядок.СтворитиКонвертер(System.Type типДляПеретворення, System.Text.Json.JsonSerializerOptions опції) -> System.Text.Json.Serialization.JsonConverter
+Система.Текст.Джсон.Серіалізація.ДжсонКонвертерПерелікуВРядок.Тип.get -> System.Type
+Система.Текст.Джсон.Серіалізація.ДжсонОбробкаНевідомогоПохідногоТипу
+Система.Текст.Джсон.Серіалізація.ДжсонОбробкаНевідомогоПохідногоТипу.ВідкатитисяДоБазовогоТипу = 1 -> Система.Текст.Джсон.Серіалізація.ДжсонОбробкаНевідомогоПохідногоТипу
+Система.Текст.Джсон.Серіалізація.ДжсонОбробкаНевідомогоПохідногоТипу.ВідкатитисяДоНайближчогоПредка = 2 -> Система.Текст.Джсон.Серіалізація.ДжсонОбробкаНевідомогоПохідногоТипу
+Система.Текст.Джсон.Серіалізація.ДжсонОбробкаНевідомогоПохідногоТипу.ПровалитиСеріалізацію = 0 -> Система.Текст.Джсон.Серіалізація.ДжсонОбробкаНевідомогоПохідногоТипу
+Система.Текст.Джсон.Серіалізація.ДжсонОбробкаНевідомогоТипу
+Система.Текст.Джсон.Серіалізація.ДжсонОбробкаНевідомогоТипу.ДжсонВузол = 1 -> Система.Текст.Джсон.Серіалізація.ДжсонОбробкаНевідомогоТипу
+Система.Текст.Джсон.Серіалізація.ДжсонОбробкаНевідомогоТипу.ДжсонЕлемент = 0 -> Система.Текст.Джсон.Серіалізація.ДжсонОбробкаНевідомогоТипу
+Система.Текст.Джсон.Серіалізація.ДжсонОбробкаНезіставленихЧленів
+Система.Текст.Джсон.Серіалізація.ДжсонОбробкаНезіставленихЧленів.Заборонити = 1 -> Система.Текст.Джсон.Серіалізація.ДжсонОбробкаНезіставленихЧленів
+Система.Текст.Джсон.Серіалізація.ДжсонОбробкаНезіставленихЧленів.Пропустити = 0 -> Система.Текст.Джсон.Серіалізація.ДжсонОбробкаНезіставленихЧленів
+Система.Текст.Джсон.Серіалізація.ДжсонОбробкаНезіставленихЧленівAttribute
+Система.Текст.Джсон.Серіалізація.ДжсонОбробкаНезіставленихЧленівAttribute.ДжсонОбробкаНезіставленихЧленівAttribute(Система.Текст.Джсон.Серіалізація.ДжсонОбробкаНезіставленихЧленів обробкаНезіставленихЧленів) -> void
+Система.Текст.Джсон.Серіалізація.ДжсонОбробкаНезіставленихЧленівAttribute.ІдТипу.get -> object
+Система.Текст.Джсон.Серіалізація.ДжсонОбробкаНезіставленихЧленівAttribute.ОбробкаНезіставленихЧленів.get -> Система.Текст.Джсон.Серіалізація.ДжсонОбробкаНезіставленихЧленів
+Система.Текст.Джсон.Серіалізація.ДжсонОбробкаСтворенняОбєкта
+Система.Текст.Джсон.Серіалізація.ДжсонОбробкаСтворенняОбєкта.Замінити = 0 -> Система.Текст.Джсон.Серіалізація.ДжсонОбробкаСтворенняОбєкта
+Система.Текст.Джсон.Серіалізація.ДжсонОбробкаСтворенняОбєкта.Заповнити = 1 -> Система.Текст.Джсон.Серіалізація.ДжсонОбробкаСтворенняОбєкта
+Система.Текст.Джсон.Серіалізація.ДжсонОбробкаЧисел
+Система.Текст.Джсон.Серіалізація.ДжсонОбробкаЧисел.ДозволитиІменованіЛітералиЗПлаваючоюКомою = 4 -> Система.Текст.Джсон.Серіалізація.ДжсонОбробкаЧисел
+Система.Текст.Джсон.Серіалізація.ДжсонОбробкаЧисел.ДозволитиЧитанняЗРядка = 1 -> Система.Текст.Джсон.Серіалізація.ДжсонОбробкаЧисел
+Система.Текст.Джсон.Серіалізація.ДжсонОбробкаЧисел.ЗаписуватиЯкРядок = 2 -> Система.Текст.Джсон.Серіалізація.ДжсонОбробкаЧисел
+Система.Текст.Джсон.Серіалізація.ДжсонОбробкаЧисел.Суворо = 0 -> Система.Текст.Джсон.Серіалізація.ДжсонОбробкаЧисел
+Система.Текст.Джсон.Серіалізація.ДжсонПохіднийТипAttribute
+Система.Текст.Джсон.Серіалізація.ДжсонПохіднийТипAttribute.ДжсонПохіднийТипAttribute(System.Type похіднийТип, int дискримінаторТипу) -> void
+Система.Текст.Джсон.Серіалізація.ДжсонПохіднийТипAttribute.ДжсонПохіднийТипAttribute(System.Type похіднийТип, string дискримінаторТипу) -> void
+Система.Текст.Джсон.Серіалізація.ДжсонПохіднийТипAttribute.ДжсонПохіднийТипAttribute(System.Type похіднийТип) -> void
+Система.Текст.Джсон.Серіалізація.ДжсонПохіднийТипAttribute.ДискримінаторТипу.get -> object
+Система.Текст.Джсон.Серіалізація.ДжсонПохіднийТипAttribute.ІдТипу.get -> object
+Система.Текст.Джсон.Серіалізація.ДжсонПохіднийТипAttribute.ПохіднийТип.get -> System.Type
+Система.Текст.Джсон.Серіалізація.ДжсонРежимГенераціїКоду
+Система.Текст.Джсон.Серіалізація.ДжсонРежимГенераціїКоду.Метадані = 1 -> Система.Текст.Джсон.Серіалізація.ДжсонРежимГенераціїКоду
+Система.Текст.Джсон.Серіалізація.ДжсонРежимГенераціїКоду.Серіалізація = 2 -> Система.Текст.Джсон.Серіалізація.ДжсонРежимГенераціїКоду
+Система.Текст.Джсон.Серіалізація.ДжсонРежимГенераціїКоду.Стандартний = 0 -> Система.Текст.Джсон.Серіалізація.ДжсонРежимГенераціїКоду
+Система.Текст.Джсон.Серіалізація.ДжсонУмоваІгнорування
+Система.Текст.Джсон.Серіалізація.ДжсонУмоваІгнорування.Завжди = 1 -> Система.Текст.Джсон.Серіалізація.ДжсонУмоваІгнорування
+Система.Текст.Джсон.Серіалізація.ДжсонУмоваІгнорування.Ніколи = 0 -> Система.Текст.Джсон.Серіалізація.ДжсонУмоваІгнорування
+Система.Текст.Джсон.Серіалізація.ДжсонУмоваІгнорування.ПриЗаписіЗначенняЗаЗамовчуванням = 2 -> Система.Текст.Джсон.Серіалізація.ДжсонУмоваІгнорування
+Система.Текст.Джсон.Серіалізація.ДжсонУмоваІгнорування.ПриЗаписіНуля = 3 -> Система.Текст.Джсон.Серіалізація.ДжсонУмоваІгнорування
+Система.Текст.Джсон.Серіалізація.Метадані.ДжсонВидІнформаціїПроТип
+Система.Текст.Джсон.Серіалізація.Метадані.ДжсонВидІнформаціїПроТип.Немає = 0 -> Система.Текст.Джсон.Серіалізація.Метадані.ДжсонВидІнформаціїПроТип
+Система.Текст.Джсон.Серіалізація.Метадані.ДжсонВидІнформаціїПроТип.Обєкт = 1 -> Система.Текст.Джсон.Серіалізація.Метадані.ДжсонВидІнформаціїПроТип
+Система.Текст.Джсон.Серіалізація.Метадані.ДжсонВидІнформаціїПроТип.Перелічуване = 2 -> Система.Текст.Джсон.Серіалізація.Метадані.ДжсонВидІнформаціїПроТип
+Система.Текст.Джсон.Серіалізація.Метадані.ДжсонВидІнформаціїПроТип.Словник = 3 -> Система.Текст.Джсон.Серіалізація.Метадані.ДжсонВидІнформаціїПроТип
+Система.Текст.Джсон.Серіалізація.Метадані.ДжсонПараметриПоліморфізму
+Система.Текст.Джсон.Серіалізація.Метадані.ДжсонПараметриПоліморфізму.ДжсонПараметриПоліморфізму() -> void
+Система.Текст.Джсон.Серіалізація.Метадані.ДжсонПараметриПоліморфізму.ІгноруватиНерозпізнаніДискримінаториТипу.get -> bool
+Система.Текст.Джсон.Серіалізація.Метадані.ДжсонПараметриПоліморфізму.ІгноруватиНерозпізнаніДискримінаториТипу.set -> void
+Система.Текст.Джсон.Серіалізація.Метадані.ДжсонПараметриПоліморфізму.ІмяВластивостіДискримінатораТипу.get -> string
+Система.Текст.Джсон.Серіалізація.Метадані.ДжсонПараметриПоліморфізму.ІмяВластивостіДискримінатораТипу.set -> void
+Система.Текст.Джсон.Серіалізація.Метадані.ДжсонПараметриПоліморфізму.ОбробкаНевідомогоПохідногоТипу.get -> Система.Текст.Джсон.Серіалізація.ДжсонОбробкаНевідомогоПохідногоТипу
+Система.Текст.Джсон.Серіалізація.Метадані.ДжсонПараметриПоліморфізму.ОбробкаНевідомогоПохідногоТипу.set -> void
+Система.Текст.Джсон.Серіалізація.Метадані.ДжсонПараметриПоліморфізму.ПохідніТипи.get -> System.Collections.Generic.IList<System.Text.Json.Serialization.Metadata.JsonDerivedType>
+Система.Текст.Джсон.Серіалізація.Метадані.ДжсонРозвязувачІнформаціїПроТип
+Система.Текст.Джсон.Серіалізація.Метадані.СтандартнийДжсонРозвязувачІнформаціїПроТип
+Система.Текст.Джсон.Серіалізація.Метадані.СтандартнийДжсонРозвязувачІнформаціїПроТип.Модифікатори.get -> System.Collections.Generic.IList<System.Action<System.Text.Json.Serialization.Metadata.JsonTypeInfo>>
+Система.Текст.Джсон.Серіалізація.Метадані.СтандартнийДжсонРозвязувачІнформаціїПроТип.СтандартнийДжсонРозвязувачІнформаціїПроТип() -> void

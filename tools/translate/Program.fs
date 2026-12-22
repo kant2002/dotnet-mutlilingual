@@ -71,7 +71,7 @@ let isNumber (word: string) = Regex.IsMatch(word, "^[0-9]+$")
 
 // Words and phrases kept in their source form on purpose (technical terms). They are copied without a
 // glossary entry and without a warning. Phrases use the same lowercase space-separated form as glossary keys.
-let untranslatedWords = set [ "windows"; "utc"; "h result" ]
+let untranslatedWords = set [ "windows"; "utc"; "h result"; "utf 8" ]
 
 // Numbers are never translated: a number is copied as-is, but may be part of a multi-word glossary key.
 let translateWords (glossary: Map<string, string>) (name: string) =
@@ -111,11 +111,15 @@ let translatedEnums = Dictionary<string, string>()
 
 // Translated enum names are used only in by-value positions. Arrays, generics and ref
 // parameters keep BCL types because no conversion is generated for them.
+// FullName is null for generic parameters and types built from them (e.g. JsonTypeInfo<TValue>).
+let fullName (t: Type) = if isNull t.FullName then "" else t.FullName
+
 let rec csTypeAs (wrapper: bool) (t: Type) : string =
-    if wrapper && translatedEnums.ContainsKey t.FullName then translatedEnums.[t.FullName]
+    if wrapper && translatedEnums.ContainsKey(fullName t) then translatedEnums.[t.FullName]
+    elif t.IsGenericParameter then t.Name
     elif t.IsByRef then csTypeAs false (t.GetElementType())
     elif t.IsArray then csTypeAs false (t.GetElementType()) + "[]"
-    elif primitives.ContainsKey t.FullName then primitives.[t.FullName]
+    elif primitives.ContainsKey(fullName t) then primitives.[t.FullName]
     elif t.IsNested then csTypeAs false t.DeclaringType + "." + t.Name
     elif t.IsGenericType then
         addUsing t
@@ -131,24 +135,61 @@ let bclType = csTypeAs false
 
 // Converts between a BCL enum value and its translated enum through the underlying integer type.
 let toWrapper (t: Type) (expr: string) =
-    if translatedEnums.ContainsKey t.FullName then
+    if translatedEnums.ContainsKey(fullName t) then
         sprintf "(%s)(%s)(%s)" translatedEnums.[t.FullName] (bclType (t.GetEnumUnderlyingType())) expr
     else expr
 
 let toBcl (t: Type) (expr: string) =
-    if translatedEnums.ContainsKey t.FullName then
+    if translatedEnums.ContainsKey(fullName t) then
         sprintf "(%s)(%s)(%s)" (bclType t) (bclType (t.GetEnumUnderlyingType())) expr
     else expr
 
 let modifier (p: ParameterInfo) =
-    if p.ParameterType.IsByRef then (if p.IsOut then "out " else "ref ") else ""
+    if p.ParameterType.IsByRef then (if p.IsOut then "out " elif p.IsIn then "in " else "ref ") else ""
 
 let isParams (p: ParameterInfo) =
     p.GetCustomAttributesData() |> Seq.exists (fun a -> a.AttributeType.FullName = "System.ParamArrayAttribute")
 
+// Obsolete members and members hidden from IntelliSense ([EditorBrowsable(Never)], e.g. source
+// generator infrastructure) are not translated.
+let isHidden (m: MemberInfo) =
+    m.GetCustomAttributesData()
+    |> Seq.exists (fun a ->
+        a.AttributeType.FullName = "System.ObsoleteAttribute"
+        || (a.AttributeType.FullName = "System.ComponentModel.EditorBrowsableAttribute"
+            && a.ConstructorArguments.Count = 1
+            && Convert.ToInt32(a.ConstructorArguments.[0].Value) = 1))
+
+// The C# default value of an optional parameter, e.g. " = null" or " = default".
+let defaultValue (p: ParameterInfo) =
+    let t = p.ParameterType
+    let isNullable = t.IsGenericType && t.GetGenericTypeDefinition().FullName = "System.Nullable`1"
+    let inv (v: obj) = Convert.ToString(v, CultureInfo.InvariantCulture)
+    let literal =
+        if not p.IsOptional then None
+        else
+            match p.RawDefaultValue with
+            | :? DBNull | :? Missing -> None
+            | null when isNullable || not t.IsValueType -> Some "null"
+            | null -> Some "default"
+            | v when t.IsEnum -> Some (sprintf "(%s)(%s)" (csTypeAs true t) (inv v))
+            | :? bool as b -> Some (if b then "true" else "false")
+            | :? string as s -> Some (sprintf "%A" s)
+            | :? char as c -> Some (sprintf "(char)%d" (int c))
+            | :? int64 as v -> Some (inv v + "L")
+            | :? uint32 as v -> Some (inv v + "U")
+            | :? uint64 as v -> Some (inv v + "UL")
+            | :? single as v -> Some (inv v + "F")
+            | :? double as v -> Some (inv v + "D")
+            | :? decimal as v -> Some (inv v + "M")
+            | v -> Some (inv v)
+    match literal with
+    | Some l -> " = " + l
+    | None -> ""
+
 let paramDecl (glossary: Map<string, string>) (p: ParameterInfo) =
     let pars = if isParams p then "params " else ""
-    sprintf "%s%s%s %s" pars (modifier p) (csType p.ParameterType) (decapitalize (translateWords glossary p.Name))
+    sprintf "%s%s%s %s%s" pars (modifier p) (csType p.ParameterType) (decapitalize (translateWords glossary p.Name)) (defaultValue p)
 
 let paramCall (glossary: Map<string, string>) (p: ParameterInfo) =
     sprintf "%s%s" (modifier p) (toBcl p.ParameterType (decapitalize (translateWords glossary p.Name)))
@@ -159,6 +200,11 @@ let indent (text: string) =
 let enumDecl (glossary: Map<string, string>) (e: Type) =
     let underlying = e.GetEnumUnderlyingType()
     let baseClause = if underlying.FullName = "System.Int32" then "" else sprintf " : %s" (bclType underlying)
+    let flags =
+        if e.GetCustomAttributesData() |> Seq.exists (fun a -> a.AttributeType.FullName = "System.FlagsAttribute") then
+            usings.Add "System" |> ignore
+            "[Flags]\n"
+        else ""
     let values =
         e.GetFields(BindingFlags.Public ||| BindingFlags.Static)
         |> Array.filter (fun f -> f.IsLiteral)
@@ -167,12 +213,14 @@ let enumDecl (glossary: Map<string, string>) (e: Type) =
         |> Seq.map (fun (name, value) ->
             sprintf "%s = %s" (translateName glossary name) (Convert.ToString(value, CultureInfo.InvariantCulture)))
         |> Seq.toArray
-    sprintf "public enum %s%s\n{\n%s\n}" (translateName glossary e.Name) baseClause (indent (String.concat ",\n" values))
+    sprintf "%spublic enum %s%s\n{\n%s\n}" flags (translateName glossary e.Name) baseClause (indent (String.concat ",\n" values))
 
 // netstandard2.0 reference assemblies from the NETStandard.Library package. Types are read
 // from these instead of the running runtime, so only APIs that exist on netstandard2.0 are emitted.
-// Assemblies that are not part of the BCL (e.g. System.ComponentModel.Annotations) are read from
-// the netstandard2.0 reference folder of their own package, using the highest cached version.
+// Assemblies that are not part of the BCL (e.g. System.ComponentModel.Annotations, System.Text.Json) are
+// read from the netstandard2.0 folder of their own package (ref, or lib when the package has no ref),
+// using the highest cached version. The package's netstandard2.0 dependencies are added the same way,
+// so types from them (e.g. Span<T> from System.Memory) resolve in signatures.
 let referenceFolders (asmName: string) : string list =
     let packages =
         match Environment.GetEnvironmentVariable "NUGET_PACKAGES" with
@@ -181,33 +229,56 @@ let referenceFolders (asmName: string) : string list =
     let dir = Path.Combine(packages, "netstandard.library", "2.0.3", "build", "netstandard2.0", "ref")
     if not (Directory.Exists dir) then
         failwithf "netstandard2.0 reference assemblies not found at '%s'. Run 'dotnet restore' on the netstandard2.0 project first." dir
-    let packageDir = Path.Combine(packages, asmName.ToLowerInvariant())
-    let packageRef =
-        if asmName = "netstandard" || not (Directory.Exists packageDir) then []
+    let version (d: string) =
+        match Version.TryParse(Path.GetFileName d) with
+        | true, v -> v
+        | _ -> Version()
+    let visited = HashSet<string>(StringComparer.OrdinalIgnoreCase)
+    let rec packageFolders (id: string) : string list =
+        let packageDir = Path.Combine(packages, id.ToLowerInvariant())
+        if not (visited.Add id) || not (Directory.Exists packageDir) then []
         else
-            let version (d: string) =
-                match Version.TryParse(Path.GetFileName d) with
-                | true, v -> v
-                | _ -> Version()
-            Directory.GetDirectories packageDir
-            |> Array.sortByDescending version
-            |> Array.map (fun v -> Path.Combine(v, "ref", "netstandard2.0"))
-            |> Array.filter Directory.Exists
-            |> Array.truncate 1
-            |> List.ofArray
+            match Directory.GetDirectories packageDir |> Array.sortByDescending version |> Array.tryHead with
+            | None -> []
+            | Some versionDir ->
+                let assemblies =
+                    [ "ref"; "lib" ]
+                    |> List.map (fun kind -> Path.Combine(versionDir, kind, "netstandard2.0"))
+                    |> List.filter (fun d -> Directory.Exists d && Directory.GetFiles(d, "*.dll").Length > 0)
+                    |> List.truncate 1
+                let dependencies =
+                    Directory.GetFiles(versionDir, "*.nuspec")
+                    |> Seq.collect (fun nuspec -> XDocument.Load(nuspec).Descendants())
+                    |> Seq.filter (fun g ->
+                        g.Name.LocalName = "group"
+                        && not (isNull (g.Attribute "targetFramework"))
+                        && g.Attribute("targetFramework").Value.Equals(".NETStandard2.0", StringComparison.OrdinalIgnoreCase))
+                    |> Seq.collect (fun g -> g.Elements())
+                    |> Seq.filter (fun d -> d.Name.LocalName = "dependency")
+                    |> Seq.map (fun d -> d.Attribute("id").Value)
+                    |> List.ofSeq
+                assemblies @ (dependencies |> List.collect packageFolders)
+    let packageRef = if asmName = "netstandard" then [] else packageFolders asmName
     dir :: packageRef
 
-// Folder and namespace follow the .NET project convention: the first segment of the
-// assembly name is the root namespace, further namespace segments become folders.
+// Folder and namespace follow the .NET project convention: the assembly name is the default
+// namespace of the project root, further namespace segments become folders. When the namespace
+// is not under the assembly name, the first segment of the assembly name is the root namespace.
 // netstandard is only a facade, so output is named after the assembly that declares the types.
 let targetOf (glossary: Glossary) (asmName: string) (t: Type) =
     let outAsm = if asmName = "netstandard" then "System.Runtime" else asmName
-    let rootNs = outAsm.Split('.').[0]
+    let asmParts = outAsm.Split('.')
+    let rootNs = asmParts.[0]
     let nsParts = (if isNull t.Namespace then "" else t.Namespace).Split('.', StringSplitOptions.RemoveEmptyEntries)
-    let nested = if nsParts.Length > 0 && nsParts.[0] = rootNs then nsParts.[1..] else nsParts
-    let translatedNested = nested |> Array.map (translateName glossary.Entries)
-    let ns = String.Join(".", Array.append [| translateName glossary.Entries rootNs |] translatedNested)
-    let folder = Path.Combine(Array.append [| repoRoot; glossary.Folder; translateAssembly glossary.Entries outAsm |] translatedNested)
+    let prefixLength =
+        if nsParts.Length >= asmParts.Length && nsParts.[.. asmParts.Length - 1] = asmParts then asmParts.Length
+        elif nsParts.Length > 0 && nsParts.[0] = rootNs then 1
+        else 0
+    let translate = translateName glossary.Entries
+    let folderParts = nsParts.[prefixLength..] |> Array.map translate
+    let nsSource = if prefixLength = 0 then Array.append [| rootNs |] nsParts else nsParts
+    let ns = String.Join(".", nsSource |> Array.map translate)
+    let folder = Path.Combine(Array.append [| repoRoot; glossary.Folder; translateAssembly glossary.Entries outAsm |] folderParts)
     folder, ns
 
 // A public enum referenced by a by-value signature is used under its translated name only when
@@ -244,6 +315,14 @@ let generate (glossary: Glossary) (asmName: string) (typeName: string) =
     if not t.IsEnum && not (t.IsPublic && (isStatic || (t.IsClass && not t.IsSealed))) then
         failwithf "'%s' is not a public static class, public enum or public non-sealed class" typeName
     if t.IsGenericTypeDefinition then failwithf "'%s' is a generic type, which is not supported" typeName
+    if isHidden t then failwithf "'%s' is obsolete or hidden from IntelliSense, so it is not translated" typeName
+    if not t.IsEnum && not isStatic then
+        let accessible (c: ConstructorInfo) = c.IsPublic || c.IsFamily || c.IsFamilyOrAssembly
+        if not (t.GetConstructors(BindingFlags.Public ||| BindingFlags.NonPublic ||| BindingFlags.Instance) |> Array.exists accessible) then
+            failwithf "'%s' has no public or protected constructor, so it cannot be derived from" typeName
+        match t.GetMethods(BindingFlags.Public ||| BindingFlags.NonPublic ||| BindingFlags.Instance) |> Array.tryFind (fun m -> m.IsAbstract) with
+        | Some m -> failwithf "'%s' has abstract member '%s', which is not supported" typeName m.Name
+        | None -> ()
 
     let src = t.FullName.Replace('+', '.')
     let folder, ns = targetOf glossary asmName t
@@ -254,7 +333,7 @@ let generate (glossary: Glossary) (asmName: string) (typeName: string) =
         if isAttribute t.BaseType && t.Name.EndsWith "Attribute" && t.Name <> "Attribute" then
             translate (t.Name.Substring(0, t.Name.Length - "Attribute".Length)) + "Attribute"
         else translate t.Name
-    let ctors = if isStatic then [||] else t.GetConstructors(BindingFlags.Public ||| BindingFlags.Instance)
+    let ctors = if isStatic then [||] else t.GetConstructors(BindingFlags.Public ||| BindingFlags.Instance) |> Array.filter (isHidden >> not)
     let members = ResizeArray<string>()
     let nestedEnums = t.GetNestedTypes(BindingFlags.Public) |> Array.filter (fun n -> n.IsEnum)
     for e in nestedEnums do translatedEnums.[e.FullName] <- translate e.Name
@@ -268,23 +347,25 @@ let generate (glossary: Glossary) (asmName: string) (typeName: string) =
     let declared (x: Type) =
         BindingFlags.Public ||| BindingFlags.Instance ||| BindingFlags.DeclaredOnly
         ||| (if obj.ReferenceEquals(x, t) then BindingFlags.Static else BindingFlags.Default)
-    let signatureKey (name: string) (ps: ParameterInfo[]) =
-        name + "(" + (ps |> Array.map (fun p -> p.ParameterType.FullName) |> String.concat ",") + ")"
+    let signatureKey (name: string) (arity: int) (ps: ParameterInfo[]) =
+        sprintf "%s`%d(%s)" name arity (ps |> Array.map (fun p -> p.ParameterType.ToString()) |> String.concat ",")
     let collect (get: Type -> 'M[]) (key: 'M -> string) =
         let seen = HashSet<string>()
         [| for x in hierarchy do
                for m in get x do
                    if seen.Add(key m) then yield m |]
     let properties =
-        collect (fun x -> x.GetProperties(declared x)) (fun p -> signatureKey p.Name (p.GetIndexParameters()))
+        collect (fun x -> x.GetProperties(declared x)) (fun p -> signatureKey p.Name 0 (p.GetIndexParameters()))
+        |> Array.filter (isHidden >> not)
         |> Array.filter (fun p ->
             if p.GetIndexParameters().Length > 0 then
                 eprintfn "warning: skipped indexer '%s'" p.Name
                 false
             else true)
-    let events = collect (fun x -> x.GetEvents(declared x)) (fun e -> e.Name)
+    let events = collect (fun x -> x.GetEvents(declared x)) (fun e -> e.Name) |> Array.filter (isHidden >> not)
     let methods =
-        collect (fun x -> x.GetMethods(declared x)) (fun m -> signatureKey m.Name (m.GetParameters()))
+        collect (fun x -> x.GetMethods(declared x)) (fun m -> signatureKey m.Name (m.GetGenericArguments().Length) (m.GetParameters()))
+        |> Array.filter (isHidden >> not)
         // Formatter-based serialization (Exception.GetObjectData) is obsolete since .NET 8 (SYSLIB0051).
         |> Array.filter (fun m ->
             m.GetParameters() |> Array.forall (fun p -> p.ParameterType.FullName <> "System.Runtime.Serialization.SerializationInfo"))
@@ -338,41 +419,67 @@ let generate (glossary: Glossary) (asmName: string) (typeName: string) =
                 (memberPrefix adder.IsStatic) (csType e.EventHandlerType) (translate e.Name)
                 (receiver adder.IsStatic) e.Name (receiver adder.IsStatic) e.Name)
 
+    // Generic methods keep their type parameter names (TValue, ...) and repeat the constraints;
+    // overrides inherit constraints, so they are only written on the translated method.
+    let typeParameters (m: MethodInfo) =
+        let args = m.GetGenericArguments()
+        if args.Length = 0 then "" else "<" + (args |> Array.map (fun a -> a.Name) |> String.concat ", ") + ">"
+    let constraints (m: MethodInfo) =
+        m.GetGenericArguments()
+        |> Array.choose (fun a ->
+            let attrs = a.GenericParameterAttributes
+            let isStruct = attrs.HasFlag GenericParameterAttributes.NotNullableValueTypeConstraint
+            let items =
+                [ if attrs.HasFlag GenericParameterAttributes.ReferenceTypeConstraint then "class"
+                  if isStruct then "struct"
+                  for c in a.GetGenericParameterConstraints() do
+                      if c.FullName <> "System.ValueType" then bclType c
+                  if attrs.HasFlag GenericParameterAttributes.DefaultConstructorConstraint && not isStruct then "new()" ]
+            if items.IsEmpty then None else Some (sprintf " where %s : %s" a.Name (String.concat ", " items)))
+        |> String.concat ""
+    let isExtension (m: MethodInfo) =
+        isStatic && m.GetCustomAttributesData() |> Seq.exists (fun a -> a.AttributeType.FullName = "System.Runtime.CompilerServices.ExtensionAttribute")
+
     for m in methods |> Array.filter (fun m -> m.IsSpecialName || not (inheritsUnchanged m.IsStatic m.Name)) do
         if not m.IsSpecialName then
-            if m.IsGenericMethodDefinition then
-                eprintfn "warning: skipped generic method '%s'" m.Name
-            else
                 checkConcrete m
                 let ps = m.GetParameters()
-                let decl = ps |> Array.map (paramDecl entries) |> String.concat ", "
+                let decl =
+                    (if isExtension m then "this " else "")
+                    + (ps |> Array.map (paramDecl entries) |> String.concat ", ")
                 let call = ps |> Array.map (paramCall entries) |> String.concat ", "
                 let ret = csType m.ReturnType
-                let invoke = sprintf "%s.%s(%s)" (receiver m.IsStatic) m.Name call
+                let generic = typeParameters m
+                let invoke = sprintf "%s.%s%s(%s)" (receiver m.IsStatic) m.Name generic call
                 let translated = translate m.Name
                 // A virtual method becomes virtual under its translated name, and the original is overridden
                 // to call it, so overriding either name in a derived class changes the behavior seen through both.
                 let overridable = m.IsVirtual && not m.IsFinal && translated <> m.Name
                 let prefix = if overridable then "public virtual" else memberPrefix m.IsStatic
-                members.Add(sprintf "%s %s %s(%s) => %s;" prefix ret translated decl (toWrapper m.ReturnType invoke))
+                members.Add(sprintf "%s %s %s%s(%s)%s => %s;" prefix ret translated generic decl (constraints m) (toWrapper m.ReturnType invoke))
                 if overridable then
                     let origDecl =
                         ps
                         |> Array.map (fun p -> sprintf "%s%s%s %s" (if isParams p then "params " else "") (modifier p) (bclType p.ParameterType) p.Name)
                         |> String.concat ", "
                     let origCall = ps |> Array.map (fun p -> modifier p + toWrapper p.ParameterType p.Name) |> String.concat ", "
-                    let forward = sprintf "this.%s(%s)" translated origCall
-                    members.Add(sprintf "public override %s %s(%s) => %s;" (bclType m.ReturnType) m.Name origDecl (toBcl m.ReturnType forward))
+                    let forward = sprintf "this.%s%s(%s)" translated generic origCall
+                    members.Add(sprintf "public override %s %s%s(%s) => %s;" (bclType m.ReturnType) m.Name generic origDecl (toBcl m.ReturnType forward))
 
     for e in nestedEnums do members.Add(enumDecl entries e)
 
-    let baseClause = if t.IsEnum || isStatic then "" else sprintf " : %s" (bclType t)
+    // A wrapper whose translated name equals the BCL name (e.g. JsonAttribute) would derive from itself.
+    let baseClause =
+        if t.IsEnum || isStatic then ""
+        elif className = t.Name then sprintf " : global::%s" src
+        else sprintf " : %s" (bclType t)
 
+    let enumBody = if t.IsEnum then enumDecl entries t else ""
     let usingBlock = usings |> Seq.sort |> Seq.map (sprintf "using %s;") |> String.concat "\n"
     let text =
         if t.IsEnum then
             let header = if usingBlock = "" then "" else usingBlock + "\n\n"
-            sprintf "%snamespace %s;\n\n%s\n" header ns (enumDecl entries t)
+            sprintf "%snamespace %s;\n\n%s\n" header ns enumBody
         else
             let body = members |> Seq.map indent |> String.concat "\n"
             let kind = if isStatic then "public static class" elif t.IsAbstract then "public abstract class" else "public class"

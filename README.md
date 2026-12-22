@@ -33,8 +33,32 @@ dotnet run --project tools/translate -- System.ComponentModel.Annotations System
 dotnet run --project tools/translate -- System.ComponentModel.Annotations System.ComponentModel.DataAnnotations.Schema.InversePropertyAttribute uk
 dotnet run --project tools/translate -- System.ComponentModel.Annotations System.ComponentModel.DataAnnotations.Schema.NotMappedAttribute uk
 dotnet run --project tools/translate -- System.ComponentModel.Annotations System.ComponentModel.DataAnnotations.Schema.TableAttribute uk
+dotnet run --project tools/translate -- System.Text.Json System.Text.Json.JsonCommentHandling uk
+dotnet run --project tools/translate -- System.Text.Json System.Text.Json.JsonSerializerDefaults uk
+dotnet run --project tools/translate -- System.Text.Json System.Text.Json.JsonTokenType uk
+dotnet run --project tools/translate -- System.Text.Json System.Text.Json.JsonValueKind uk
+dotnet run --project tools/translate -- System.Text.Json System.Text.Json.Serialization.JsonIgnoreCondition uk
+dotnet run --project tools/translate -- System.Text.Json System.Text.Json.Serialization.JsonKnownNamingPolicy uk
+dotnet run --project tools/translate -- System.Text.Json System.Text.Json.Serialization.JsonNumberHandling uk
+dotnet run --project tools/translate -- System.Text.Json System.Text.Json.Serialization.JsonObjectCreationHandling uk
+dotnet run --project tools/translate -- System.Text.Json System.Text.Json.Serialization.JsonSourceGenerationMode uk
+dotnet run --project tools/translate -- System.Text.Json System.Text.Json.Serialization.JsonUnknownDerivedTypeHandling uk
+dotnet run --project tools/translate -- System.Text.Json System.Text.Json.Serialization.JsonUnknownTypeHandling uk
+dotnet run --project tools/translate -- System.Text.Json System.Text.Json.Serialization.JsonUnmappedMemberHandling uk
+dotnet run --project tools/translate -- System.Text.Json System.Text.Json.Serialization.Metadata.JsonTypeInfoKind uk
+dotnet run --project tools/translate -- System.Text.Json System.Text.Json.JsonSerializer uk
+dotnet run --project tools/translate -- System.Text.Json System.Text.Json.JsonException uk
+dotnet run --project tools/translate -- System.Text.Json System.Text.Json.Serialization.JsonAttribute uk
+dotnet run --project tools/translate -- System.Text.Json System.Text.Json.Serialization.JsonConverterAttribute uk
+dotnet run --project tools/translate -- System.Text.Json System.Text.Json.Serialization.JsonDerivedTypeAttribute uk
+dotnet run --project tools/translate -- System.Text.Json System.Text.Json.Serialization.JsonStringEnumConverter uk
+dotnet run --project tools/translate -- System.Text.Json System.Text.Json.Serialization.JsonUnmappedMemberHandlingAttribute uk
+dotnet run --project tools/translate -- System.Text.Json System.Text.Json.Serialization.Metadata.DefaultJsonTypeInfoResolver uk
+dotnet run --project tools/translate -- System.Text.Json System.Text.Json.Serialization.Metadata.JsonPolymorphismOptions uk
+dotnet run --project tools/translate -- System.Text.Json System.Text.Json.Serialization.Metadata.JsonTypeInfoResolver uk
 dotnet build .\Українська\Система.СередаВиконування\
 dotnet build .\Українська\Система.КомпонентнаМодель.Аннотації\
+dotnet build .\Українська\Система.Текст.Джсон\
 ```
 
 ## Validate translation script

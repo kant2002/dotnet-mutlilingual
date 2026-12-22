@@ -330,4 +330,111 @@
     <entry src="help link" translation="ПосиланняНаДовідку" />
 
     <entry src="target site" translation="ЦільовийМетод" />
+    <entry src="serializer" translation="Серіалізатор" />
+    <entry src="json" translation="Джсон" />
+    <entry src="serialize to document" translation="СеріалізуватиДоДокументу" />
+    <entry src="serialize to element" translation="СеріалізуватиДоЕлементу" />
+    <entry src="serialize to node" translation="СеріалізуватиДоВузла" />
+    <entry src="serialize to utf 8 bytes" translation="СеріалізуватиДоUtf8Байтів" />
+    <entry src="json type info" translation="ІнформаціяПроТипДжсон" />
+    <entry src="json type info kind" translation="ДжсонВидІнформаціїПроТип" />
+    <entry src="json type info resolver" translation="ДжсонРозвязувачІнформаціїПроТип" />
+    <entry src="serialization" translation="Серіалізація" />
+    <entry src="serialize" translation="Серіалізувати" />
+    <entry src="deserialize" translation="Десеріалізувати" />
+    <entry src="fail serialization" translation="ПровалитиСеріалізацію" />
+    <entry src="metadata" translation="Метадані" />
+    <entry src="nodes" translation="Вузли" />
+    <entry src="node" translation="Вузол" />
+    <entry src="document" translation="Документ" />
+    <entry src="element" translation="Елемент" />
+    <entry src="array" translation="Масив" />
+    <entry src="object" translation="Обєкт" />
+    <entry src="string" translation="Рядок" />
+    <entry src="number" translation="Число" />
+    <entry src="true" translation="Істина" />
+    <entry src="false" translation="Хибність" />
+    <entry src="null" translation="Нуль" />
+    <entry src="undefined" translation="Невизначений" />
+    <entry src="comment" translation="Коментар" />
+    <entry src="comment handling" translation="ОбробкаКоментарів" />
+    <entry src="start object" translation="ПочатокОбєкта" />
+    <entry src="end object" translation="КінецьОбєкта" />
+    <entry src="start array" translation="ПочатокМасиву" />
+    <entry src="end array" translation="КінецьМасиву" />
+    <entry src="property name" translation="ІмяВластивості" />
+    <entry src="token" translation="Токен" />
+    <entry src="token type" translation="ТипТокена" />
+    <entry src="kind" translation="Вид" />
+    <entry src="value kind" translation="ВидЗначення" />
+    <entry src="allow" translation="Дозволити" />
+    <entry src="disallow" translation="Заборонити" />
+    <entry src="skip" translation="Пропустити" />
+    <entry src="always" translation="Завжди" />
+    <entry src="never" translation="Ніколи" />
+    <entry src="when writing default" translation="ПриЗаписіЗначенняЗаЗамовчуванням" />
+    <entry src="when writing null" translation="ПриЗаписіНуля" />
+    <entry src="ignore condition" translation="УмоваІгнорування" />
+    <entry src="default" translation="Стандартний" />
+    <entry src="serializer defaults" translation="СтандартніЗначенняСеріалізатора" />
+    <entry src="general" translation="Загальні" />
+    <entry src="web" translation="Веб" />
+    <entry src="naming" translation="Іменування" />
+    <entry src="naming policy" translation="ПолітикаІменування" />
+    <entry src="known naming policy" translation="ВідомаПолітикаІменування" />
+    <entry src="unspecified" translation="НеВказано" />
+    <entry src="camel case" translation="ВерблюжийРегістр" />
+    <entry src="snake case lower" translation="ЗміїнийРегістрМалими" />
+    <entry src="snake case upper" translation="ЗміїнийРегістрВеликими" />
+    <entry src="kebab case lower" translation="ШашличнийРегістрМалими" />
+    <entry src="kebab case upper" translation="ШашличнийРегістрВеликими" />
+    <entry src="number handling" translation="ОбробкаЧисел" />
+    <entry src="strict" translation="Суворо" />
+    <entry src="allow reading from string" translation="ДозволитиЧитанняЗРядка" />
+    <entry src="write as string" translation="ЗаписуватиЯкРядок" />
+    <entry src="allow named floating point literals" translation="ДозволитиІменованіЛітералиЗПлаваючоюКомою" />
+    <entry src="allow integer values" translation="ДозволитиЦілочисельніЗначення" />
+    <entry src="object creation handling" translation="ОбробкаСтворенняОбєкта" />
+    <entry src="populate" translation="Заповнити" />
+    <entry src="source generation mode" translation="РежимГенераціїКоду" />
+    <entry src="unknown derived type handling" translation="ОбробкаНевідомогоПохідногоТипу" />
+    <entry src="fall back to base type" translation="ВідкатитисяДоБазовогоТипу" />
+    <entry src="fall back to nearest ancestor" translation="ВідкатитисяДоНайближчогоПредка" />
+    <entry src="unknown type handling" translation="ОбробкаНевідомогоТипу" />
+    <entry src="unmapped member handling" translation="ОбробкаНезіставленихЧленів" />
+    <entry src="type info" translation="ІнформаціяПроТип" />
+    <entry src="get type info" translation="ОтриматиІнформаціюПроТип" />
+    <entry src="type info kind" translation="ВидІнформаціїПроТип" />
+    <entry src="type info resolver" translation="РозвязувачІнформаціїПроТип" />
+    <entry src="resolver" translation="Розвязувач" />
+    <entry src="resolvers" translation="Розвязувачі" />
+    <entry src="combine" translation="Обєднати" />
+    <entry src="modifier" translation="Модифікатор" />
+    <entry src="modifiers" translation="Модифікатори" />
+    <entry src="with added modifier" translation="ЗДоданимМодифікатором" />
+    <entry src="enumerable" translation="Перелічуване" />
+    <entry src="dictionary" translation="Словник" />
+    <entry src="polymorphism" translation="Поліморфізм" />
+    <entry src="polymorphism options" translation="ПараметриПоліморфізму" />
+    <entry src="derived type" translation="ПохіднийТип" />
+    <entry src="derived types" translation="ПохідніТипи" />
+    <entry src="type discriminator" translation="ДискримінаторТипу" />
+    <entry src="type discriminator property name" translation="ІмяВластивостіДискримінатораТипу" />
+    <entry src="ignore unrecognized type discriminators" translation="ІгноруватиНерозпізнаніДискримінаториТипу" />
+    <entry src="converter" translation="Конвертер" />
+    <entry src="converter type" translation="ТипКонвертера" />
+    <entry src="create converter" translation="СтворитиКонвертер" />
+    <entry src="can convert" translation="МожеПеретворити" />
+    <entry src="type to convert" translation="ТипДляПеретворення" />
+    <entry src="string enum converter" translation="КонвертерПерелікуВРядок" />
+    <entry src="line number" translation="НомерРядка" />
+    <entry src="byte position in line" translation="ПозиціяБайтаВРядку" />
+    <entry src="is reflection enabled by default" translation="РефлексіяУвімкненаЗаЗамовчуванням" />
+    <entry src="async" translation="Асинхронно" />
+    <entry src="deserialize async enumerable" translation="ДесеріалізуватиАсинхроннуПослідовність" />
+    <entry src="cancellation token" translation="ТокенСкасування" />
+    <entry src="context" translation="Контекст" />
+    <entry src="reader" translation="Читач" />
+    <entry src="writer" translation="Писач" />
+    <entry src="return type" translation="ТипРезультату" />
 </glossary>

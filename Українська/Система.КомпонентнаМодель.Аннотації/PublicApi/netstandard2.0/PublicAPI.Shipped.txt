@@ -470,3 +470,5 @@ virtual Система.КомпонентнаМодель.АннотаціїДа
 Система.КомпонентнаМодель.АннотаціїДаних.ТипДанихAttribute.ТипРесурсуПовідомленняПроПомилку.get -> System.Type
 Система.КомпонентнаМодель.АннотаціїДаних.ТипДанихAttribute.ТипРесурсуПовідомленняПроПомилку.set -> void
 Система.КомпонентнаМодель.АннотаціїДаних.ФорматВідображенняAttribute.ІдТипу.get -> object
+Система.КомпонентнаМодель.АннотаціїДаних.ІОбєктЩоВалідується
+Система.КомпонентнаМодель.АннотаціїДаних.ІОбєктЩоВалідується.Валідувати(System.ComponentModel.DataAnnotations.ValidationContext контекстВалідації) -> System.Collections.Generic.IEnumerable<System.ComponentModel.DataAnnotations.ValidationResult>

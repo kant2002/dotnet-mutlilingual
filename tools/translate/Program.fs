@@ -1,4 +1,5 @@
-// Generates a translated wrapper for a public static or public non-sealed .NET class, or a translated public enum.
+// Generates a translated wrapper for a public static or public non-sealed .NET class or a public interface,
+// or a translated public enum.
 // Usage: dotnet run --project tools/translate -- <assemblyName> <fullTypeName> <language>
 // Example: dotnet run --project tools/translate -- System.Console System.Console uk
 // The glossary is read from tools/glossary/<language>.xml. Its `folder` attribute names
@@ -7,6 +8,7 @@
 // inside its wrapper, and a request for a nested enum generates its declaring class.
 // A non-sealed class is wrapped by a derived class, so its instance members call through `base`.
 // Members inherited from parent classes (up to, but not including, System.Object) are translated too.
+// An interface is wrapped by a derived interface, which implements the original members with the translated ones.
 
 open System
 open System.Collections.Generic
@@ -312,11 +314,11 @@ let generate (glossary: Glossary) (asmName: string) (typeName: string) =
         else requested
     let isStatic = t.IsAbstract && t.IsSealed
     if t.IsEnum && not t.IsPublic then failwithf "'%s' is not a public enum" typeName
-    if not t.IsEnum && not (t.IsPublic && (isStatic || (t.IsClass && not t.IsSealed))) then
-        failwithf "'%s' is not a public static class, public enum or public non-sealed class" typeName
+    if not t.IsEnum && not (t.IsPublic && (isStatic || t.IsInterface || (t.IsClass && not t.IsSealed))) then
+        failwithf "'%s' is not a public static class, public enum, public interface or public non-sealed class" typeName
     if t.IsGenericTypeDefinition then failwithf "'%s' is a generic type, which is not supported" typeName
     if isHidden t then failwithf "'%s' is obsolete or hidden from IntelliSense, so it is not translated" typeName
-    if not t.IsEnum && not isStatic then
+    if not t.IsEnum && not isStatic && not t.IsInterface then
         let accessible (c: ConstructorInfo) = c.IsPublic || c.IsFamily || c.IsFamilyOrAssembly
         if not (t.GetConstructors(BindingFlags.Public ||| BindingFlags.NonPublic ||| BindingFlags.Instance) |> Array.exists accessible) then
             failwithf "'%s' has no public or protected constructor, so it cannot be derived from" typeName
@@ -332,6 +334,8 @@ let generate (glossary: Glossary) (asmName: string) (typeName: string) =
     let className =
         if isAttribute t.BaseType && t.Name.EndsWith "Attribute" && t.Name <> "Attribute" then
             translate (t.Name.Substring(0, t.Name.Length - "Attribute".Length)) + "Attribute"
+        // The "I" prefix is a glossary word of its own, whatever letters follow it (e.g. IUIService).
+        elif t.IsInterface && Regex.IsMatch(t.Name, "^I[A-Z]") then translate "I" + translate (t.Name.Substring 1)
         else translate t.Name
     let ctors = if isStatic then [||] else t.GetConstructors(BindingFlags.Public ||| BindingFlags.Instance) |> Array.filter (isHidden >> not)
     let members = ResizeArray<string>()
@@ -340,10 +344,10 @@ let generate (glossary: Glossary) (asmName: string) (typeName: string) =
 
     // Members come from the class and its parent classes up to System.Object. A parent member is
     // skipped when a more derived class declares one with the same signature (an override or `new`).
-    // Static members are taken only from the class itself.
+    // Static members are taken only from the class itself. An interface has its parent interfaces instead.
     let hierarchy =
         let rec up (x: Type) = if isNull x || x.FullName = "System.Object" then [] else x :: up x.BaseType
-        if t.IsEnum then [] elif isStatic then [ t ] else up t
+        if t.IsEnum then [] elif isStatic then [ t ] elif t.IsInterface then t :: List.ofArray (t.GetInterfaces()) else up t
     let declared (x: Type) =
         BindingFlags.Public ||| BindingFlags.Instance ||| BindingFlags.DeclaredOnly
         ||| (if obj.ReferenceEquals(x, t) then BindingFlags.Static else BindingFlags.Default)
@@ -382,8 +386,12 @@ let generate (glossary: Glossary) (asmName: string) (typeName: string) =
     let memberPrefix (isStaticMember: bool) = if isStaticMember then "public static" else "public"
     let receiver (isStaticMember: bool) = if isStaticMember then src else "base"
     let checkConcrete (m: MethodInfo) =
-        if not (isNull m) && m.IsAbstract then
+        if not (isNull m) && m.IsAbstract && not t.IsInterface then
             failwithf "'%s' has abstract member '%s', which is not supported" typeName m.Name
+    // An interface wrapper declares the translated members and implements the original ones with them, so a class
+    // implements only the translated names and is still recognized by the BCL.
+    let bridges = ResizeArray<string>()
+    let original (m: MemberInfo) = sprintf "%s.%s" (bclType m.DeclaringType) m.Name
     // A derived wrapper already inherits members whose name stays the same after translation
     // (e.g. HResult); redeclaring them would only hide the inherited member.
     let inheritsUnchanged (isStaticMember: bool) (name: string) = not isStatic && not isStaticMember && translate name = name
@@ -406,7 +414,19 @@ let generate (glossary: Glossary) (asmName: string) (typeName: string) =
         let hasSet = not (isNull setMethod)
         let getter = toWrapper p.PropertyType target
         let setter = sprintf "%s = %s;" target (toBcl p.PropertyType "value")
-        if hasGet && hasSet then members.Add(sprintf "%s { get => %s; set => %s }" decl getter setter)
+        if t.IsInterface then
+            let translated = "this." + translate p.Name
+            let accessors (getter: string) (setter: string) =
+                [ if hasGet then yield getter
+                  if hasSet then yield setter ]
+                |> String.concat " "
+            members.Add(sprintf "%s %s { %s }" (csType p.PropertyType) (translate p.Name) (accessors "get;" "set;"))
+            bridges.Add(
+                sprintf "%s %s { %s }" (bclType p.PropertyType) (original p)
+                    (accessors
+                        (sprintf "get => %s;" (toBcl p.PropertyType translated))
+                        (sprintf "set => %s = %s;" translated (toWrapper p.PropertyType "value"))))
+        elif hasGet && hasSet then members.Add(sprintf "%s { get => %s; set => %s }" decl getter setter)
         elif hasGet then members.Add(sprintf "%s => %s;" decl getter)
         elif hasSet then members.Add(sprintf "%s { set => %s }" decl setter)
 
@@ -414,10 +434,15 @@ let generate (glossary: Glossary) (asmName: string) (typeName: string) =
         checkConcrete e.AddMethod
         checkConcrete e.RemoveMethod
         let adder = if isNull e.AddMethod then e.RemoveMethod else e.AddMethod
-        members.Add(
-            sprintf "%s event %s %s\n{\n    add { %s.%s += value; }\n    remove { %s.%s -= value; }\n}"
-                (memberPrefix adder.IsStatic) (csType e.EventHandlerType) (translate e.Name)
-                (receiver adder.IsStatic) e.Name (receiver adder.IsStatic) e.Name)
+        let accessors (target: string) = sprintf "{\n    add { %s += value; }\n    remove { %s -= value; }\n}" target target
+        if t.IsInterface then
+            members.Add(sprintf "event %s %s;" (csType e.EventHandlerType) (translate e.Name))
+            bridges.Add(sprintf "event %s %s\n%s" (bclType e.EventHandlerType) (original e) (accessors ("this." + translate e.Name)))
+        else
+            members.Add(
+                sprintf "%s event %s %s\n%s"
+                    (memberPrefix adder.IsStatic) (csType e.EventHandlerType) (translate e.Name)
+                    (accessors (sprintf "%s.%s" (receiver adder.IsStatic) e.Name)))
 
     // Generic methods keep their type parameter names (TValue, ...) and repeat the constraints;
     // overrides inherit constraints, so they are only written on the translated method.
@@ -456,7 +481,8 @@ let generate (glossary: Glossary) (asmName: string) (typeName: string) =
                 // to call it, so overriding either name in a derived class changes the behavior seen through both.
                 let overridable = m.IsVirtual && not m.IsFinal && translated <> m.Name
                 let prefix = if overridable then "public virtual" else memberPrefix m.IsStatic
-                members.Add(sprintf "%s %s %s%s(%s)%s => %s;" prefix ret translated generic decl (constraints m) (toWrapper m.ReturnType invoke))
+                if t.IsInterface then members.Add(sprintf "%s %s%s(%s)%s;" ret translated generic decl (constraints m))
+                else members.Add(sprintf "%s %s %s%s(%s)%s => %s;" prefix ret translated generic decl (constraints m) (toWrapper m.ReturnType invoke))
                 if overridable then
                     let origDecl =
                         ps
@@ -464,7 +490,10 @@ let generate (glossary: Glossary) (asmName: string) (typeName: string) =
                         |> String.concat ", "
                     let origCall = ps |> Array.map (fun p -> modifier p + toWrapper p.ParameterType p.Name) |> String.concat ", "
                     let forward = sprintf "this.%s%s(%s)" translated generic origCall
-                    members.Add(sprintf "public override %s %s%s(%s) => %s;" (bclType m.ReturnType) m.Name generic origDecl (toBcl m.ReturnType forward))
+                    let implementation (name: string) =
+                        sprintf "%s %s%s(%s) => %s;" (bclType m.ReturnType) name generic origDecl (toBcl m.ReturnType forward)
+                    if t.IsInterface then bridges.Add(implementation (original m))
+                    else members.Add("public override " + implementation m.Name)
 
     for e in nestedEnums do members.Add(enumDecl entries e)
 
@@ -481,8 +510,16 @@ let generate (glossary: Glossary) (asmName: string) (typeName: string) =
             let header = if usingBlock = "" then "" else usingBlock + "\n\n"
             sprintf "%snamespace %s;\n\n%s\n" header ns enumBody
         else
-            let body = members |> Seq.map indent |> String.concat "\n"
-            let kind = if isStatic then "public static class" elif t.IsAbstract then "public abstract class" else "public class"
+            let lines (items: string seq) = items |> Seq.map indent |> String.concat "\n"
+            let body =
+                if bridges.Count = 0 then lines members
+                else
+                    // netstandard2.0 has no default interface methods, so there a class implements both names.
+                    sprintf "%s\n\n#if NETCOREAPP3_0_OR_GREATER\n%s\n#endif" (lines members) (lines bridges)
+            let kind =
+                if isStatic then "public static class"
+                elif t.IsInterface then "public interface"
+                elif t.IsAbstract then "public abstract class" else "public class"
             sprintf "%s\n\nnamespace %s;\n\n%s %s%s\n{\n%s\n}\n" usingBlock ns kind className baseClause body
 
     Directory.CreateDirectory folder |> ignore

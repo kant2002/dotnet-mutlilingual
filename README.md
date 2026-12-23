@@ -23,8 +23,11 @@ The source assembly and the types to translate are set in the `.csproj` of each 
 </PropertyGroup>
 <ItemGroup>
   <TranslatedType Include="System.Console" />
+  <TranslatedType Include="System.Some.SealedType" Ignore="true" />
 </ItemGroup>
 ```
+
+Public types which are not translated are recorded with `Ignore="true"` and skipped during generation.
 
 The language is `uk` by default, use `-p:TranslationLanguage=<language>` to change it.
 

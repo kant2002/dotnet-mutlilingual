@@ -437,4 +437,10 @@
     <entry src="reader" translation="Читач" />
     <entry src="writer" translation="Писач" />
     <entry src="return type" translation="ТипРезультату" />
+    <entry src="i" translation="І" />
+    <entry src="validatable object" translation="ОбєктЩоВалідується" />
+    <entry src="on deserialized" translation="ПісляДесеріалізації" />
+    <entry src="on deserializing" translation="ПередДесеріалізацією" />
+    <entry src="on serialized" translation="ПісляСеріалізації" />
+    <entry src="on serializing" translation="ПередСеріалізацією" />
 </glossary>

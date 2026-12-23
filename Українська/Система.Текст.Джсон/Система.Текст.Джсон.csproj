@@ -41,6 +41,69 @@
     <TranslatedType Include="System.Text.Json.Serialization.Metadata.DefaultJsonTypeInfoResolver" />
     <TranslatedType Include="System.Text.Json.Serialization.Metadata.JsonPolymorphismOptions" />
     <TranslatedType Include="System.Text.Json.Serialization.Metadata.JsonTypeInfoResolver" />
+    <TranslatedType Include="System.Text.Json.Serialization.IJsonOnDeserialized" />
+    <TranslatedType Include="System.Text.Json.Serialization.IJsonOnDeserializing" />
+    <TranslatedType Include="System.Text.Json.Serialization.IJsonOnSerialized" />
+    <TranslatedType Include="System.Text.Json.Serialization.IJsonOnSerializing" />
+    <TranslatedType Include="System.Text.Json.Serialization.Metadata.IJsonTypeInfoResolver" />
+  </ItemGroup>
+
+  <!-- Public types which are not translated -->
+  <ItemGroup>
+    <!-- Sealed classes cannot be derived from -->
+    <TranslatedType Include="System.Text.Json.JsonDocument" Ignore="true" />
+    <TranslatedType Include="System.Text.Json.JsonSerializerOptions" Ignore="true" />
+    <TranslatedType Include="System.Text.Json.Nodes.JsonArray" Ignore="true" />
+    <TranslatedType Include="System.Text.Json.Nodes.JsonObject" Ignore="true" />
+    <TranslatedType Include="System.Text.Json.Serialization.JsonConstructorAttribute" Ignore="true" />
+    <TranslatedType Include="System.Text.Json.Serialization.JsonExtensionDataAttribute" Ignore="true" />
+    <TranslatedType Include="System.Text.Json.Serialization.JsonIgnoreAttribute" Ignore="true" />
+    <TranslatedType Include="System.Text.Json.Serialization.JsonIncludeAttribute" Ignore="true" />
+    <TranslatedType Include="System.Text.Json.Serialization.JsonNumberHandlingAttribute" Ignore="true" />
+    <TranslatedType Include="System.Text.Json.Serialization.JsonObjectCreationHandlingAttribute" Ignore="true" />
+    <TranslatedType Include="System.Text.Json.Serialization.JsonPolymorphicAttribute" Ignore="true" />
+    <TranslatedType Include="System.Text.Json.Serialization.JsonPropertyNameAttribute" Ignore="true" />
+    <TranslatedType Include="System.Text.Json.Serialization.JsonPropertyOrderAttribute" Ignore="true" />
+    <TranslatedType Include="System.Text.Json.Serialization.JsonRequiredAttribute" Ignore="true" />
+    <TranslatedType Include="System.Text.Json.Serialization.JsonSerializableAttribute" Ignore="true" />
+    <TranslatedType Include="System.Text.Json.Serialization.JsonSourceGenerationOptionsAttribute" Ignore="true" />
+    <TranslatedType Include="System.Text.Json.Serialization.Metadata.JsonParameterInfoValues" Ignore="true" />
+    <TranslatedType Include="System.Text.Json.Utf8JsonWriter" Ignore="true" />
+    <!-- Abstract classes with abstract members or without an accessible constructor -->
+    <TranslatedType Include="System.Text.Json.JsonNamingPolicy" Ignore="true" />
+    <TranslatedType Include="System.Text.Json.Nodes.JsonNode" Ignore="true" />
+    <TranslatedType Include="System.Text.Json.Nodes.JsonValue" Ignore="true" />
+    <TranslatedType Include="System.Text.Json.Serialization.JsonConverter" Ignore="true" />
+    <TranslatedType Include="System.Text.Json.Serialization.JsonConverterFactory" Ignore="true" />
+    <TranslatedType Include="System.Text.Json.Serialization.JsonSerializerContext" Ignore="true" />
+    <TranslatedType Include="System.Text.Json.Serialization.Metadata.JsonPropertyInfo" Ignore="true" />
+    <TranslatedType Include="System.Text.Json.Serialization.Metadata.JsonTypeInfo" Ignore="true" />
+    <TranslatedType Include="System.Text.Json.Serialization.ReferenceHandler" Ignore="true" />
+    <TranslatedType Include="System.Text.Json.Serialization.ReferenceResolver" Ignore="true" />
+    <!-- Generic types -->
+    <TranslatedType Include="System.Text.Json.Serialization.JsonConverter`1" Ignore="true" />
+    <TranslatedType Include="System.Text.Json.Serialization.JsonNumberEnumConverter`1" Ignore="true" />
+    <TranslatedType Include="System.Text.Json.Serialization.JsonStringEnumConverter`1" Ignore="true" />
+    <TranslatedType Include="System.Text.Json.Serialization.Metadata.JsonCollectionInfoValues`1" Ignore="true" />
+    <TranslatedType Include="System.Text.Json.Serialization.Metadata.JsonObjectInfoValues`1" Ignore="true" />
+    <TranslatedType Include="System.Text.Json.Serialization.Metadata.JsonPropertyInfoValues`1" Ignore="true" />
+    <TranslatedType Include="System.Text.Json.Serialization.Metadata.JsonTypeInfo`1" Ignore="true" />
+    <TranslatedType Include="System.Text.Json.Serialization.ReferenceHandler`1" Ignore="true" />
+    <!-- Structs -->
+    <TranslatedType Include="System.Text.Json.JsonDocumentOptions" Ignore="true" />
+    <TranslatedType Include="System.Text.Json.JsonElement" Ignore="true" />
+    <TranslatedType Include="System.Text.Json.JsonElement+ArrayEnumerator" Ignore="true" />
+    <TranslatedType Include="System.Text.Json.JsonElement+ObjectEnumerator" Ignore="true" />
+    <TranslatedType Include="System.Text.Json.JsonEncodedText" Ignore="true" />
+    <TranslatedType Include="System.Text.Json.JsonProperty" Ignore="true" />
+    <TranslatedType Include="System.Text.Json.JsonReaderOptions" Ignore="true" />
+    <TranslatedType Include="System.Text.Json.JsonReaderState" Ignore="true" />
+    <TranslatedType Include="System.Text.Json.JsonWriterOptions" Ignore="true" />
+    <TranslatedType Include="System.Text.Json.Nodes.JsonNodeOptions" Ignore="true" />
+    <TranslatedType Include="System.Text.Json.Serialization.Metadata.JsonDerivedType" Ignore="true" />
+    <TranslatedType Include="System.Text.Json.Utf8JsonReader" Ignore="true" />
+    <!-- Hidden from IntelliSense (source generator infrastructure) -->
+    <TranslatedType Include="System.Text.Json.Serialization.Metadata.JsonMetadataServices" Ignore="true" />
   </ItemGroup>
 
 </Project>

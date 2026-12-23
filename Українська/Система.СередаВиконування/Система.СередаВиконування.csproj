@@ -7,9 +7,16 @@
     <PackageReadmeFile>README.md</PackageReadmeFile>
     <PackageLicenseExpression>MIT</PackageLicenseExpression>
     <PackageId>Ukrainian.System.Runtime</PackageId>
+    <TranslationAssemblyName>netstandard</TranslationAssemblyName>
   </PropertyGroup>
   <ItemGroup>
     <None Include="README.md" Pack="true" PackagePath="\" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <TranslatedType Include="System.Environment" />
+    <TranslatedType Include="System.Console" />
+    <TranslatedType Include="System.IO.File" />
   </ItemGroup>
 
 </Project>

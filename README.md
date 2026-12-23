@@ -3,62 +3,35 @@ Multilingual wrappers for the .NET Base class library
 
 ## Regenerate
 
+Regenerate all translated files:
+
 ```
-dotnet run --project tools/translate -- netstandard System.Environment uk
+dotnet build Mutlilingual.slnx -t:GenerateAllFiles
+```
+
+Regenerate the files of one project:
+
+```
+dotnet build .\Українська\Система.Текст.Джсон\ -t:GenerateAllFiles
+```
+
+The source assembly and the types to translate are set in the `.csproj` of each project. List an enum before the classes that use it.
+
+```xml
+<PropertyGroup>
+  <TranslationAssemblyName>netstandard</TranslationAssemblyName>
+</PropertyGroup>
+<ItemGroup>
+  <TranslatedType Include="System.Console" />
+</ItemGroup>
+```
+
+The language is `uk` by default, use `-p:TranslationLanguage=<language>` to change it.
+
+Translate a single type:
+
+```
 dotnet run --project tools/translate -- netstandard System.Console uk
-dotnet run --project tools/translate -- netstandard System.Environment uk
-dotnet run --project tools/translate -- netstandard System.IO.File uk
-dotnet run --project tools/translate -- System.ComponentModel.Annotations System.ComponentModel.DataAnnotations.DataType uk
-dotnet run --project tools/translate -- System.ComponentModel.Annotations System.ComponentModel.DataAnnotations.Validator uk
-dotnet run --project tools/translate -- System.ComponentModel.Annotations System.ComponentModel.DataAnnotations.CompareAttribute uk
-dotnet run --project tools/translate -- System.ComponentModel.Annotations System.ComponentModel.DataAnnotations.DataTypeAttribute uk
-dotnet run --project tools/translate -- System.ComponentModel.Annotations System.ComponentModel.DataAnnotations.DisplayColumnAttribute uk
-dotnet run --project tools/translate -- System.ComponentModel.Annotations System.ComponentModel.DataAnnotations.DisplayFormatAttribute uk
-dotnet run --project tools/translate -- System.ComponentModel.Annotations System.ComponentModel.DataAnnotations.MaxLengthAttribute uk
-dotnet run --project tools/translate -- System.ComponentModel.Annotations System.ComponentModel.DataAnnotations.MinLengthAttribute uk
-dotnet run --project tools/translate -- System.ComponentModel.Annotations System.ComponentModel.DataAnnotations.RangeAttribute uk
-dotnet run --project tools/translate -- System.ComponentModel.Annotations System.ComponentModel.DataAnnotations.RegularExpressionAttribute uk
-dotnet run --project tools/translate -- System.ComponentModel.Annotations System.ComponentModel.DataAnnotations.RequiredAttribute uk
-dotnet run --project tools/translate -- System.ComponentModel.Annotations System.ComponentModel.DataAnnotations.ScaffoldColumnAttribute uk
-dotnet run --project tools/translate -- System.ComponentModel.Annotations System.ComponentModel.DataAnnotations.StringLengthAttribute uk
-dotnet run --project tools/translate -- System.ComponentModel.Annotations System.ComponentModel.DataAnnotations.UIHintAttribute uk
-dotnet run --project tools/translate -- System.ComponentModel.Annotations System.ComponentModel.DataAnnotations.ValidationAttribute uk
-dotnet run --project tools/translate -- System.ComponentModel.Annotations System.ComponentModel.DataAnnotations.ValidationException uk
-dotnet run --project tools/translate -- System.ComponentModel.Annotations System.ComponentModel.DataAnnotations.ValidationResult uk
-dotnet run --project tools/translate -- System.ComponentModel.Annotations System.ComponentModel.DataAnnotations.Schema.DatabaseGeneratedOption uk
-dotnet run --project tools/translate -- System.ComponentModel.Annotations System.ComponentModel.DataAnnotations.Schema.ColumnAttribute uk
-dotnet run --project tools/translate -- System.ComponentModel.Annotations System.ComponentModel.DataAnnotations.Schema.ComplexTypeAttribute uk
-dotnet run --project tools/translate -- System.ComponentModel.Annotations System.ComponentModel.DataAnnotations.Schema.DatabaseGeneratedAttribute uk
-dotnet run --project tools/translate -- System.ComponentModel.Annotations System.ComponentModel.DataAnnotations.Schema.ForeignKeyAttribute uk
-dotnet run --project tools/translate -- System.ComponentModel.Annotations System.ComponentModel.DataAnnotations.Schema.InversePropertyAttribute uk
-dotnet run --project tools/translate -- System.ComponentModel.Annotations System.ComponentModel.DataAnnotations.Schema.NotMappedAttribute uk
-dotnet run --project tools/translate -- System.ComponentModel.Annotations System.ComponentModel.DataAnnotations.Schema.TableAttribute uk
-dotnet run --project tools/translate -- System.Text.Json System.Text.Json.JsonCommentHandling uk
-dotnet run --project tools/translate -- System.Text.Json System.Text.Json.JsonSerializerDefaults uk
-dotnet run --project tools/translate -- System.Text.Json System.Text.Json.JsonTokenType uk
-dotnet run --project tools/translate -- System.Text.Json System.Text.Json.JsonValueKind uk
-dotnet run --project tools/translate -- System.Text.Json System.Text.Json.Serialization.JsonIgnoreCondition uk
-dotnet run --project tools/translate -- System.Text.Json System.Text.Json.Serialization.JsonKnownNamingPolicy uk
-dotnet run --project tools/translate -- System.Text.Json System.Text.Json.Serialization.JsonNumberHandling uk
-dotnet run --project tools/translate -- System.Text.Json System.Text.Json.Serialization.JsonObjectCreationHandling uk
-dotnet run --project tools/translate -- System.Text.Json System.Text.Json.Serialization.JsonSourceGenerationMode uk
-dotnet run --project tools/translate -- System.Text.Json System.Text.Json.Serialization.JsonUnknownDerivedTypeHandling uk
-dotnet run --project tools/translate -- System.Text.Json System.Text.Json.Serialization.JsonUnknownTypeHandling uk
-dotnet run --project tools/translate -- System.Text.Json System.Text.Json.Serialization.JsonUnmappedMemberHandling uk
-dotnet run --project tools/translate -- System.Text.Json System.Text.Json.Serialization.Metadata.JsonTypeInfoKind uk
-dotnet run --project tools/translate -- System.Text.Json System.Text.Json.JsonSerializer uk
-dotnet run --project tools/translate -- System.Text.Json System.Text.Json.JsonException uk
-dotnet run --project tools/translate -- System.Text.Json System.Text.Json.Serialization.JsonAttribute uk
-dotnet run --project tools/translate -- System.Text.Json System.Text.Json.Serialization.JsonConverterAttribute uk
-dotnet run --project tools/translate -- System.Text.Json System.Text.Json.Serialization.JsonDerivedTypeAttribute uk
-dotnet run --project tools/translate -- System.Text.Json System.Text.Json.Serialization.JsonStringEnumConverter uk
-dotnet run --project tools/translate -- System.Text.Json System.Text.Json.Serialization.JsonUnmappedMemberHandlingAttribute uk
-dotnet run --project tools/translate -- System.Text.Json System.Text.Json.Serialization.Metadata.DefaultJsonTypeInfoResolver uk
-dotnet run --project tools/translate -- System.Text.Json System.Text.Json.Serialization.Metadata.JsonPolymorphismOptions uk
-dotnet run --project tools/translate -- System.Text.Json System.Text.Json.Serialization.Metadata.JsonTypeInfoResolver uk
-dotnet build .\Українська\Система.СередаВиконування\
-dotnet build .\Українська\Система.КомпонентнаМодель.Аннотації\
-dotnet build .\Українська\Система.Текст.Джсон\
 ```
 
 ## Validate translation script

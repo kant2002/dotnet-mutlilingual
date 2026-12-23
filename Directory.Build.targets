@@ -1,0 +1,35 @@
+<Project>
+
+  <!--
+    Regenerates the translated files of a project. The project sets the source assembly and lists the types:
+      <TranslationAssemblyName>netstandard</TranslationAssemblyName>
+      <TranslatedType Include="System.Console" />
+    Items are generated in the order they are listed, so list an enum before the classes that use it.
+
+    One project:   dotnet build <project folder> -t:GenerateAllFiles
+    All projects:  dotnet build Mutlilingual.slnx -t:GenerateAllFiles
+  -->
+  <PropertyGroup>
+    <TranslationLanguage Condition="'$(TranslationLanguage)' == ''">uk</TranslationLanguage>
+    <TranslatorProject>$(MSBuildThisFileDirectory)tools\translate\translate.fsproj</TranslatorProject>
+    <TranslatorHost>$(DOTNET_HOST_PATH)</TranslatorHost>
+    <TranslatorHost Condition="'$(TranslatorHost)' == ''">dotnet</TranslatorHost>
+  </PropertyGroup>
+
+  <!-- The MSBuild task builds the translator once, even when several projects are regenerated in parallel. -->
+  <Target Name="BuildTranslator" Condition="'@(TranslatedType)' != ''">
+    <Error Condition="'$(TranslationAssemblyName)' == ''"
+           Text="Set the TranslationAssemblyName property to the assembly that contains the TranslatedType items." />
+    <MSBuild Projects="$(TranslatorProject)" Targets="Restore" Properties="TranslatorRestore=true" RemoveProperties="TargetFramework;TranslationLanguage" />
+    <MSBuild Projects="$(TranslatorProject)" Targets="Build" RemoveProperties="TargetFramework;TranslationLanguage">
+      <Output TaskParameter="TargetOutputs" PropertyName="TranslatorPath" />
+    </MSBuild>
+  </Target>
+
+  <Target Name="GenerateAllFiles" DependsOnTargets="BuildTranslator">
+    <Exec Condition="'@(TranslatedType)' != ''"
+          Command="&quot;$(TranslatorHost)&quot; &quot;$(TranslatorPath)&quot; $(TranslationAssemblyName) %(TranslatedType.Identity) $(TranslationLanguage)"
+          WorkingDirectory="$(MSBuildThisFileDirectory)" />
+  </Target>
+
+</Project>

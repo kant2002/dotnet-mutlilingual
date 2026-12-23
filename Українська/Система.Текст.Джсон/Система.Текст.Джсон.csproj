@@ -7,6 +7,7 @@
     <PackageReadmeFile>README.md</PackageReadmeFile>
     <PackageLicenseExpression>MIT</PackageLicenseExpression>
     <PackageId>Ukrainian.System.Text.Json</PackageId>
+    <TranslationAssemblyName>System.Text.Json</TranslationAssemblyName>
   </PropertyGroup>
   <ItemGroup>
     <None Include="README.md" Pack="true" PackagePath="\"/>
@@ -14,6 +15,32 @@
 
   <ItemGroup>
     <PackageReference Include="System.Text.Json" Version="8.0.6" Condition="'$(TargetFramework)' == 'netstandard2.0'" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <TranslatedType Include="System.Text.Json.JsonCommentHandling" />
+    <TranslatedType Include="System.Text.Json.JsonSerializerDefaults" />
+    <TranslatedType Include="System.Text.Json.JsonTokenType" />
+    <TranslatedType Include="System.Text.Json.JsonValueKind" />
+    <TranslatedType Include="System.Text.Json.Serialization.JsonIgnoreCondition" />
+    <TranslatedType Include="System.Text.Json.Serialization.JsonKnownNamingPolicy" />
+    <TranslatedType Include="System.Text.Json.Serialization.JsonNumberHandling" />
+    <TranslatedType Include="System.Text.Json.Serialization.JsonObjectCreationHandling" />
+    <TranslatedType Include="System.Text.Json.Serialization.JsonSourceGenerationMode" />
+    <TranslatedType Include="System.Text.Json.Serialization.JsonUnknownDerivedTypeHandling" />
+    <TranslatedType Include="System.Text.Json.Serialization.JsonUnknownTypeHandling" />
+    <TranslatedType Include="System.Text.Json.Serialization.JsonUnmappedMemberHandling" />
+    <TranslatedType Include="System.Text.Json.Serialization.Metadata.JsonTypeInfoKind" />
+    <TranslatedType Include="System.Text.Json.JsonSerializer" />
+    <TranslatedType Include="System.Text.Json.JsonException" />
+    <TranslatedType Include="System.Text.Json.Serialization.JsonAttribute" />
+    <TranslatedType Include="System.Text.Json.Serialization.JsonConverterAttribute" />
+    <TranslatedType Include="System.Text.Json.Serialization.JsonDerivedTypeAttribute" />
+    <TranslatedType Include="System.Text.Json.Serialization.JsonStringEnumConverter" />
+    <TranslatedType Include="System.Text.Json.Serialization.JsonUnmappedMemberHandlingAttribute" />
+    <TranslatedType Include="System.Text.Json.Serialization.Metadata.DefaultJsonTypeInfoResolver" />
+    <TranslatedType Include="System.Text.Json.Serialization.Metadata.JsonPolymorphismOptions" />
+    <TranslatedType Include="System.Text.Json.Serialization.Metadata.JsonTypeInfoResolver" />
   </ItemGroup>
 
 </Project>

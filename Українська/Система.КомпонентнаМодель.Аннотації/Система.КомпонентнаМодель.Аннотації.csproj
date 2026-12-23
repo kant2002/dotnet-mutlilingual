@@ -7,6 +7,7 @@
     <PackageReadmeFile>README.md</PackageReadmeFile>
     <PackageLicenseExpression>MIT</PackageLicenseExpression>
     <PackageId>Ukrainian.System.ComponentModel.Annotations</PackageId>
+    <TranslationAssemblyName>System.ComponentModel.Annotations</TranslationAssemblyName>
   </PropertyGroup>
   <ItemGroup>
     <None Include="README.md" Pack="true" PackagePath="\"/>
@@ -14,6 +15,34 @@
 
   <ItemGroup>
     <PackageReference Include="System.ComponentModel.Annotations" Version="5.0.0" Condition="'$(TargetFramework)' == 'netstandard2.0'" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <TranslatedType Include="System.ComponentModel.DataAnnotations.DataType" />
+    <TranslatedType Include="System.ComponentModel.DataAnnotations.Validator" />
+    <TranslatedType Include="System.ComponentModel.DataAnnotations.CompareAttribute" />
+    <TranslatedType Include="System.ComponentModel.DataAnnotations.DataTypeAttribute" />
+    <TranslatedType Include="System.ComponentModel.DataAnnotations.DisplayColumnAttribute" />
+    <TranslatedType Include="System.ComponentModel.DataAnnotations.DisplayFormatAttribute" />
+    <TranslatedType Include="System.ComponentModel.DataAnnotations.MaxLengthAttribute" />
+    <TranslatedType Include="System.ComponentModel.DataAnnotations.MinLengthAttribute" />
+    <TranslatedType Include="System.ComponentModel.DataAnnotations.RangeAttribute" />
+    <TranslatedType Include="System.ComponentModel.DataAnnotations.RegularExpressionAttribute" />
+    <TranslatedType Include="System.ComponentModel.DataAnnotations.RequiredAttribute" />
+    <TranslatedType Include="System.ComponentModel.DataAnnotations.ScaffoldColumnAttribute" />
+    <TranslatedType Include="System.ComponentModel.DataAnnotations.StringLengthAttribute" />
+    <TranslatedType Include="System.ComponentModel.DataAnnotations.UIHintAttribute" />
+    <TranslatedType Include="System.ComponentModel.DataAnnotations.ValidationAttribute" />
+    <TranslatedType Include="System.ComponentModel.DataAnnotations.ValidationException" />
+    <TranslatedType Include="System.ComponentModel.DataAnnotations.ValidationResult" />
+    <TranslatedType Include="System.ComponentModel.DataAnnotations.Schema.DatabaseGeneratedOption" />
+    <TranslatedType Include="System.ComponentModel.DataAnnotations.Schema.ColumnAttribute" />
+    <TranslatedType Include="System.ComponentModel.DataAnnotations.Schema.ComplexTypeAttribute" />
+    <TranslatedType Include="System.ComponentModel.DataAnnotations.Schema.DatabaseGeneratedAttribute" />
+    <TranslatedType Include="System.ComponentModel.DataAnnotations.Schema.ForeignKeyAttribute" />
+    <TranslatedType Include="System.ComponentModel.DataAnnotations.Schema.InversePropertyAttribute" />
+    <TranslatedType Include="System.ComponentModel.DataAnnotations.Schema.NotMappedAttribute" />
+    <TranslatedType Include="System.ComponentModel.DataAnnotations.Schema.TableAttribute" />
   </ItemGroup>
 
 </Project>

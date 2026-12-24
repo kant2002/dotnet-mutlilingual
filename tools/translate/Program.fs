@@ -9,6 +9,7 @@
 // A non-sealed class is wrapped by a derived class, so its instance members call through `base`.
 // Members inherited from parent classes (up to, but not including, System.Object) are translated too.
 // An interface is wrapped by a derived interface, which implements the original members with the translated ones.
+// A sealed class is wrapped by a class which holds the original instance and converts implicitly to and from it.
 
 open System
 open System.Collections.Generic
@@ -73,7 +74,10 @@ let isNumber (word: string) = Regex.IsMatch(word, "^[0-9]+$")
 
 // Words and phrases kept in their source form on purpose (technical terms). They are copied without a
 // glossary entry and without a warning. Phrases use the same lowercase space-separated form as glossary keys.
-let untranslatedWords = set [ "windows"; "utc"; "h result"; "utf 8" ]
+let untranslatedWords = set [ "windows"; "utc"; "h result"; "utf 8"; "base 64" ]
+
+// Off while only checking whether a type has a translation.
+let mutable reportMissingWords = true
 
 // Numbers are never translated: a number is copied as-is, but may be part of a multi-word glossary key.
 let translateWords (glossary: Map<string, string>) (name: string) =
@@ -93,7 +97,7 @@ let translateWords (glossary: Map<string, string>) (name: string) =
             | Some (n, t) when n > 1 || not (isNumber words.[i]) -> go (i + n) (t :: acc)
             | _ when isNumber words.[i] || untranslatedWords.Contains(words.[i].ToLowerInvariant()) -> go (i + 1) (words.[i] :: acc)
             | _ ->
-                eprintfn "warning: no glossary entry for '%s' (in '%s')" words.[i] name
+                if reportMissingWords then eprintfn "warning: no glossary entry for '%s' (in '%s')" words.[i] name
                 go (i + 1) (words.[i] :: acc)
     go 0 [] |> String.concat ""
 
@@ -111,13 +115,17 @@ let addUsing (t: Type) =
 // Public enums used under their translated names, keyed by BCL full name, with their translated names.
 let translatedEnums = Dictionary<string, string>()
 
-// Translated enum names are used only in by-value positions. Arrays, generics and ref
+// Sealed classes used under the names of their wrappers, keyed by BCL full name.
+let translatedWrappers = Dictionary<string, string>()
+
+// Translated enum and wrapper names are used only in by-value positions. Arrays, generics and ref
 // parameters keep BCL types because no conversion is generated for them.
 // FullName is null for generic parameters and types built from them (e.g. JsonTypeInfo<TValue>).
 let fullName (t: Type) = if isNull t.FullName then "" else t.FullName
 
 let rec csTypeAs (wrapper: bool) (t: Type) : string =
     if wrapper && translatedEnums.ContainsKey(fullName t) then translatedEnums.[t.FullName]
+    elif wrapper && translatedWrappers.ContainsKey(fullName t) then translatedWrappers.[t.FullName]
     elif t.IsGenericParameter then t.Name
     elif t.IsByRef then csTypeAs false (t.GetElementType())
     elif t.IsArray then csTypeAs false (t.GetElementType()) + "[]"
@@ -135,15 +143,18 @@ let rec csTypeAs (wrapper: bool) (t: Type) : string =
 let csType = csTypeAs true
 let bclType = csTypeAs false
 
-// Converts between a BCL enum value and its translated enum through the underlying integer type.
+// Converts between a BCL enum value and its translated enum through the underlying integer type,
+// and between a sealed instance and its wrapper through the conversion operators of the wrapper.
 let toWrapper (t: Type) (expr: string) =
     if translatedEnums.ContainsKey(fullName t) then
         sprintf "(%s)(%s)(%s)" translatedEnums.[t.FullName] (bclType (t.GetEnumUnderlyingType())) expr
+    elif translatedWrappers.ContainsKey(fullName t) then sprintf "(%s)(%s)" translatedWrappers.[t.FullName] expr
     else expr
 
 let toBcl (t: Type) (expr: string) =
     if translatedEnums.ContainsKey(fullName t) then
         sprintf "(%s)(%s)(%s)" (bclType t) (bclType (t.GetEnumUnderlyingType())) expr
+    elif translatedWrappers.ContainsKey(fullName t) then sprintf "(%s)(%s)" (bclType t) expr
     else expr
 
 let modifier (p: ParameterInfo) =
@@ -189,12 +200,20 @@ let defaultValue (p: ParameterInfo) =
     | Some l -> " = " + l
     | None -> ""
 
-let paramDecl (glossary: Map<string, string>) (p: ParameterInfo) =
+let paramName (glossary: Map<string, string>) (p: ParameterInfo) = decapitalize (translateWords glossary p.Name)
+
+let paramDeclAs (typeName: string) (glossary: Map<string, string>) (p: ParameterInfo) =
     let pars = if isParams p then "params " else ""
-    sprintf "%s%s%s %s%s" pars (modifier p) (csType p.ParameterType) (decapitalize (translateWords glossary p.Name)) (defaultValue p)
+    sprintf "%s%s%s %s%s" pars (modifier p) typeName (paramName glossary p) (defaultValue p)
+
+let paramDecl (glossary: Map<string, string>) (p: ParameterInfo) = paramDeclAs (csType p.ParameterType) glossary p
 
 let paramCall (glossary: Map<string, string>) (p: ParameterInfo) =
-    sprintf "%s%s" (modifier p) (toBcl p.ParameterType (decapitalize (translateWords glossary p.Name)))
+    sprintf "%s%s" (modifier p) (toBcl p.ParameterType (paramName glossary p))
+
+// The declaration of a parameter with its original name and type.
+let originalParamDecl (p: ParameterInfo) =
+    sprintf "%s%s%s %s" (if isParams p then "params " else "") (modifier p) (bclType p.ParameterType) p.Name
 
 let indent (text: string) =
     text.Split('\n') |> Array.map (fun l -> if l = "" then l else "    " + l) |> String.concat "\n"
@@ -283,17 +302,59 @@ let targetOf (glossary: Glossary) (asmName: string) (t: Type) =
     let folder = Path.Combine(Array.append [| repoRoot; glossary.Folder; translateAssembly glossary.Entries outAsm |] folderParts)
     folder, ns
 
-// A public enum referenced by a by-value signature is used under its translated name only when
-// its translated file already exists. Enums without a translation keep their BCL names.
-let registerGeneratedEnums (glossary: Glossary) (asmName: string) (wrapperNs: string) (types: Type seq) =
-    for e in types |> Seq.filter (fun e -> e.IsEnum && e.IsPublic && not e.IsNested) do
-        let folder, ns = targetOf glossary asmName e
-        let translated = translateName glossary.Entries e.Name
-        if File.Exists(Path.Combine(folder, translated + ".cs")) then
-            translatedEnums.[e.FullName] <- translated
+let rec isAttribute (t: Type) = not (isNull t) && (t.FullName = "System.Attribute" || isAttribute t.BaseType)
+
+let classNameOf (translate: string -> string) (t: Type) =
+    // C# and F# let an attribute be applied without its "Attribute" suffix, which only works
+    // when the suffix stays in Latin, so only the part before it is translated.
+    if isAttribute t.BaseType && t.Name.EndsWith "Attribute" && t.Name <> "Attribute" then
+        translate (t.Name.Substring(0, t.Name.Length - "Attribute".Length)) + "Attribute"
+    // The "I" prefix is a glossary word of its own, whatever letters follow it (e.g. IUIService).
+    elif t.IsInterface && Regex.IsMatch(t.Name, "^I[A-Z]") then translate "I" + translate (t.Name.Substring 1)
+    else translate t.Name
+
+// Types generated by the current run, by BCL full name.
+let requestedTypes = HashSet<string>()
+
+// The translated name and namespace of a type, when it is generated by this run or its file already exists.
+let findTranslation (glossary: Glossary) (asmName: string) (t: Type) =
+    let reported = reportMissingWords
+    reportMissingWords <- false
+    try
+        let folder, ns = targetOf glossary asmName t
+        let translated = classNameOf (translateName glossary.Entries) t
+        if requestedTypes.Contains t.FullName || File.Exists(Path.Combine(folder, translated + ".cs")) then Some (translated, ns)
+        else None
+    finally
+        reportMissingWords <- reported
+
+let isSealedClass (t: Type) =
+    t.IsClass && t.IsSealed && not t.IsAbstract && not t.HasElementType
+    && not (isNull t.BaseType) && t.BaseType.FullName <> "System.MulticastDelegate"
+
+// Sealed classes whose instances are exchanged for wrappers in signatures.
+let hasWrapper (asm: Assembly) (t: Type) =
+    isSealedClass t && t.IsPublic && not t.IsGenericType && not (isAttribute t)
+    && not (primitives.ContainsKey(fullName t)) && t.Assembly = asm
+
+// Public enums and sealed classes referenced by a by-value signature are used under their translated
+// names only when they are translated. Other types keep their BCL names.
+let registerTranslatedTypes (glossary: Glossary) (asmName: string) (wrapperNs: string) (asm: Assembly) (types: Type seq) =
+    for t in types do
+        let names =
+            if t.IsEnum && t.IsPublic && not t.IsNested then Some translatedEnums
+            elif hasWrapper asm t then Some translatedWrappers
+            else None
+        match names |> Option.bind (fun names -> findTranslation glossary asmName t |> Option.map (fun found -> names, found)) with
+        | Some (names, (translated, ns)) ->
+            names.[t.FullName] <- translated
             if ns <> wrapperNs then usings.Add ns |> ignore
+        | None -> ()
 
 let generate (glossary: Glossary) (asmName: string) (typeName: string) =
+    usings.Clear()
+    translatedEnums.Clear()
+    translatedWrappers.Clear()
     let entries = glossary.Entries
     let translate =
         let cache = Dictionary<string, string>()
@@ -313,12 +374,25 @@ let generate (glossary: Glossary) (asmName: string) (typeName: string) =
             requested.DeclaringType
         else requested
     let isStatic = t.IsAbstract && t.IsSealed
+    let isSealed = isSealedClass t
+    // A sealed attribute is wrapped by an attribute with the same base class, so it is still found through that class.
+    // Any other sealed class is wrapped by a plain class.
+    let isSealedAttribute = isSealed && isAttribute t
+    let isComposed = isSealed && not isSealedAttribute
     if t.IsEnum && not t.IsPublic then failwithf "'%s' is not a public enum" typeName
-    if not t.IsEnum && not (t.IsPublic && (isStatic || t.IsInterface || (t.IsClass && not t.IsSealed))) then
-        failwithf "'%s' is not a public static class, public enum, public interface or public non-sealed class" typeName
+    if not t.IsEnum && not (t.IsPublic && (isStatic || t.IsInterface || isSealed || (t.IsClass && not t.IsSealed))) then
+        failwithf "'%s' is not a public class, enum or interface" typeName
     if t.IsGenericTypeDefinition then failwithf "'%s' is a generic type, which is not supported" typeName
     if isHidden t then failwithf "'%s' is obsolete or hidden from IntelliSense, so it is not translated" typeName
-    if not t.IsEnum && not isStatic && not t.IsInterface then
+    if isSealedAttribute then
+        let rec hasVirtualMembers (b: Type) =
+            b.FullName <> "System.Attribute"
+            && (b.GetMethods(BindingFlags.Public ||| BindingFlags.NonPublic ||| BindingFlags.Instance ||| BindingFlags.DeclaredOnly)
+                |> Array.exists (fun m -> m.IsVirtual && not m.IsFinal)
+                || hasVirtualMembers b.BaseType)
+        if not (hasVirtualMembers t.BaseType) then
+            failwithf "'%s' is a sealed attribute which is recognized by its exact type, so a wrapper would have no effect" typeName
+    if not t.IsEnum && not isStatic && not t.IsInterface && not isSealed then
         let accessible (c: ConstructorInfo) = c.IsPublic || c.IsFamily || c.IsFamilyOrAssembly
         if not (t.GetConstructors(BindingFlags.Public ||| BindingFlags.NonPublic ||| BindingFlags.Instance) |> Array.exists accessible) then
             failwithf "'%s' has no public or protected constructor, so it cannot be derived from" typeName
@@ -328,15 +402,7 @@ let generate (glossary: Glossary) (asmName: string) (typeName: string) =
 
     let src = t.FullName.Replace('+', '.')
     let folder, ns = targetOf glossary asmName t
-    // C# and F# let an attribute be applied without its "Attribute" suffix, which only works
-    // when the suffix stays in Latin, so only the part before it is translated.
-    let rec isAttribute (b: Type) = not (isNull b) && (b.FullName = "System.Attribute" || isAttribute b.BaseType)
-    let className =
-        if isAttribute t.BaseType && t.Name.EndsWith "Attribute" && t.Name <> "Attribute" then
-            translate (t.Name.Substring(0, t.Name.Length - "Attribute".Length)) + "Attribute"
-        // The "I" prefix is a glossary word of its own, whatever letters follow it (e.g. IUIService).
-        elif t.IsInterface && Regex.IsMatch(t.Name, "^I[A-Z]") then translate "I" + translate (t.Name.Substring 1)
-        else translate t.Name
+    let className = classNameOf translate t
     let ctors = if isStatic then [||] else t.GetConstructors(BindingFlags.Public ||| BindingFlags.Instance) |> Array.filter (isHidden >> not)
     let members = ResizeArray<string>()
     let nestedEnums = t.GetNestedTypes(BindingFlags.Public) |> Array.filter (fun n -> n.IsEnum)
@@ -358,14 +424,13 @@ let generate (glossary: Glossary) (asmName: string) (typeName: string) =
         [| for x in hierarchy do
                for m in get x do
                    if seen.Add(key m) then yield m |]
-    let properties =
+    let indexers, properties =
         collect (fun x -> x.GetProperties(declared x)) (fun p -> signatureKey p.Name 0 (p.GetIndexParameters()))
         |> Array.filter (isHidden >> not)
-        |> Array.filter (fun p ->
-            if p.GetIndexParameters().Length > 0 then
-                eprintfn "warning: skipped indexer '%s'" p.Name
-                false
-            else true)
+        |> Array.partition (fun p -> p.GetIndexParameters().Length > 0)
+    // A derived wrapper inherits the indexers.
+    if not isComposed then
+        for p in indexers do eprintfn "warning: skipped indexer '%s'" p.Name
     let events = collect (fun x -> x.GetEvents(declared x)) (fun e -> e.Name) |> Array.filter (isHidden >> not)
     let methods =
         collect (fun x -> x.GetMethods(declared x)) (fun m -> signatureKey m.Name (m.GetGenericArguments().Length) (m.GetParameters()))
@@ -378,13 +443,35 @@ let generate (glossary: Glossary) (asmName: string) (typeName: string) =
         let signature =
             Seq.concat [
                 properties |> Seq.map (fun p -> p.PropertyType)
+                indexers |> Seq.collect (fun p -> Seq.append [ p.PropertyType ] (p.GetIndexParameters() |> Seq.map (fun i -> i.ParameterType)))
                 methods |> Seq.collect (fun m -> Seq.append [ m.ReturnType ] (m.GetParameters() |> Seq.map (fun p -> p.ParameterType)))
                 ctors |> Seq.collect (fun c -> c.GetParameters() |> Seq.map (fun p -> p.ParameterType))
             ]
-        registerGeneratedEnums glossary asmName ns signature
+        registerTranslatedTypes glossary asmName ns t.Assembly signature
+
+    // Every translated sealed class of the assembly, for members which accept values of any type.
+    let wrappers =
+        lazy
+            (t.Assembly.GetExportedTypes()
+             |> Array.filter (fun w -> hasWrapper t.Assembly w && (findTranslation glossary asmName w).IsSome)
+             |> Array.sortBy (fun w -> w.FullName))
+    let useWrapper (w: Type) = registerTranslatedTypes glossary asmName ns t.Assembly [ w ]
 
     let memberPrefix (isStaticMember: bool) = if isStaticMember then "public static" else "public"
-    let receiver (isStaticMember: bool) = if isStaticMember then src else "base"
+    let overridesObject (m: MethodInfo) =
+        match m.Name, m.GetParameters() with
+        | "Equals", [| p |] -> p.ParameterType.FullName = "System.Object"
+        | ("GetHashCode" | "ToString"), [||] -> true
+        | _ -> false
+    let isDeclaredHere (m: MethodInfo) = m.DeclaringType.FullName = t.FullName
+    let isOverridden (m: MethodInfo) = m.IsVirtual && not m.IsFinal && m.DeclaringType.FullName <> "System.Attribute"
+    // The object which implements a member. The wrapper of a sealed attribute keeps the writable state of its
+    // base class itself, because the BCL reads it there, and leaves the behavior to the original.
+    let receiver (m: MethodInfo) (isReadOnly: bool) =
+        if m.IsStatic then src
+        elif isComposed then (if overridesObject m then "this" else "this.original")
+        elif isSealedAttribute && m.DeclaringType.FullName <> "System.Attribute" && (isReadOnly || isDeclaredHere m || isOverridden m) then "this.Original"
+        else "base"
     let checkConcrete (m: MethodInfo) =
         if not (isNull m) && m.IsAbstract && not t.IsInterface then
             failwithf "'%s' has abstract member '%s', which is not supported" typeName m.Name
@@ -394,32 +481,99 @@ let generate (glossary: Glossary) (asmName: string) (typeName: string) =
     let original (m: MemberInfo) = sprintf "%s.%s" (bclType m.DeclaringType) m.Name
     // A derived wrapper already inherits members whose name stays the same after translation
     // (e.g. HResult); redeclaring them would only hide the inherited member.
-    let inheritsUnchanged (isStaticMember: bool) (name: string) = not isStatic && not isStaticMember && translate name = name
+    let inheritsUnchanged (m: MethodInfo) (name: string) =
+        not isStatic && not m.IsStatic && not isComposed && translate name = name
+        && not (isSealedAttribute && (isDeclaredHere m || isOverridden m))
+    // Prefix of a member whose name is not translated, but which the wrapper of a sealed attribute still has to forward.
+    let unchangedPrefix (m: MethodInfo) (name: string) =
+        if isSealedAttribute && isOverridden m && translate name = name then "public override" else memberPrefix m.IsStatic
+
+    let originalType = if not isSealed then "" elif className = t.Name then "global::" + src else bclType t
+    let valueName = if isSealed then decapitalize (translate "value") else ""
+    if isSealed then
+        members.Add(sprintf "private readonly %s original;" originalType)
+        if isComposed then members.Add(sprintf "private %s(%s original) { this.original = original; }" className originalType)
+        else
+            // The base class gets its constructor arguments from the properties of the original with the same name.
+            let argument (p: ParameterInfo) =
+                properties
+                |> Array.tryFind (fun q ->
+                    q.Name.Equals(p.Name, StringComparison.OrdinalIgnoreCase) && q.PropertyType = p.ParameterType && not (isNull (q.GetGetMethod())))
+                |> Option.map (fun q -> "original." + q.Name)
+            let baseArguments =
+                t.BaseType.GetConstructors(BindingFlags.Public ||| BindingFlags.NonPublic ||| BindingFlags.Instance)
+                |> Array.filter (fun c -> c.IsPublic || c.IsFamily || c.IsFamilyOrAssembly)
+                |> Array.sortBy (fun c -> c.GetParameters().Length)
+                |> Array.tryPick (fun c ->
+                    let arguments = c.GetParameters() |> Array.map argument
+                    if arguments |> Array.forall Option.isSome then Some (arguments |> Array.map Option.get) else None)
+            match baseArguments with
+            | None -> failwithf "'%s' has no base class constructor which can be called with the properties of the original" typeName
+            | Some arguments ->
+                members.Add(sprintf "private %s(%s original) : base(%s) { this.original = original; }" className originalType (String.concat ", " arguments))
+            let state =
+                properties
+                |> Array.filter (fun p ->
+                    let setter = p.GetSetMethod()
+                    not (isNull setter) && not setter.IsStatic && not (isNull (p.GetGetMethod())) && not p.PropertyType.IsValueType
+                    && not (isDeclaredHere setter) && not (isOverridden setter))
+                |> Array.map (fun p ->
+                    sprintf "if (base.%s != null && !object.Equals(this.original.%s, base.%s)) this.original.%s = base.%s;" p.Name p.Name p.Name p.Name p.Name)
+            let copies = Array.append state [| "return this.original;" |] |> String.concat "\n"
+            members.Add(sprintf "private %s Original\n{\n    get\n    {\n%s\n    }\n}" originalType (indent (indent copies)))
 
     for c in ctors do
         let ps = c.GetParameters()
         let decl = ps |> Array.map (paramDecl entries) |> String.concat ", "
         let call = ps |> Array.map (paramCall entries) |> String.concat ", "
-        members.Add(sprintf "public %s(%s) : base(%s) { }" className decl call)
+        if isSealed then members.Add(sprintf "public %s(%s) : this(new %s(%s)) { }" className decl originalType call)
+        else members.Add(sprintf "public %s(%s) : base(%s) { }" className decl call)
 
-    for p in properties |> Array.filter (fun p -> not (inheritsUnchanged ((if isNull (p.GetGetMethod()) then p.GetSetMethod() else p.GetGetMethod()).IsStatic) p.Name)) do
+    if isComposed then
+        members.Add(
+            sprintf "public static implicit operator %s(%s %s) => %s is null ? null : new %s(%s);"
+                className originalType valueName valueName className valueName)
+    if isSealed then
+        members.Add(
+            sprintf "public static implicit operator %s(%s %s) => %s?.%s;"
+                originalType className valueName valueName (if isComposed then "original" else "Original"))
+    if isComposed then
+        for p in indexers do
+            let ps = p.GetIndexParameters()
+            let target = sprintf "this.original[%s]" (ps |> Array.map (paramCall entries) |> String.concat ", ")
+            let accessors =
+                [ if not (isNull (p.GetGetMethod())) then yield sprintf "get => %s;" (toWrapper p.PropertyType target)
+                  if not (isNull (p.GetSetMethod())) then yield sprintf "set => %s = %s;" target (toBcl p.PropertyType "value") ]
+            members.Add(
+                sprintf "public %s this[%s] { %s }" (csType p.PropertyType)
+                    (ps |> Array.map (paramDecl entries) |> String.concat ", ") (String.concat " " accessors))
+
+    let propertyAccessor (p: PropertyInfo) = if isNull (p.GetGetMethod()) then p.GetSetMethod() else p.GetGetMethod()
+    for p in properties |> Array.filter (fun p -> not (inheritsUnchanged (propertyAccessor p) p.Name)) do
         let getMethod = p.GetGetMethod()
         let setMethod = p.GetSetMethod()
         checkConcrete getMethod
         checkConcrete setMethod
-        let accessor = if isNull getMethod then setMethod else getMethod
-        let decl = sprintf "%s %s %s" (memberPrefix accessor.IsStatic) (csType p.PropertyType) (translate p.Name)
-        let target = sprintf "%s.%s" (receiver accessor.IsStatic) p.Name
+        let accessor = propertyAccessor p
+        let decl = sprintf "%s %s %s" (unchangedPrefix accessor p.Name) (csType p.PropertyType) (translate p.Name)
+        let target = sprintf "%s.%s" (receiver accessor (isNull setMethod)) p.Name
         let hasGet = not (isNull getMethod)
         let hasSet = not (isNull setMethod)
+        let accessors (getter: string) (setter: string) =
+            [ if hasGet then yield getter
+              if hasSet then yield setter ]
+            |> String.concat " "
+        if isSealedAttribute && isOverridden accessor && translate p.Name <> p.Name then
+            let translated = "this." + translate p.Name
+            members.Add(
+                sprintf "public override %s %s { %s }" (bclType p.PropertyType) p.Name
+                    (accessors
+                        (sprintf "get => %s;" (toBcl p.PropertyType translated))
+                        (sprintf "set => %s = %s;" translated (toWrapper p.PropertyType "value"))))
         let getter = toWrapper p.PropertyType target
         let setter = sprintf "%s = %s;" target (toBcl p.PropertyType "value")
         if t.IsInterface then
             let translated = "this." + translate p.Name
-            let accessors (getter: string) (setter: string) =
-                [ if hasGet then yield getter
-                  if hasSet then yield setter ]
-                |> String.concat " "
             members.Add(sprintf "%s %s { %s }" (csType p.PropertyType) (translate p.Name) (accessors "get;" "set;"))
             bridges.Add(
                 sprintf "%s %s { %s }" (bclType p.PropertyType) (original p)
@@ -430,10 +584,11 @@ let generate (glossary: Glossary) (asmName: string) (typeName: string) =
         elif hasGet then members.Add(sprintf "%s => %s;" decl getter)
         elif hasSet then members.Add(sprintf "%s { set => %s }" decl setter)
 
-    for e in events |> Array.filter (fun e -> not (inheritsUnchanged ((if isNull e.AddMethod then e.RemoveMethod else e.AddMethod).IsStatic) e.Name)) do
+    let eventAccessor (e: EventInfo) = if isNull e.AddMethod then e.RemoveMethod else e.AddMethod
+    for e in events |> Array.filter (fun e -> not (inheritsUnchanged (eventAccessor e) e.Name)) do
         checkConcrete e.AddMethod
         checkConcrete e.RemoveMethod
-        let adder = if isNull e.AddMethod then e.RemoveMethod else e.AddMethod
+        let adder = eventAccessor e
         let accessors (target: string) = sprintf "{\n    add { %s += value; }\n    remove { %s -= value; }\n}" target target
         if t.IsInterface then
             members.Add(sprintf "event %s %s;" (csType e.EventHandlerType) (translate e.Name))
@@ -442,7 +597,7 @@ let generate (glossary: Glossary) (asmName: string) (typeName: string) =
             members.Add(
                 sprintf "%s event %s %s\n%s"
                     (memberPrefix adder.IsStatic) (csType e.EventHandlerType) (translate e.Name)
-                    (accessors (sprintf "%s.%s" (receiver adder.IsStatic) e.Name)))
+                    (accessors (sprintf "%s.%s" (receiver adder false) e.Name)))
 
     // Generic methods keep their type parameter names (TValue, ...) and repeat the constraints;
     // overrides inherit constraints, so they are only written on the translated method.
@@ -465,43 +620,118 @@ let generate (glossary: Glossary) (asmName: string) (typeName: string) =
     let isExtension (m: MethodInfo) =
         isStatic && m.GetCustomAttributesData() |> Seq.exists (fun a -> a.AttributeType.FullName = "System.Runtime.CompilerServices.ExtensionAttribute")
 
-    for m in methods |> Array.filter (fun m -> m.IsSpecialName || not (inheritsUnchanged m.IsStatic m.Name)) do
-        if not m.IsSpecialName then
-                checkConcrete m
-                let ps = m.GetParameters()
-                let decl =
-                    (if isExtension m then "this " else "")
-                    + (ps |> Array.map (paramDecl entries) |> String.concat ", ")
-                let call = ps |> Array.map (paramCall entries) |> String.concat ", "
-                let ret = csType m.ReturnType
-                let generic = typeParameters m
-                let invoke = sprintf "%s.%s%s(%s)" (receiver m.IsStatic) m.Name generic call
-                let translated = translate m.Name
-                // A virtual method becomes virtual under its translated name, and the original is overridden
-                // to call it, so overriding either name in a derived class changes the behavior seen through both.
-                let overridable = m.IsVirtual && not m.IsFinal && translated <> m.Name
-                let prefix = if overridable then "public virtual" else memberPrefix m.IsStatic
-                if t.IsInterface then members.Add(sprintf "%s %s%s(%s)%s;" ret translated generic decl (constraints m))
-                else members.Add(sprintf "%s %s %s%s(%s)%s => %s;" prefix ret translated generic decl (constraints m) (toWrapper m.ReturnType invoke))
-                if overridable then
-                    let origDecl =
-                        ps
-                        |> Array.map (fun p -> sprintf "%s%s%s %s" (if isParams p then "params " else "") (modifier p) (bclType p.ParameterType) p.Name)
-                        |> String.concat ", "
-                    let origCall = ps |> Array.map (fun p -> modifier p + toWrapper p.ParameterType p.Name) |> String.concat ", "
-                    let forward = sprintf "this.%s%s(%s)" translated generic origCall
-                    let implementation (name: string) =
-                        sprintf "%s %s%s(%s) => %s;" (bclType m.ReturnType) name generic origDecl (toBcl m.ReturnType forward)
-                    if t.IsInterface then bridges.Add(implementation (original m))
-                    else members.Add("public override " + implementation m.Name)
+    for m in methods |> Array.filter (fun m -> not m.IsSpecialName && not (inheritsUnchanged m m.Name)) do
+        checkConcrete m
+        let ps = m.GetParameters()
+        let ret = csType m.ReturnType
+        let generic = typeParameters m
+        let invoke (typeArguments: string) (call: string) =
+            toWrapper m.ReturnType (sprintf "%s.%s%s(%s)" (receiver m false) m.Name typeArguments call)
+        let translated = translate m.Name
+        // A virtual method becomes virtual under its translated name, and the original is overridden
+        // to call it, so overriding either name in a derived class changes the behavior seen through both.
+        let overridable = m.IsVirtual && not m.IsFinal && translated <> m.Name && not isComposed
+        let prefix = if overridable && not isSealed then "public virtual" else unchangedPrefix m m.Name
+        let add (decl: string) (body: string) =
+            members.Add(sprintf "%s %s %s%s(%s)%s%s" prefix ret translated generic decl (constraints m) body)
+        let decls = ps |> Array.map (paramDecl entries)
+        let calls = ps |> Array.map (paramCall entries)
+        let join (items: string seq) = String.concat ", " items
+        // A wrapper passed as a value of a type parameter is replaced with its original.
+        let anyValue =
+            match m.GetGenericArguments(), ps |> Array.filter (fun p -> p.ParameterType.ContainsGenericParameters) with
+            | [| a |], [| p |] when p.ParameterType = a && not m.ReturnType.ContainsGenericParameters && not overridable -> Some p
+            | _ -> None
+        if t.IsInterface then members.Add(sprintf "%s %s%s(%s)%s;" ret translated generic (join decls) (constraints m))
+        elif isExtension m then
+            // Conversions do not apply to the receiver of an extension method, so wrappers get their own overloads.
+            add (join (Seq.append [ "this " + paramDeclAs (bclType ps.[0].ParameterType) entries ps.[0] ] decls.[1..]))
+                (sprintf " => %s;" (invoke generic (join (Seq.append [ modifier ps.[0] + paramName entries ps.[0] ] calls.[1..]))))
+            for w in wrappers.Value |> Array.filter (fun w -> ps.[0].ParameterType.IsAssignableFrom w) do
+                useWrapper w
+                add (join (Seq.append [ "this " + paramDeclAs (csType w) entries ps.[0] ] decls.[1..]))
+                    (sprintf " => %s;" (invoke generic (join (Seq.append [ toBcl w (paramName entries ps.[0]) ] calls.[1..]))))
+        elif anyValue.IsSome && wrappers.Value.Length > 0 then
+            let isVoid = m.ReturnType.FullName = "System.Void"
+            let statement (expr: string) = (if isVoid then "" else "return ") + expr + ";"
+            let cases =
+                wrappers.Value
+                |> Array.mapi (fun i w ->
+                    useWrapper w
+                    let name = sprintf "wrapper%d" (i + 1)
+                    let call = ps |> Array.mapi (fun j p -> if p.Position = anyValue.Value.Position then toBcl w name else calls.[j]) |> join
+                    sprintf "%sif (%s is %s %s) %s" (if i = 0 then "" else "else ") (paramName entries anyValue.Value) (csType w) name
+                        (statement (invoke (sprintf "<%s>" (bclType w)) call)))
+            let body = Array.append cases [| "else " + statement (invoke generic (join calls)) |] |> String.concat "\n"
+            add (join decls) (sprintf "\n{\n%s\n}" (indent body))
+        else add (join decls) (sprintf " => %s;" (invoke generic (join calls)))
+        if overridable then
+            let origCall = ps |> Array.map (fun p -> modifier p + toWrapper p.ParameterType p.Name) |> join
+            let forward = sprintf "this.%s%s(%s)" translated generic origCall
+            let implementation (name: string) =
+                sprintf "%s %s%s(%s) => %s;" (bclType m.ReturnType) name generic (ps |> Array.map originalParamDecl |> join) (toBcl m.ReturnType forward)
+            if t.IsInterface then bridges.Add(implementation (original m))
+            else members.Add("public override " + implementation m.Name)
+
+    let validationAttribute = "System.ComponentModel.DataAnnotations.ValidationAttribute"
+    if isSealedAttribute && hierarchy |> List.exists (fun b -> b.FullName = validationAttribute) then
+        // The BCL validates through a protected method, which cannot be called on the original.
+        usings.Add "System.ComponentModel.DataAnnotations" |> ignore
+        members.Add(
+            "protected override ValidationResult IsValid(object value, ValidationContext validationContext) => "
+            + "this.Original.GetValidationResult(value, validationContext);")
+
+    let interfaces = if isComposed then t.GetInterfaces() |> Array.filter (fun i -> i.IsPublic) else [||]
+    if isComposed then
+        let other = decapitalize (translate "obj")
+        members.Add(sprintf "public override bool Equals(object %s) => this.original.Equals(%s is %s wrapper ? wrapper.original : %s);" other other className other)
+        members.Add "public override int GetHashCode() => this.original.GetHashCode();"
+        members.Add "public override string ToString() => this.original.ToString();"
+    for i in interfaces do
+        let name = bclType i
+        let target = sprintf "((%s)this.original)" name
+        for p in i.GetProperties() do
+            let ps = p.GetIndexParameters()
+            let isIndexer = ps.Length > 0
+            let arguments = ps |> Array.map (fun a -> a.Name) |> String.concat ", "
+            let access = if isIndexer then sprintf "%s[%s]" target arguments else sprintf "%s.%s" target p.Name
+            let accessors =
+                [ if not (isNull p.GetMethod) then yield sprintf "get => %s;" access
+                  if not (isNull p.SetMethod) then yield sprintf "set => %s = value;" access ]
+            let memberName = if isIndexer then sprintf "this[%s]" (ps |> Array.map originalParamDecl |> String.concat ", ") else p.Name
+            members.Add(sprintf "%s %s.%s { %s }" (bclType p.PropertyType) name memberName (String.concat " " accessors))
+        for e in i.GetEvents() do
+            members.Add(
+                sprintf "event %s %s.%s { add { %s.%s += value; } remove { %s.%s -= value; } }"
+                    (bclType e.EventHandlerType) name e.Name target e.Name target e.Name)
+        for m in i.GetMethods() |> Array.filter (fun m -> not m.IsSpecialName) do
+            let ps = m.GetParameters()
+            members.Add(
+                sprintf "%s %s.%s%s(%s) => %s.%s%s(%s);" (bclType m.ReturnType) name m.Name (typeParameters m)
+                    (ps |> Array.map originalParamDecl |> String.concat ", ") target m.Name (typeParameters m)
+                    (ps |> Array.map (fun p -> modifier p + p.Name) |> String.concat ", "))
 
     for e in nestedEnums do members.Add(enumDecl entries e)
 
     // A wrapper whose translated name equals the BCL name (e.g. JsonAttribute) would derive from itself.
     let baseClause =
         if t.IsEnum || isStatic then ""
+        elif isComposed then
+            if interfaces.Length = 0 then "" else " : " + (interfaces |> Array.map bclType |> String.concat ", ")
+        elif isSealedAttribute then sprintf " : %s" (bclType t.BaseType)
         elif className = t.Name then sprintf " : global::%s" src
         else sprintf " : %s" (bclType t)
+
+    // The base class may allow other targets than the sealed attribute.
+    let attributeUsage =
+        match t.GetCustomAttributesData() |> Seq.tryFind (fun a -> a.AttributeType.FullName = "System.AttributeUsageAttribute") with
+        | Some usage when isSealedAttribute ->
+            usings.Add "System" |> ignore
+            let targets = enum<AttributeTargets> (Convert.ToInt32 usage.ConstructorArguments.[0].Value)
+            let named = usage.NamedArguments |> Seq.map (fun a -> sprintf ", %s = %s" a.MemberName ((string a.TypedValue.Value).ToLowerInvariant())) |> String.concat ""
+            let names = targets.ToString().Split(", ") |> Array.map (fun n -> "AttributeTargets." + n) |> String.concat " | "
+            sprintf "[AttributeUsage(%s%s)]\n" names named
+        | _ -> ""
 
     let enumBody = if t.IsEnum then enumDecl entries t else ""
     let usingBlock = usings |> Seq.sort |> Seq.map (sprintf "using %s;") |> String.concat "\n"
@@ -519,8 +749,9 @@ let generate (glossary: Glossary) (asmName: string) (typeName: string) =
             let kind =
                 if isStatic then "public static class"
                 elif t.IsInterface then "public interface"
+                elif isSealed then "public sealed class"
                 elif t.IsAbstract then "public abstract class" else "public class"
-            sprintf "%s\n\nnamespace %s;\n\n%s %s%s\n{\n%s\n}\n" usingBlock ns kind className baseClause body
+            sprintf "%s\n\nnamespace %s;\n\n%s%s %s%s\n{\n%s\n}\n" usingBlock ns attributeUsage kind className baseClause body
 
     Directory.CreateDirectory folder |> ignore
     let path = Path.Combine(folder, className + ".cs")
@@ -529,10 +760,12 @@ let generate (glossary: Glossary) (asmName: string) (typeName: string) =
 
 [<EntryPoint>]
 let main argv =
-    match argv with
-    | [| asmName; typeName; language |] ->
-        generate (loadGlossary language) asmName typeName
-        0
-    | _ ->
-        eprintfn "Usage: dotnet run --project tools/translate -- <assemblyName> <fullTypeName> <language>"
+    if argv.Length < 3 then
+        eprintfn "Usage: dotnet run --project tools/translate -- <assemblyName> <fullTypeName>... <language>"
         1
+    else
+        let glossary = loadGlossary argv.[argv.Length - 1]
+        let typeNames = argv.[1 .. argv.Length - 2]
+        for typeName in typeNames do requestedTypes.Add typeName |> ignore
+        for typeName in typeNames do generate glossary argv.[0] typeName
+        0

@@ -44,26 +44,27 @@
     <TranslatedType Include="System.ComponentModel.DataAnnotations.Schema.NotMappedAttribute" />
     <TranslatedType Include="System.ComponentModel.DataAnnotations.Schema.TableAttribute" />
     <TranslatedType Include="System.ComponentModel.DataAnnotations.IValidatableObject" />
+    <TranslatedType Include="System.ComponentModel.DataAnnotations.CreditCardAttribute" />
+    <TranslatedType Include="System.ComponentModel.DataAnnotations.CustomValidationAttribute" />
+    <TranslatedType Include="System.ComponentModel.DataAnnotations.EmailAddressAttribute" />
+    <TranslatedType Include="System.ComponentModel.DataAnnotations.EnumDataTypeAttribute" />
+    <TranslatedType Include="System.ComponentModel.DataAnnotations.FileExtensionsAttribute" />
+    <TranslatedType Include="System.ComponentModel.DataAnnotations.PhoneAttribute" />
+    <TranslatedType Include="System.ComponentModel.DataAnnotations.UrlAttribute" />
+    <TranslatedType Include="System.ComponentModel.DataAnnotations.ValidationContext" />
   </ItemGroup>
 
   <!-- Public types which are not translated -->
   <ItemGroup>
-    <!-- Sealed classes cannot be derived from -->
-    <TranslatedType Include="System.ComponentModel.DataAnnotations.AssociationAttribute" Ignore="true" />
+    <!-- Sealed attributes which are recognized by their exact type, so a wrapper would have no effect -->
     <TranslatedType Include="System.ComponentModel.DataAnnotations.ConcurrencyCheckAttribute" Ignore="true" />
-    <TranslatedType Include="System.ComponentModel.DataAnnotations.CreditCardAttribute" Ignore="true" />
-    <TranslatedType Include="System.ComponentModel.DataAnnotations.CustomValidationAttribute" Ignore="true" />
     <TranslatedType Include="System.ComponentModel.DataAnnotations.DisplayAttribute" Ignore="true" />
     <TranslatedType Include="System.ComponentModel.DataAnnotations.EditableAttribute" Ignore="true" />
-    <TranslatedType Include="System.ComponentModel.DataAnnotations.EmailAddressAttribute" Ignore="true" />
-    <TranslatedType Include="System.ComponentModel.DataAnnotations.EnumDataTypeAttribute" Ignore="true" />
-    <TranslatedType Include="System.ComponentModel.DataAnnotations.FileExtensionsAttribute" Ignore="true" />
-    <TranslatedType Include="System.ComponentModel.DataAnnotations.FilterUIHintAttribute" Ignore="true" />
     <TranslatedType Include="System.ComponentModel.DataAnnotations.KeyAttribute" Ignore="true" />
-    <TranslatedType Include="System.ComponentModel.DataAnnotations.PhoneAttribute" Ignore="true" />
     <TranslatedType Include="System.ComponentModel.DataAnnotations.TimestampAttribute" Ignore="true" />
-    <TranslatedType Include="System.ComponentModel.DataAnnotations.UrlAttribute" Ignore="true" />
-    <TranslatedType Include="System.ComponentModel.DataAnnotations.ValidationContext" Ignore="true" />
+    <!-- Obsolete or hidden from IntelliSense -->
+    <TranslatedType Include="System.ComponentModel.DataAnnotations.AssociationAttribute" Ignore="true" />
+    <TranslatedType Include="System.ComponentModel.DataAnnotations.FilterUIHintAttribute" Ignore="true" />
   </ItemGroup>
 
 </Project>

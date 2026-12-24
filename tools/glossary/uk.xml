@@ -443,4 +443,76 @@
     <entry src="on deserializing" translation="ПередДесеріалізацією" />
     <entry src="on serialized" translation="ПісляСеріалізації" />
     <entry src="on serializing" translation="ПередСеріалізацією" />
+    <entry src="serializer options" translation="ПараметриСеріалізатора" />
+    <entry src="custom validation" translation="ВласнаВалідація" />
+    <entry src="enum" translation="Перелік" />
+    <entry src="enum data type" translation="ТипДанихПереліку" />
+    <entry src="enum type" translation="ТипПереліку" />
+    <entry src="file extensions" translation="РозширенняФайлів" />
+    <entry src="extensions" translation="Розширення" />
+    <entry src="phone" translation="Телефон" />
+    <entry src="add" translation="Додати" />
+    <entry src="allow trailing commas" translation="ДозволитиКінцевіКоми" />
+    <entry src="bytes committed" translation="ЗафіксованіБайти" />
+    <entry src="bytes pending" translation="БайтиВОчікуванні" />
+    <entry src="contains" translation="Містить" />
+    <entry src="contains key" translation="МіститьКлюч" />
+    <entry src="converters" translation="Конвертери" />
+    <entry src="current depth" translation="ПоточнаГлибина" />
+    <entry src="max depth" translation="МаксимальнаГлибина" />
+    <entry src="deep clone" translation="ГлибокоКлонувати" />
+    <entry src="default ignore condition" translation="СтандартнаУмоваІгнорування" />
+    <entry src="defaults" translation="СтандартніЗначення" />
+    <entry src="dictionary key policy" translation="ПолітикаКлючівСловника" />
+    <entry src="display name" translation="ВідображуванеІмя" />
+    <entry src="dispose" translation="Звільнити" />
+    <entry src="encoder" translation="Кодувальник" />
+    <entry src="flush" translation="СкинутиБуфер" />
+    <entry src="get element index" translation="ОтриматиІндексЕлемента" />
+    <entry src="get enumerator" translation="ОтриматиПеречислювач" />
+    <entry src="get values" translation="ОтриматиВсіЗначення" />
+    <entry src="service" translation="Сервіс" />
+    <entry src="service type" translation="ТипСервісу" />
+    <entry src="service provider" translation="ПровайдерСервісів" />
+    <entry src="initialize service provider" translation="ІніціалізуватиПровайдерСервісів" />
+    <entry src="ignore read only fields" translation="ІгноруватиПоляТількиДляЧитання" />
+    <entry src="ignore read only properties" translation="ІгноруватиВластивостіТількиДляЧитання" />
+    <entry src="include fields" translation="ВключатиПоля" />
+    <entry src="index of" translation="ЗнайтиІндекс" />
+    <entry src="insert" translation="Вставити" />
+    <entry src="is read only" translation="ТількиДляЧитання" />
+    <entry src="make read only" translation="ЗробитиТількиДляЧитання" />
+    <entry src="item" translation="Елемент" />
+    <entry src="items" translation="Елементи" />
+    <entry src="member name" translation="ІмяЧлена" />
+    <entry src="method" translation="Метод" />
+    <entry src="object instance" translation="ЕкземплярОбєкта" />
+    <entry src="object type" translation="ТипОбєкта" />
+    <entry src="parent" translation="Батько" />
+    <entry src="parse" translation="Розібрати" />
+    <entry src="preferred object creation handling" translation="БажанаОбробкаСтворенняОбєкта" />
+    <entry src="properties" translation="Властивості" />
+    <entry src="property name case insensitive" translation="ІмяВластивостіБезУрахуванняРегістру" />
+    <entry src="property naming policy" translation="ПолітикаІменуванняВластивостей" />
+    <entry src="property value" translation="ЗначенняВластивості" />
+    <entry src="read comment handling" translation="ОбробкаКоментарівПриЧитанні" />
+    <entry src="reference handler" translation="ОбробникПосилань" />
+    <entry src="remove" translation="Вилучити" />
+    <entry src="remove at" translation="ВилучитиЗаІндексом" />
+    <entry src="replace with" translation="ЗамінитиНа" />
+    <entry src="root" translation="Корінь" />
+    <entry src="root element" translation="КореневийЕлемент" />
+    <entry src="to json string" translation="ВДжсонРядок" />
+    <entry src="type info resolver chain" translation="ЛанцюжокРозвязувачівІнформаціїПроТип" />
+    <entry src="validator type" translation="ТипВалідатора" />
+    <entry src="boolean" translation="Булеве" />
+    <entry src="comment value" translation="ЗначенняКоментаря" />
+    <entry src="null value" translation="ЗначенняНуль" />
+    <entry src="number value" translation="ЗначенняЧисла" />
+    <entry src="string value" translation="ЗначенняРядка" />
+    <entry src="raw value" translation="НеобробленеЗначення" />
+    <entry src="write indented" translation="НаписатиЗВідступами" />
+    <entry src="buffer writer" translation="ПисачБуфера" />
+    <entry src="populate missing resolver" translation="ЗаповнитиВідсутнійРозвязувач" />
+    <entry src="skip input validation" translation="ПропуститиПеревіркуВводу" />
 </glossary>

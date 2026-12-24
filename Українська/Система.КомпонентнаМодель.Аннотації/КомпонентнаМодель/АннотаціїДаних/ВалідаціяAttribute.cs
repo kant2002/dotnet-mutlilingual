@@ -12,10 +12,10 @@ public abstract class ВалідаціяAttribute : ValidationAttribute
     public object ІдТипу => base.TypeId;
     public virtual string ФорматуватиПовідомленняПроПомилку(string імя) => base.FormatErrorMessage(імя);
     public override string FormatErrorMessage(string name) => this.ФорматуватиПовідомленняПроПомилку(name);
-    public ValidationResult ОтриматиРезультатВалідації(object значення, ValidationContext контекстВалідації) => base.GetValidationResult(значення, контекстВалідації);
+    public ValidationResult ОтриматиРезультатВалідації(object значення, КонтекстВалідації контекстВалідації) => base.GetValidationResult(значення, (ValidationContext)(контекстВалідації));
     public virtual bool ЄВалідним(object значення) => base.IsValid(значення);
     public override bool IsValid(object value) => this.ЄВалідним(value);
-    public void Валідувати(object значення, ValidationContext контекстВалідації) => base.Validate(значення, контекстВалідації);
+    public void Валідувати(object значення, КонтекстВалідації контекстВалідації) => base.Validate(значення, (ValidationContext)(контекстВалідації));
     public void Валідувати(object значення, string імя) => base.Validate(значення, імя);
     public virtual bool Дорівнює(object обєкт) => base.Equals(обєкт);
     public override bool Equals(object obj) => this.Дорівнює(obj);

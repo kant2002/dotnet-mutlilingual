@@ -46,15 +46,16 @@
     <TranslatedType Include="System.Text.Json.Serialization.IJsonOnSerialized" />
     <TranslatedType Include="System.Text.Json.Serialization.IJsonOnSerializing" />
     <TranslatedType Include="System.Text.Json.Serialization.Metadata.IJsonTypeInfoResolver" />
+    <TranslatedType Include="System.Text.Json.JsonDocument" />
+    <TranslatedType Include="System.Text.Json.JsonSerializerOptions" />
+    <TranslatedType Include="System.Text.Json.Nodes.JsonArray" />
+    <TranslatedType Include="System.Text.Json.Nodes.JsonObject" />
+    <TranslatedType Include="System.Text.Json.Utf8JsonWriter" />
   </ItemGroup>
 
   <!-- Public types which are not translated -->
   <ItemGroup>
-    <!-- Sealed classes cannot be derived from -->
-    <TranslatedType Include="System.Text.Json.JsonDocument" Ignore="true" />
-    <TranslatedType Include="System.Text.Json.JsonSerializerOptions" Ignore="true" />
-    <TranslatedType Include="System.Text.Json.Nodes.JsonArray" Ignore="true" />
-    <TranslatedType Include="System.Text.Json.Nodes.JsonObject" Ignore="true" />
+    <!-- Sealed attributes which are recognized by their exact type, so a wrapper would have no effect -->
     <TranslatedType Include="System.Text.Json.Serialization.JsonConstructorAttribute" Ignore="true" />
     <TranslatedType Include="System.Text.Json.Serialization.JsonExtensionDataAttribute" Ignore="true" />
     <TranslatedType Include="System.Text.Json.Serialization.JsonIgnoreAttribute" Ignore="true" />
@@ -67,8 +68,6 @@
     <TranslatedType Include="System.Text.Json.Serialization.JsonRequiredAttribute" Ignore="true" />
     <TranslatedType Include="System.Text.Json.Serialization.JsonSerializableAttribute" Ignore="true" />
     <TranslatedType Include="System.Text.Json.Serialization.JsonSourceGenerationOptionsAttribute" Ignore="true" />
-    <TranslatedType Include="System.Text.Json.Serialization.Metadata.JsonParameterInfoValues" Ignore="true" />
-    <TranslatedType Include="System.Text.Json.Utf8JsonWriter" Ignore="true" />
     <!-- Abstract classes with abstract members or without an accessible constructor -->
     <TranslatedType Include="System.Text.Json.JsonNamingPolicy" Ignore="true" />
     <TranslatedType Include="System.Text.Json.Nodes.JsonNode" Ignore="true" />
@@ -102,7 +101,8 @@
     <TranslatedType Include="System.Text.Json.Nodes.JsonNodeOptions" Ignore="true" />
     <TranslatedType Include="System.Text.Json.Serialization.Metadata.JsonDerivedType" Ignore="true" />
     <TranslatedType Include="System.Text.Json.Utf8JsonReader" Ignore="true" />
-    <!-- Hidden from IntelliSense (source generator infrastructure) -->
+    <!-- Obsolete or hidden from IntelliSense -->
+    <TranslatedType Include="System.Text.Json.Serialization.Metadata.JsonParameterInfoValues" Ignore="true" />
     <TranslatedType Include="System.Text.Json.Serialization.Metadata.JsonMetadataServices" Ignore="true" />
   </ItemGroup>
 

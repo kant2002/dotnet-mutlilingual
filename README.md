@@ -15,7 +15,7 @@ Regenerate the files of one project:
 dotnet build .\Українська\Система.Текст.Джсон\ -t:GenerateAllFiles
 ```
 
-The source assembly and the types to translate are set in the `.csproj` of each project. List an enum before the classes that use it.
+The source assembly and the types to translate are set in the `.csproj` of each project.
 
 ```xml
 <PropertyGroup>
@@ -23,11 +23,18 @@ The source assembly and the types to translate are set in the `.csproj` of each 
 </PropertyGroup>
 <ItemGroup>
   <TranslatedType Include="System.Console" />
-  <TranslatedType Include="System.Some.SealedType" Ignore="true" />
+  <TranslatedType Include="System.Some.UnsupportedType" Ignore="true" />
 </ItemGroup>
 ```
 
 Public types which are not translated are recorded with `Ignore="true"` and skipped during generation.
+
+A sealed class is translated to a wrapper which holds the original instance. The wrapper and the original convert to each other implicitly, so translated methods accept both, and their results can be assigned to both:
+
+```csharp
+JsonDocument original = ДжсонСеріалізатор.СеріалізуватиДоДокументу(value);
+ДжсонДокумент wrapper = original;
+```
 
 The language is `uk` by default, use `-p:TranslationLanguage=<language>` to change it.
 
